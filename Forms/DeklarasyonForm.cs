@@ -236,6 +236,7 @@ namespace BricKartOyunu.Forms
         private void DeklarasyonForm_FormClosed(object sender, FormClosedEventArgs e)
         {
             OgrenmeKapat();
+            IpucuYanipSonmeyiDurdur();
 
             // Bekleyen AI zamanlayıcısı kapanmış forma teklif yazmaya çalışmasın
             _aiTimer?.Stop();
@@ -371,8 +372,9 @@ namespace BricKartOyunu.Forms
                         int x = NumW + s * HucreW;
                         Rectangle rect = new Rectangle(x, y, HucreW, HucreH);
 
-                        // Her hücrenin arka planını gri yap
-                        using (SolidBrush bgBr = new SolidBrush(bgGri))
+                        // Her hücrenin arka planını gri yap (ipucu hücresi yanıp sönerken altın sarısı)
+                        bool ipucuHucresi = _ipucuAcik && r == _ipucuSatir && s == _ipucuSutun;
+                        using (SolidBrush bgBr = new SolidBrush(ipucuHucresi ? Color.Gold : bgGri))
                             g.FillRectangle(bgBr, rect);
 
                         // Her hücrenin kenarlığını çiz
@@ -419,6 +421,7 @@ namespace BricKartOyunu.Forms
 
         private void EkleIhaleGecmisi(string oyuncu, string deger)
         {
+            IpucuYanipSonmeyiDurdur();   // teklif verildi: ipucu vurgusu biter
             int col = OyuncuSutunIndex(oyuncu);
             if (col < 0) return;
 
@@ -654,6 +657,86 @@ namespace BricKartOyunu.Forms
         /// <summary>BricOyna menüsünden / araç çubuğundan İpucu: İpucu düğmesiyle aynı işi yapar.</summary>
         public void IpucuGoster() { BtnHint_Click(this, EventArgs.Empty); }
 
+        // ─── İpucu: önerilen teklifin düğmesi (Pas / Dbl / RDbl) ya da ızgara hücresi yanıp söner ───
+        // Bir teklif verilince, yeni ipucu istenince ya da pencere kapanınca durur.
+        private System.Windows.Forms.Timer _ipucuTimer;
+        private bool _ipucuAcik;
+        private Button _ipucuDugme;
+        private Color _ipucuDugmeEskiRenk;
+        private bool _ipucuDugmeEskiVisual;
+        private int _ipucuSatir = -1, _ipucuSutun = -1;
+        private const int IpucuYanipSonmeMs = 450;
+
+        private void IpucuYanipSonmeBaslat(string teklif)
+        {
+            IpucuYanipSonmeyiDurdur();
+            if (string.IsNullOrEmpty(teklif)) return;
+
+            Button dugme = null;
+            int satir = -1, sutun = -1;
+            switch (teklif)
+            {
+                case "Pas": case "PAS": dugme = btnPass; break;
+                case "Dbl": case "Kontr": case "X": dugme = btnDouble; break;
+                case "RDbl": case "XX": dugme = btnRedouble; break;
+                default:
+                    if (teklif.Length >= 2 && teklif[0] >= '1' && teklif[0] <= '7')
+                    {
+                        int s = Array.IndexOf(KozLabel, teklif.Substring(1));
+                        if (s >= 0) { satir = teklif[0] - '1'; sutun = s; }
+                    }
+                    break;
+            }
+            if (dugme == null && satir < 0) return;
+
+            _ipucuDugme = dugme;
+            _ipucuSatir = satir; _ipucuSutun = sutun;
+            if (dugme != null) { _ipucuDugmeEskiRenk = dugme.BackColor; _ipucuDugmeEskiVisual = dugme.UseVisualStyleBackColor; }
+            _ipucuAcik = true;
+            IpucuYanipSonmeCiz();
+
+            _ipucuTimer = new System.Windows.Forms.Timer { Interval = IpucuYanipSonmeMs };
+            _ipucuTimer.Tick += (s, e) => { _ipucuAcik = !_ipucuAcik; IpucuYanipSonmeCiz(); };
+            _ipucuTimer.Start();
+        }
+
+        private void IpucuYanipSonmeCiz()
+        {
+            if (_ipucuDugme != null && !_ipucuDugme.IsDisposed)
+            {
+                if (_ipucuAcik) { _ipucuDugme.UseVisualStyleBackColor = false; _ipucuDugme.BackColor = Color.Gold; }
+                else { _ipucuDugme.BackColor = _ipucuDugmeEskiRenk; _ipucuDugme.UseVisualStyleBackColor = _ipucuDugmeEskiVisual; }
+            }
+            if (_ipucuSatir >= 0 && panelGrid != null && !panelGrid.IsDisposed)
+                panelGrid.Invalidate(new Rectangle(NumW + _ipucuSutun * HucreW, _ipucuSatir * HucreH, HucreW + 1, HucreH + 1));
+        }
+
+        private void IpucuYanipSonmeyiDurdur()
+        {
+            if (_ipucuTimer != null) { _ipucuTimer.Stop(); _ipucuTimer.Dispose(); _ipucuTimer = null; }
+            if (_ipucuDugme != null && !_ipucuDugme.IsDisposed)
+            {
+                _ipucuDugme.BackColor = _ipucuDugmeEskiRenk;
+                _ipucuDugme.UseVisualStyleBackColor = _ipucuDugmeEskiVisual;
+            }
+            _ipucuDugme = null;
+            bool hucreVardi = _ipucuSatir >= 0;
+            _ipucuAcik = false;
+            if (hucreVardi && panelGrid != null && !panelGrid.IsDisposed) panelGrid.Invalidate();
+            _ipucuSatir = -1; _ipucuSutun = -1;
+        }
+
+        // F2 = İpucu (Briç Oyna penceresiyle aynı kısayol; ihale penceresi etkinken de çalışır)
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.F2)
+            {
+                IpucuGoster();
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
         private void BtnHint_Click(object sender, EventArgs e)
         {
             // İpucu: sırası gelen oyuncu için ihale motorunun önerdiği teklif
@@ -698,6 +781,7 @@ namespace BricKartOyunu.Forms
                               " ♥" + ElDegerlendirici.RenkUzunlugu(el, "Kupa") +
                               " ♦" + ElDegerlendirici.RenkUzunlugu(el, "Karo") +
                               " ♣" + ElDegerlendirici.RenkUzunlugu(el, "Sinek"));
+                IpucuYanipSonmeBaslat(teklif);
                 RenkliMesajGoster(this, "İpucu", sb.ToString());
             }
             catch (Exception ex)

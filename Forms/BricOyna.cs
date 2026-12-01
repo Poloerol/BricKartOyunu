@@ -706,6 +706,47 @@ namespace BricKartOyunu
             }
         }
 
+        // F2 = İpucu: odak hangi denetimde olursa olsun (menü kapalıyken de) çalışır. Tuş, uygulama düzeyinde
+        // (IMessageFilter) yakalanır; böylece masadaki denetimler ya da menü tuşu yutamaz.
+        // Etkin pencere bu masa ya da sahibi bu masa olan Deklarasyon penceresiyse işlenir.
+        private sealed class IpucuTusuFiltresi : IMessageFilter
+        {
+            private const int WM_KEYDOWN = 0x0100;
+            private readonly BricOyna _masa;
+            public IpucuTusuFiltresi(BricOyna masa) { _masa = masa; }
+
+            public bool PreFilterMessage(ref Message m)
+            {
+                if (m.Msg != WM_KEYDOWN || (Keys)(int)m.WParam != Keys.F2) return false;
+                Form etkin = Form.ActiveForm;
+                if (Control.ModifierKeys != Keys.None) return false;
+                if (_masa.IsDisposed || !_masa.Visible) return false;
+                // Masa ana sayfanın içine gömülü (TopLevel=false) açılır: etkin pencere olarak ana sayfa görünür
+                Form sahip = (!_masa.TopLevel && _masa.Parent != null) ? _masa.Parent.FindForm() : null;
+                if (etkin == _masa || (sahip != null && etkin == sahip))
+                {
+                    _masa.BtnIpucu_Click(_masa, EventArgs.Empty);
+                    return true;
+                }
+                var dek = etkin as DeklarasyonForm;
+                if (dek != null && (dek.Owner == _masa || (sahip != null && dek.Owner == sahip)))
+                {
+                    dek.IpucuGoster();
+                    return true;
+                }
+                return false;
+            }
+        }
+        private IpucuTusuFiltresi _ipucuTusu;
+
+        private void IpucuTusunuKur()
+        {
+            if (_ipucuTusu != null) return;
+            _ipucuTusu = new IpucuTusuFiltresi(this);
+            Application.AddMessageFilter(_ipucuTusu);
+            this.FormClosed += (s, e) => { if (_ipucuTusu != null) { Application.RemoveMessageFilter(_ipucuTusu); _ipucuTusu = null; } };
+        }
+
         private void BricOyna_Load(object sender, EventArgs e)
         {
             KoltukHaritasi.Uygula(AnaSayfa.OyunPlani == null ? null : AnaSayfa.OyunPlani.InsanMi);
@@ -715,7 +756,11 @@ namespace BricKartOyunu
             BtnIpucu.Click += BtnIpucu_Click;
             BrnKartArka.Click += BrnKartArka_Click;
             BtnMasaRenk.Click += MasaRengiToolStripMenuItem_Click;
-            ipucuToolStripMenuItem.Click += BtnIpucu_Click;
+            // Menü: İpucu > İpucu Göster (F2), araç çubuğu düğmesiyle aynı işlev; F2 tuşu IpucuTusuFiltresi'nde işlenir
+            IpucuTusunuKur();
+            var ipucuGoster = new ToolStripMenuItem("İpucu Göster") { ShortcutKeyDisplayString = "F2" };
+            ipucuGoster.Click += (s, ev) => BtnIpucu_Click(s, ev);
+            ipucuToolStripMenuItem.DropDownItems.Add(ipucuGoster);
 
             // 🔹 Araç çubuğu AnaSayfa ile aynı boyutta: 24x24 simge, otomatik yükseklik
             toolStrip1.ImageScalingSize = new Size(24, 24);

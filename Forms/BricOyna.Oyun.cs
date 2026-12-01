@@ -961,19 +961,27 @@ namespace BricKartOyunu
         /// <summary>Önceki ipucu vurgusunu kaldırır (kartın özgün resmini geri koyar).</summary>
         private void IpucuVurgusunuKaldir()
         {
+            if (_ipucuTimer != null) { _ipucuTimer.Stop(); _ipucuTimer.Dispose(); _ipucuTimer = null; }
             var pb = _ipucuKarti;
-            _ipucuKarti = null;
-            if (pb == null || pb.IsDisposed) return;
-            var kart = pb.Tag as Card;
-            var eski = pb.Image;
-            if (kart != null && kart.Image != null && !ReferenceEquals(eski, kart.Image))
+            var sari = _ipucuSari;
+            var orijinal = _ipucuOrijinal;
+            _ipucuKarti = null; _ipucuSari = null; _ipucuOrijinal = null;
+            if (pb != null && !pb.IsDisposed)
             {
-                pb.Image = kart.Image;
-                if (eski != null) eski.Dispose();   // sarı tonlu kopya
+                var kart = pb.Tag as Card;
+                if (kart != null && kart.Image != null) pb.Image = kart.Image;
+                else if (orijinal != null) pb.Image = orijinal;
             }
+            if (sari != null) sari.Dispose();   // sarı tonlu kopya
         }
 
-        private void BtnIpucu_Click(object sender, EventArgs e)
+        // İpucu kartı: sarı tonlu kopya ile özgün resim arasında yanıp söner (kart oynanınca ya da yeni ipucunda durur)
+        private Timer _ipucuTimer;
+        private Bitmap _ipucuSari;
+        private Image _ipucuOrijinal;
+        private const int IpucuYanipSonmeMs = 450;
+
+        internal void BtnIpucu_Click(object sender, EventArgs e)
         {
             if (_oyunAsamasi != OyunAsamasi.Oyun)
             {
@@ -1031,6 +1039,20 @@ namespace BricKartOyunu
                 }
                 hedef.Image = tinted;
                 _ipucuKarti = hedef;
+                _ipucuSari = tinted;
+                _ipucuOrijinal = src;
+                bool sariGorunuyor = true;
+                var kutu = hedef;
+                _ipucuTimer = new Timer { Interval = IpucuYanipSonmeMs };
+                _ipucuTimer.Tick += (s, ev) =>
+                {
+                    if (kutu.IsDisposed || _ipucuKarti != kutu) return;
+                    sariGorunuyor = !sariGorunuyor;
+                    var kartT = kutu.Tag as Card;
+                    var normal = (kartT != null && kartT.Image != null) ? kartT.Image : _ipucuOrijinal;
+                    kutu.Image = sariGorunuyor ? (Image)_ipucuSari : normal;
+                };
+                _ipucuTimer.Start();
             }
             catch (Exception ex)
             {
