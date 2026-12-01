@@ -461,7 +461,7 @@ namespace BricKartOyunu
         {
             public SembolRenkliEtiket() { SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true); }
 
-            private static Color SembolRengi(char c, Color varsayilan)
+            public static Color SembolRengi(char c, Color varsayilan)
             {
                 switch (c)
                 {
@@ -544,6 +544,35 @@ namespace BricKartOyunu
             }
         }
 
+        /// <summary>Durum çubuğu etiketi: metindeki ♣ ♦ ♥ ♠ simgeleri renkli çizilir.</summary>
+        private class SembolRenkliDurumEtiketi : ToolStripStatusLabel
+        {
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                const TextFormatFlags f = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine
+                    | TextFormatFlags.Left | TextFormatFlags.VerticalCenter;
+                if (BorderSides.HasFlag(ToolStripStatusLabelBorderSides.Left))
+                    using (var kalem = new Pen(SystemColors.ControlDark))
+                        e.Graphics.DrawLine(kalem, 0, 2, 0, Height - 3);
+                string metin = Text ?? "";
+                Rectangle alan = ContentRectangle;
+                int x = alan.Left, bas = 0;
+                for (int i = 1; i <= metin.Length; i++)
+                {
+                    bool bitir = i == metin.Length
+                        || SembolRenkliEtiket.SembolRengi(metin[i], ForeColor) != SembolRenkliEtiket.SembolRengi(metin[bas], ForeColor)
+                        || SembolRenkliEtiket.SembolRengi(metin[i], ForeColor) != ForeColor;
+                    if (!bitir) continue;
+                    string parca = metin.Substring(bas, i - bas);
+                    Color renk = SembolRenkliEtiket.SembolRengi(metin[bas], ForeColor);
+                    var olcu = TextRenderer.MeasureText(e.Graphics, parca, Font, new Size(int.MaxValue, alan.Height), f);
+                    TextRenderer.DrawText(e.Graphics, parca, Font, new Rectangle(x, alan.Top, olcu.Width, alan.Height), renk, f);
+                    x += olcu.Width;
+                    bas = i;
+                }
+            }
+        }
+
         private ToolStripStatusLabel _sbSira, _sbEl, _sbDealer, _sbZon, _sbKontrat, _sbNS, _sbEW;
 
         private void DurumCubuguGuncelle()
@@ -554,7 +583,7 @@ namespace BricKartOyunu
                 Func<ToolStripStatusLabel> kutu = () => new ToolStripStatusLabel { BorderSides = ToolStripStatusLabelBorderSides.Left };
                 _sbSira = new ToolStripStatusLabel { Spring = true, TextAlign = ContentAlignment.MiddleLeft };
                 _sbEl = kutu(); _sbDealer = kutu(); _sbZon = kutu();
-                _sbKontrat = kutu(); _sbNS = kutu(); _sbEW = kutu();
+                _sbKontrat = new SembolRenkliDurumEtiketi { BorderSides = ToolStripStatusLabelBorderSides.Left }; _sbNS = kutu(); _sbEW = kutu();
                 statusStrip1.Items.AddRange(new ToolStripItem[] { _sbSira, _sbEl, _sbDealer, _sbZon, _sbKontrat, _sbNS, _sbEW });
                 DurumCubuguRenginiSabitle();
             }
