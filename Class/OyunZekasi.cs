@@ -108,6 +108,17 @@ namespace BricKartOyunu.Class
         }
 
         /// <summary>
+        /// Seçilen kart, renge uyamadığı için kozla çakıp masadaki eli alan bir kart mı? Böyle bir seçim
+        /// BeceriHatasi ile bozulmaz: kozu dururken löveyi bırakmak düşük seviyede bile oyun hatası gibi görünür.
+        /// </summary>
+        public static bool KazandiranCakma(Card secilen, IList<(Player Oyuncu, Card Kart)> masa, string koz)
+        {
+            if (secilen == null || koz == null || masa == null || masa.Count == 0) return false;
+            if (secilen.Suit != koz || masa[0].Kart.Suit == koz) return false;
+            return OyunKurallari.KartiGecer(secilen, OyunKurallari.ElKazanani(masa, koz).Kart, koz);
+        }
+
+        /// <summary>
         /// Renk planlayıcı (Melih Özdil, "Kart Oyun Tekniği"): deklaran tarafı, empas / çift empas / düşürme gibi
         /// kombinasyonlar için dışardaki kartların olası dağılımlarını hesaplayıp en çok löve getirecek kartı seçer.
         /// Kapalıyken deklaran eski sezgisel kurallarla oynar.

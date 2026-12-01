@@ -759,7 +759,8 @@ namespace BricKartOyunu
             // Beceri düzeyi (ortaklık profilinden): düşükse arada rastgele yasal kart
             OyunZekasi.BeceriDuzeyi = AnlasmaYonetici.Mevcut(AnlasmaYonetici.TarafOf(oyuncu)).BeceriDuzeyi;
             var hata = OyunZekasi.BeceriHatasi(OyunKurallari.LegalKartlar(el, _buEldeAtakRengi));
-            if (hata != null) { secilen = hata; neden = "Beceri düzeyi: hatalı oyun"; }
+            if (hata != null && !OyunZekasi.KazandiranCakma(secilen, _buEldeOynananlar, KontratKozu()))
+            { secilen = hata; neden = "Beceri düzeyi: hatalı oyun"; }
 
             if (secilen == null)
             {
