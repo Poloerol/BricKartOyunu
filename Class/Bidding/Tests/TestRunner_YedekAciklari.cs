@@ -131,6 +131,10 @@ namespace BricKartOyunu.Tests
             M("YA70 1♦-2♣ (2/1): dengeli 5 karo, bir majör tutuksuz -> 2♦", TestHelpers.ElOlustur("AK8", "973", "AJT54", "Q5"), "2♦", "1♦", "Pas", "2♣", "Pas");
             M("YA71 2♥ açılışına uyumsuz 13 HP, 4'lü maça, 5'li renk yok -> Pas", TestHelpers.ElOlustur("KJ84", "3", "AT64", "QJ72"), "Pas", "2♥", "Pas");
             M("YA72 2♥ açılışına 13 HP tek kupa, 4'lü maça, 5'li karo -> Pas (2♠ değil)", TestHelpers.ElOlustur("KJ84", "3", "AQT64", "QJ7"), "Pas", "2♥", "Pas");
+            M("YA73 pas geçmiş el: P-P-1♣-(1♥)-?, 9 HP 4'lü maça -> Dbl (negatif kontr)", TestHelpers.ElOlustur("K842", "J983", "", "KQT85"), "Dbl", "Pas", "Pas", "1♣", "1♥");
+            M("YA75 pas geçmiş el: P-P-1♣-(1♥)-?, 9 HP 3 maça, 5'li sinek, tek karo -> 3♣", TestHelpers.ElOlustur("K42", "J983", "8", "KQT85"), "3♣", "Pas", "Pas", "1♣", "1♥");
+            M("YA74 1♣-(1♥)-P-P, açıcı 14 HP 6'lı sinek, 2 kupa -> 2♣ (yeniden açış)", TestHelpers.ElOlustur("J", "Q4", "AQ52", "AJ7632"), "2♣", "1♣", "1♥", "Pas", "Pas");
+            M("YA76 1♦-(1♠)-Dbl-P: açıcı 4 küçük maçayla ceza pası vermez -> teklif (2♦)", TestHelpers.ElOlustur("Q762", "T83", "AQ853", "A"), "2♦", "Pas", "Pas", "1♦", "1♠", "Dbl", "Pas");
             var kozDurum = TestHelpers.DurumOlustur(TestHelpers.ElOlustur("A8765", "KQT87", "QJ2", ""), Player.Guney, "1♠", "Pas", "2♣", "Pas", "2♥", "Pas", "3♠", "Pas", "4♣", "Pas");
             string koz = kozDurum.AnlasilanKoz();
             bool kozTamam = koz == "Maça";

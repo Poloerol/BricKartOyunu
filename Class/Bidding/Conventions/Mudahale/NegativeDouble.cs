@@ -41,7 +41,17 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             // ═══════════════════════════════════════════════════════════════
             // 3. BEN HENÜZ KONUŞMADIM MI?
             // ═══════════════════════════════════════════════════════════════
-            if (durum.KendiTeklifleri.Count > 0) return false;
+            // Ortağın açışından ÖNCE verilen Pas'lar konuşma sayılmaz (pas geçmiş el de negatif kontr verebilir).
+            if (Deney.Al("BK_NDP", 1) == 0)
+            {
+                if (durum.KendiTeklifleri.Count > 0) return false;
+            }
+            else
+            {
+                if (durum.KendiGercekTeklifSayisi > 0) return false;
+                int acisIdx = durum.Gecmis.ToList().FindIndex(h => h.Oyuncu == durum.Partner && h.GercekTeklifMi);
+                if (durum.Gecmis.Skip(acisIdx + 1).Any(h => h.Oyuncu == durum.AktifOyuncu)) return false;
+            }
 
             // ═══════════════════════════════════════════════════════════════
             // 4. RAKİP 1 SEVİYESİNDE Mİ AÇTI? (2+ seviyede Negative Double farklı)

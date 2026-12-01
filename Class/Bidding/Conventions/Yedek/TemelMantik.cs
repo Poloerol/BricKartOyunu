@@ -1228,9 +1228,29 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             return yeniMajor == null ? null : Seviye(d, yeniMajor, Cheapest(d, yeniMajor));
         }
 
+        /// <summary>
+        /// Ortak 1♣/1♦ açtı, rakip 1-2 seviyede renkle araya girdi, ilk sözüm: ortağın minöründe 5+ kart, bir renkte
+        /// en çok 1 kart ve 6-11 HP → 3 seviyeye sıçrayan destek. Kısalık puanıyla hesaplanan 4 minör korumadan
+        /// dönüyor ve el Pas'a düşüyordu; 4 minör ayrıca 3NT'yi de geçer. Dönüş null: bu durum değil.
+        /// </summary>
+        private string KisaliMinorDestegi(IhaleDurumu d, List<Card> el, int hp, List<IhaleHamlesi> gercek)
+        {
+            if (Deney.Al("BK_MD", 1) == 0 || gercek.Count != 2 || hp < 6 || hp > 11) return null;
+            var acilis = gercek[0]; var araya = gercek[1];
+            if (acilis.Oyuncu != d.Partner || acilis.Seviye != 1 || (acilis.Koz != "Sinek" && acilis.Koz != "Karo")) return null;
+            if (!d.Rakipler.Contains(araya.Oyuncu) || araya.Seviye > 2 || araya.Koz == "NT" || araya.Koz == acilis.Koz) return null;
+            if (d.Gecmis.Any(h => h.Teklif == "Dbl" || h.Teklif == "Kontr")) return null;
+            if (ElDegerlendirici.RenkUzunlugu(el, acilis.Koz) < 5) return null;
+            if (Renkler.All(r => ElDegerlendirici.RenkUzunlugu(el, r) > 1)) return null;
+            return Cheapest(d, acilis.Koz) <= 3 ? Seviye(d, acilis.Koz, 3) : null;
+        }
+
         private string Rekabet(IhaleDurumu d, List<Card> el, int hp, bool dengeli, IhaleKoruma.Aralik ar,
                                IhaleHamlesi son, List<string> rakipRenkleri, List<IhaleHamlesi> gercek)
         {
+            string minorDestek = KisaliMinorDestegi(d, el, hp, gercek);
+            if (minorDestek != null) return minorDestek;
+
             string fit = FitBul(d, el, gercek, rakipRenkleri, out int toplam);
             if (fit == null || fit == "NT" || toplam < 8) return AciciRekabeti(d, el, hp, son, rakipRenkleri, gercek);
             {
@@ -1427,6 +1447,17 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                 ((hp >= 13 && Cheapest(d, acilis) <= 3) || (hp >= 11 && Cheapest(d, acilis) <= 2)) &&
                 ElDegerlendirici.RenkUzunlugu(el, acilis) >= 6)
                 return EnUcuz(d, acilis);
+
+            // (A2) Yeniden açış: 1x–(rakip rengi)–Pas–(Pas). 6+ kartlık açış rengim, rakip renginde en çok 2 kartım ve
+            // 12+ HP varken pas geçmek eli rakibe ucuza bırakır: rengimi 2 seviyede tekrarlarım (16+ HP aşağıda kontra yapar).
+            int pasSonu = d.Gecmis.Count;
+            if (Deney.Al("BK_AYA", 1) > 0 && !ortakKonustu && acilis != "NT" && son.Koz != "NT" && son.Koz != acilis &&
+                gercek.Count == 2 && gercek[0].Seviye == 1 && son.Seviye <= 2 && d.Rakipler.Contains(son.Oyuncu) &&
+                pasSonu >= 2 && d.Gecmis[pasSonu - 1].PasMi && d.Gecmis[pasSonu - 2].PasMi &&
+                !d.Gecmis.Any(h => h.Teklif == "Dbl" || h.Teklif == "Kontr") &&
+                hp >= 12 && hp <= 15 && ElDegerlendirici.RenkUzunlugu(el, acilis) >= 6 &&
+                ElDegerlendirici.RenkUzunlugu(el, son.Koz) <= 2 && Cheapest(d, acilis) == 2)
+                return Seviye(d, acilis, 2);
 
             // (B) Ortak pas geçti, ben 16+ HP: rakip renginde kısa (<=2) ise rekabet kontrası
             // (iki renkli müdahalede (Michaels/Unusual) rakibin son söylediği renge bakılır)

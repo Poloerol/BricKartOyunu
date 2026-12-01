@@ -49,7 +49,16 @@ namespace BricKartOyunu.Class.Bidding.Conventions
         {
             IhaleHamlesi a, m;
             if (!Dizi(durum, out a, out m)) return false;
-            return ElDegerlendirici.RenkUzunlugu(durum.AktifOyuncuEli, m.Koz) <= 3;
+            int uzun = ElDegerlendirici.RenkUzunlugu(durum.AktifOyuncuEli, m.Koz);
+            if (uzun <= 3) return true;
+            // 4 kartlı zayıf tutuş (örn. Q762) ceza pası için yetmez: açıcı teklif verir
+            if (uzun == 4 && Deney.Al("BK_NKD", 1) != 0)
+            {
+                int hpRenk = durum.AktifOyuncuEli.Where(c => c.Suit == m.Koz)
+                    .Sum(c => c.Value == 14 ? 4 : c.Value == 13 ? 3 : c.Value == 12 ? 2 : c.Value == 11 ? 1 : 0);
+                return hpRenk < 5;
+            }
+            return false;
         }
 
         public string TeklifVer(IhaleDurumu durum)
