@@ -769,6 +769,9 @@
     <EmbeddedResource Include="Forms\OyunPlaniAyarlari.resx">
       <DependentUpon>OyunPlaniAyarlari.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PbnDonusturucuForm.resx">
+      <DependentUpon>PbnDonusturucuForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\TestForm.resx">
       <DependentUpon>TestForm.cs</DependentUpon>
     </EmbeddedResource>

@@ -167,6 +167,24 @@ namespace BricKartOyunu.Forms
 
         private string oncekiKulup = "";
 
+        private void InitializeComponent()
+        {
+            this.SuspendLayout();
+            // 
+            // PbnDonusturucuForm
+            // 
+            this.ClientSize = new System.Drawing.Size(284, 261);
+            this.Name = "PbnDonusturucuForm";
+            this.Load += new System.EventHandler(this.PbnDonusturucuForm_Load);
+            this.ResumeLayout(false);
+
+        }
+
+        private void PbnDonusturucuForm_Load(object sender, EventArgs e)
+        {
+
+        }
+
         /// <summary>Kulüp değişince eski kulübün turnuva ve çift listelerini temizler; seçimi hatırlar.</summary>
         private void KulupDegisti()
         {

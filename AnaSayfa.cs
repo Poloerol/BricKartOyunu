@@ -83,6 +83,12 @@ namespace BricKartOyunu.Forms
         {
             InitializeComponent();
 
+#if !DEBUG
+            // Dağıtım (Release) sürümünde Test Formu görünmez; PBN Dönüştürücü onun yerine kayar
+            BtnTestForm.Visible = false;
+            BtnPBN.Location = BtnTestForm.Location;
+#endif
+
             // Seçili kart setinin onay işareti (Görünüm > Kart Yüzleri)
             KartSetiMenuleriniGuncelle();
 
