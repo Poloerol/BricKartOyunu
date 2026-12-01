@@ -26,5 +26,5 @@
 - Ortağın renginde 3+ kartla destek vermek temel kuraldır; majörde fit varsa NT yerine majör tercih edilir.
 
 ## Rekabette
-- Rakip açtıktan sonra 8+ HP ile **takeout kontra** ya da renkli **müdahale** düşünün; zonda ve zonsuzken risk farklıdır.
+- Rakip açtıktan sonra 8+ HP ile **takeout DBL** ya da renkli **müdahale** düşünün; zonda ve zonsuzken risk farklıdır.
 - Rakibin müdahalesinden sonra negatif DBL gibi konvansiyonlar devreye girer (bkz. "Konvansiyonlar: rekabet").

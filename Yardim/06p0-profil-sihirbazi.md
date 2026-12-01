@@ -10,7 +10,7 @@
 5. **Yüksek Seviye Açılışlar**: Multi, Flannery, güçlü 2♣, Ogust, Namyats, blokatif açılışlar.
 6. **Yüksek NT Açılışları**: 2NT aralığı, 3♣ cevabı, 3NT açılışı.
 7. **Slam Teklifleri**: As sorma ve kontrol gösterme yöntemleri.
-8. **Rekabetli İhale**: İki renkli müdahaleler, cue-bidler, özel kontralar.
+8. **Rekabetli İhale**: İki renkli müdahaleler, cue-bidler, özel DBL'lar.
 9. **SAS Cevap Sistemleri**: Sasson cevap ve gelişim sistemleri.
 
 ## Düğmeler

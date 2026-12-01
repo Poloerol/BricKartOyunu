@@ -32,10 +32,10 @@ Rakip 1NT'ye müdahale ettiğinde zayıf ve güçlü elleri ayırt eden yönteml
 ## 1NT'ye Karşı Savunma
 Rakibin 1NT açılışına karşı müdahale sistemi: **Naturel**, **D.O.N.T.**, **Brozel**, **Hello**, **Cappelletti**, **Astro**, **Landy** (hepsi aynı anda değil, biri seçilir).
 
-## 1NT'ye Penaltı Kontrası Sonrası Kaçış
-Rakip 1NT'ye ceza kontra yaptığında kaçış yöntemi:
+## 1NT'ye Penaltı DBL'ı Sonrası Kaçış
+Rakip 1NT'ye ceza DBL yaptığında kaçış yöntemi:
 - **Naturel**: yapay anlam yoktur.
-- **Robinson**, **Exit transfer** (kontra sonrası redkontra sinek, 2♣ karo, 2♦ kupa, 2♥ maça transferidir), **D.O.N.T. (Kaçış)**, **Helvic**: ikili ya da tek renkli elleri ikinci seviyede göstermek için farklı yöntemler.
+- **Robinson**, **Exit transfer** (DBL sonrası ReDBL sinek, 2♣ karo, 2♦ kupa, 2♥ maça transferidir), **D.O.N.T. (Kaçış)**, **Helvic**: ikili ya da tek renkli elleri ikinci seviyede göstermek için farklı yöntemler.
 
 ## Not
 - 1NT aralığı ve dört el tipi seçeneği ihale motorunun elleri değerlendirmesine doğrudan yansır.

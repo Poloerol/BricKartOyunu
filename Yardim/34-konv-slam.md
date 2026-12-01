@@ -16,7 +16,7 @@ Slam seviyesine (6 ve 7) çıkmadan önce ortaklar Asların, Papazların ve kont
 - **Control Asking Bids**, **Mathe Asking Bids**: Renk kontrolü (As ya da void) sorma sistemleri.
 - **Serious 3NT / Non-Serious 3NT**: Fit bulunduktan sonra 3NT'nin slam isteği "ciddi" ya da "ciddi değil" anlamını taşıması.
 - **Last Train**: Slam denemesinde oyun seviyesinin hemen altındaki yapay teklif: "daha fazla kontrolün varsa slama çık".
-- **DOPI-ROPI**: Rakip 4NT'ye ya da cevabına müdahale ederse cevap düzeni; kontra ya da Pas gibi çağrılar as sayısını bildirir.
+- **DOPI-ROPI**: Rakip 4NT'ye ya da cevabına müdahale ederse cevap düzeni; DBL ya da Pas gibi çağrılar as sayısını bildirir.
 
 ## Bilmeniz gerekenler
 - Genel slam eşikleri (ortak HP toplamı): Küçük slam yaklaşık 33+ HP, büyük slam yaklaşık 37+ HP. Fit varsa dağılım puanıyla birlikte değerlendirilir; as sorma, en az bir renkte kontrol olduğundan emin olunca ve ortak toplam 33 civarına ulaşınca yapılır.

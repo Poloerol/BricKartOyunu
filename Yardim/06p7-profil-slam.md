@@ -12,7 +12,7 @@ Slam seviyesine çıkmadan önce As, kilit kart ve kontrol bilgisi alma yönteml
 - **Belirli papazlar (Specific King Asks)**: 5NT, belirli papazları sorar: Koz altı renklerde papaz yoksa 6 koz, aksi hâlde en alçak renkteki papazı söyleyerek cevap verilir. RKCB'yi gerektirir.
 
 ## Diğer Şlem Konvansiyonları
-- **DOPI / ROPI**: 4NT'ye rakip müdahale ederse cevap: kontra = 0 as (RKCB'de 0 ya da 3), Pas = 1 as (RKCB'de 1 ya da 4), sonraki en ucuz teklif = 2 as (RKCB'de 2 ya da 5), ardından 3 ve 4 as. Adı "Double 0, Pass 1"den gelir.
+- **DOPI / ROPI**: 4NT'ye rakip müdahale ederse cevap: DBL = 0 as (RKCB'de 0 ya da 3), Pas = 1 as (RKCB'de 1 ya da 4), sonraki en ucuz teklif = 2 as (RKCB'de 2 ya da 5), ardından 3 ve 4 as. Adı "Double 0, Pass 1"den gelir.
 - **Grand Şlem Forcingi**: Blackwood sonrası değilse 5NT, kozun üç üst honöründen en az ikisini sorar. Cevaplayan ikisine sahipse 7 koz der; 6♣ yalnızca as ya da papaz, 6♦ yalnızca kız gösterir.
 - **Gönüllü 5 Majör**: 4M varken 5M teklifi, slam denemesidir; rakibin tekliflerindeki ya da takımın söylemediği tek renkteki kontrolü sorar.
 - **Kontrol gösteren Cue-Bid'ler**: Koz belirlendikten sonra, 3 seviyeden yüksek ve tekliflerde olmayan renk tekliflerinin her biri o renkteki kontrolü (As ya da void) gösterir; ikinci aynı renk teklifi ikinci tur kontrolü gösterir.
@@ -22,7 +22,7 @@ Slam seviyesine çıkmadan önce As, kilit kart ve kontrol bilgisi alma yönteml
 - **Fit cue-bid (müdahalede)**: rakip müdahalesinden sonra fit gösteren cue-bid.
 - **Ciddi 3NT** ve **Ciddi Olmayan 3NT**: Fit bulunduktan sonra 3NT'nin slam isteği anlamı taşıyıp taşımaması.
 - **Last Train**: Slam denemesinde oyun seviyesinin hemen altındaki yapay teklif: "Daha fazla kontrolün varsa slama çık".
-- **Lightner DBL**: Slam kontrasına karşı kontra; ortağın alışılmadık bir atak yapmasını ister.
+- **Lightner DBL**: Slam DBL'ına karşı DBL; ortağın alışılmadık bir atak yapmasını ister.
 
 ## Not
 - **Specific King Asks** RKCB'yi, RKC 1430 de RKCB'yi gerektirir; bunları açınca RKCB kendiliğinden işaretlenir.

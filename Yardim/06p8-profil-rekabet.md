@@ -1,6 +1,6 @@
 ﻿# Profil sihirbazı: 8. Rekabetli İhale
 
-Rakipler de teklif verdiğinde kullanılan iki renkli müdahaleler, cue-bidler ve özel kontralar.
+Rakipler de teklif verdiğinde kullanılan iki renkli müdahaleler, cue-bidler ve özel DBL'lar.
 
 ## İki Renkli Deklereler
 - **Unusual 2NT**: Rakibin 1 seviye açılışına 2NT, en düşük iki oynanmamış rengi (en az 5-5) gösterir. Zayıf ya da güçlü (16+ HP) bir elle verilir; orta güçte elde doğal bir müdahale tercih edilir.
@@ -22,7 +22,7 @@ Rakip müdahale ettikten sonra rakibin rengini teklif etmenin (cue-bid) anlamı:
 - **Ortağın majörüne limit raise ya da üstü** (Limit-Plus Cue-Bid): Ortağın 1♥/1♠ açılışına rakip müdahale ederse, rakibin rengini cue-bid etmek 10+ puan ve en az 3 kartlık destek gösterir; sıçrama yükseltme ise 0-6 puan ve 4 kartlık engelleyici destektir.
 
 ## Negatif DBL sınırı
-Negatif kontranın uygulanacağı en yüksek müdahale düzeyi: **1♠** ile **3♠** arasında dokuz seçenekten biri. Bu düzeyin üstündeki müdahalelerden sonra negatif kontra kullanılmaz.
+Negatif DBL'ın uygulanacağı en yüksek müdahale düzeyi: **1♠** ile **3♠** arasında dokuz seçenekten biri. Bu düzeyin üstündeki müdahalelerden sonra negatif DBL kullanılmaz.
 
 ## İki renkli tekliflere karşı savunma
 - **Naturel**: Doğal teklifler.
@@ -35,9 +35,9 @@ Negatif kontranın uygulanacağı en yüksek müdahale düzeyi: **1♠** ile **3
 - **Leaping Michaels**: 4. seviyede sıçramalı Michaels, 5-5 ile iki renkli (minör + majör) el gösterir.
 
 ## Özel DBL'lar
-- **Negatif DBL**: Ortak açtıktan sonra rakip bir renk müdahale ederse kontra, rakibin söylemediği majör(ler)de 4 kart gösterir.
-- **Responsive DBL**: Ortağın TakeOut kontrası ya da müdahalesi ile rakibin yükseltmesinden sonra kontra, "iki söylenmemiş renkten birini seç" demektir. Minimum puan iki seviyede 6, üç seviyede 8, dört seviyede 10'dur.
-- **Atak Yönlendiren DBL**: Yapay bir tekliften sonra kontra, o renkte atak ister. Şu an yalnızca profilde saklanır.
-- **Support DBL**: Açıcı, ortağın majörünü gösteren cevaptan sonra rakip teklif verince kontrayla tam 3 kartlık destek gösterir.
-- **MOD = Maksimal Araya Giriş DBL**: Açıcı 1M açıp ortağı 2M ile destek verdikten sonra rakip bir alt rengi 3 seviyede teklif ederse, 16-18 puanla yapılan kontradır.
-- **Takeout DBL**: Rakibin açılışına kontra, "Söylenmemiş renklerde teklif ver" demektir.
+- **Negatif DBL**: Ortak açtıktan sonra rakip bir renk müdahale ederse DBL, rakibin söylemediği majör(ler)de 4 kart gösterir.
+- **Responsive DBL**: Ortağın TakeOut DBL'ı ya da müdahalesi ile rakibin yükseltmesinden sonra DBL, "iki söylenmemiş renkten birini seç" demektir. Minimum puan iki seviyede 6, üç seviyede 8, dört seviyede 10'dur.
+- **Atak Yönlendiren DBL**: Yapay bir tekliften sonra DBL, o renkte atak ister. Şu an yalnızca profilde saklanır.
+- **Support DBL**: Açıcı, ortağın majörünü gösteren cevaptan sonra rakip teklif verince DBL ile tam 3 kartlık destek gösterir.
+- **MOD = Maksimal Araya Giriş DBL**: Açıcı 1M açıp ortağı 2M ile destek verdikten sonra rakip bir alt rengi 3 seviyede teklif ederse, 16-18 puanla yapılan DBL'dır.
+- **Takeout DBL**: Rakibin açılışına DBL, "Söylenmemiş renklerde teklif ver" demektir.

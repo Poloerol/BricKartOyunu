@@ -16,7 +16,7 @@ Konvansiyonel iki seviye açılışlar, güçlü 2♣ cevapları, zayıf ikiye c
 - **Feature asking 2NT**: Açıcı 8+ HP ile yan renkte NT durdurucusu söyler, aksi hâlde kendi rengini minimum olarak tekrar eder. Ogust ile aynı anda seçilemez.
 
 ## Zayıf İki Açılışlarına Karşı Savunma
-- **Zayıf İkilere Karşı Lebensohl**: Ortak zayıf ikiye TakeOut kontra yaptığında 2NT röledir (açıcı 3♣ der); 3 seviyede yeni renk yapıcıdır ama zorlayıcı değildir.
+- **Zayıf İkilere Karşı Lebensohl**: Ortak zayıf ikiye TakeOut DBL yaptığında 2NT röledir (açıcı 3♣ der); 3 seviyede yeni renk yapıcıdır ama zorlayıcı değildir.
 
 ## Dört Seviye Minör Açılışlar
 - **Namyats**: 4♣ ve 4♦ açılışları, 4♥/4♠ engelleyici açılışlardan **güçlü** (iyi 7+ kartlı majör) ellerdir. Namyats, çok güçlü eller için 2♣, zayıf engelleyiciler için 4♥/4♠ arasında bir basamaktır.

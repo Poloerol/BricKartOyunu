@@ -11,7 +11,7 @@
 
 ## Rubber
 - Löve puanı çizginin altına yazılır; 100'e ulaşan taraf **oyunu** alır. Yarım kalan parsiyel (örneğin 60) sonraki bordlara taşınır.
-- Fazla löve, slam bonusu, kontra ikramı ve batış cezası çizginin üstüne yazılır.
+- Fazla löve, slam bonusu, DBL ikramı ve batış cezası çizginin üstüne yazılır.
 - İki oyunu alan taraf rubberı bitirir: rakibin oyunu yoksa **+700**, varsa **+500**.
 - **Zon**, bir oyun kazanmış taraf demektir.
 - Onör puanları hesaba katılmaz.
@@ -27,11 +27,11 @@
 - Aynı bordu **Bu Eli Tekrar Oyna** ile tekrar oynarsanız son sonuç öncekinin yerine geçer.
 
 ## Duplicate puan tablosu (özet)
-- Löve puanı: minör 20, majör 30, NT ilk löve 40 sonrakiler 30; kontra ile ikiye, redkontra ile dörde katlanır.
+- Löve puanı: minör 20, majör 30, NT ilk löve 40 sonrakiler 30; DBL ile ikiye, ReDBL ile dörde katlanır.
 - Oyun bonusu: kontrat puanı 100 ve üzeriyse zonsuz 300, zonda 500; altındaysa parsiyel 50.
 - Slam bonusu: küçük slam 500 (zonda 750), büyük slam 1000 (zonda 1500).
-- Batış: zonsuz löve başına 50, zonda 100 (kontralıda artan tablo).
-- Kontralı ya da redkontralı kontrat yapılırsa ikram 50 ya da 100.
+- Batış: zonsuz löve başına 50, zonda 100 (DBL'lıda artan tablo).
+- DBL'lı ya da ReDBL'lı kontrat yapılırsa ikram 50 ya da 100.
 
 ## Henüz yok
 - Yarım kalan rubberın puanlanması ve onör puanları.

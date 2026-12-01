@@ -19,8 +19,8 @@ Briç dört kişiyle, iki çift olarak (Kuzey-Güney ve Doğu-Batı) oynanır. 5
 ## Zon (vulnerability)
 Zonda olan taraf kontrat yaparsa daha yüksek bonus alır ama bozulursa daha ağır ceza öder. Zon bord numarasına göre değişir (Rubber ve Chicago'da kurallar farklıdır, bkz. "Oyun türleri ve puanlama").
 
-## Kontra
-Rakibin kontratının bozulacağına inanan taraf **kontra** diyebilir; kontratın puanı artar ya da bozulursa ceza büyür. Kontrat sahibi **redkontra** ile cevap verir.
+## DBL
+Rakibin kontratının bozulacağına inanan taraf **DBL** diyebilir; kontratın puanı artar ya da bozulursa ceza büyür. Kontrat sahibi **ReDBL** ile cevap verir.
 
 ## Bridge Baron'daki gibi öğrenmek
 - Teklif vermeden önce **F2** (İpucu) ile motorun önerisine bakın ve kendi teklifinizle karşılaştırın.
