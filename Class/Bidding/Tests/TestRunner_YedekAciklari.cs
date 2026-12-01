@@ -129,6 +129,8 @@ namespace BricKartOyunu.Tests
             M("YA68 1♣-1♥-2♠-?, 10 HP ♠32 ♥KJ843 fit yok, durdurucular tam -> 3NT", TestHelpers.ElOlustur("32", "KJ843", "K64", "QJ5"), "3NT", "Pas", "1♣", "Pas", "1♥", "Pas", "2♠", "Pas");
             M("YA69 1♦-2♣ (2/1): dengeli 5 karo, majörler tutuk, 14 HP -> 2NT", TestHelpers.ElOlustur("A98", "KQ7", "AJT54", "T5"), "2NT", "1♦", "Pas", "2♣", "Pas");
             M("YA70 1♦-2♣ (2/1): dengeli 5 karo, bir majör tutuksuz -> 2♦", TestHelpers.ElOlustur("AK8", "973", "AJT54", "Q5"), "2♦", "1♦", "Pas", "2♣", "Pas");
+            M("YA71 2♥ açılışına uyumsuz 13 HP, 4'lü maça, 5'li renk yok -> Pas", TestHelpers.ElOlustur("KJ84", "3", "AT64", "QJ72"), "Pas", "2♥", "Pas");
+            M("YA72 2♥ açılışına 13 HP tek kupa, 4'lü maça, 5'li karo -> Pas (2♠ değil)", TestHelpers.ElOlustur("KJ84", "3", "AQT64", "QJ7"), "Pas", "2♥", "Pas");
             var kozDurum = TestHelpers.DurumOlustur(TestHelpers.ElOlustur("A8765", "KQT87", "QJ2", ""), Player.Guney, "1♠", "Pas", "2♣", "Pas", "2♥", "Pas", "3♠", "Pas", "4♣", "Pas");
             string koz = kozDurum.AnlasilanKoz();
             bool kozTamam = koz == "Maça";

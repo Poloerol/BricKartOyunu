@@ -10,10 +10,11 @@ namespace BricKartOyunu.Class.Bidding.Conventions
     ///   Majörde 5+ uyum      : 4M (preemptif / feda)
     ///   Uyum (3+) ve 6+ HP   : 3 seviyesine kaldır
     ///   Diğer her durum      : Pas  (yeni renk 3 seviyesinde ZORLAYICI olduğu için verilmez)
-    /// 
+    ///   Uyum 0-2, 6'lı yan renk ve 5'li yan majör yok, en çok 14 HP : bağlayıcı Pas (yedek mantık yeni renk söylemesin)
+    ///
     /// Kapsam dışı (ileride): 2NT (Ogust) ve açıcının 2NT cevabı, yeni renk zorlaması.
     /// </summary>
-    public class ZayifIkiCevap : IKonvansiyon
+    public class ZayifIkiCevap : IKonvansiyon, IBilincliPas
     {
         public string Ad => "Zayıf İki Cevap";
         public string Aciklama => "Zayıf iki açılışına cevaplar";
@@ -25,7 +26,27 @@ namespace BricKartOyunu.Class.Bidding.Conventions
 
         public bool UygunMu(IhaleDurumu durum)
         {
-            return Hesapla(durum) != null;
+            string t = Hesapla(durum);
+            // Bu sınıfın Pas'ı bağlayıcıdır (IBilincliPas): yalnız uyumsuz zayıf / orta elde "uygun" sayılır;
+            // diğer Pas durumlarında karar sonraki kurallara bırakılır.
+            return t != null && (t != "Pas" || UyumsuzPas(durum));
+        }
+
+        private static bool UyumsuzPas(IhaleDurumu durum)
+        {
+            bool partnerMi, rakipMi;
+            int pasSayisi;
+            string acilis = ZayifIkiYardimci.ZayifIkiAcilisi(durum, out partnerMi, out rakipMi, out pasSayisi);
+            if (acilis == null) return false;
+            if (acilis == "2♦" && durum.Anlasma != null && durum.Anlasma.BenjaminTwoBids) return false;   // güçlü 2♦
+            var el = durum.AktifOyuncuEli;
+            string renk = ZayifIkiYardimci.RenkAdi(acilis[1]);
+            return Deney.Al("BK_ZIP", 1) > 0
+                && ElDegerlendirici.HCP(el) <= 14
+                && ElDegerlendirici.RenkUzunlugu(el, renk) <= 2
+                // 6'lı yan renk ya da 5'li yan majör yeni renk söylemeye değebilir; 5'li minör değmez
+                && new[] { "Maça", "Kupa", "Karo", "Sinek" }.All(r => r == renk
+                       || ElDegerlendirici.RenkUzunlugu(el, r) < (r == "Maça" || r == "Kupa" ? 5 : 6));
         }
 
         public string TeklifVer(IhaleDurumu durum)
