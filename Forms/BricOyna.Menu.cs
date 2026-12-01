@@ -135,6 +135,14 @@ namespace BricKartOyunu
             }, false);
             var cikistaKaydet = new ToolStripMenuItem("Ayarları Çıkışta Kaydet") { CheckOnClick = true, Checked = true };
             ayarlarToolStripMenuItem.DropDownItems.Insert(ayarlarToolStripMenuItem.DropDownItems.Count, cikistaKaydet);
+            var dusunmeSuresi = new ToolStripMenuItem("Düşünme Süresini Göster") { CheckOnClick = true, Checked = AnaSayfa.OyunPlani.DusunmeSuresiniGoster };
+            dusunmeSuresi.Click += (s, e) =>
+            {
+                AnaSayfa.OyunPlani.DusunmeSuresiniGoster = dusunmeSuresi.Checked;
+                if (!dusunmeSuresi.Checked) DusunmeSayaciniKapat();
+            };
+            ayarlarToolStripMenuItem.DropDownOpening += (s, e) => dusunmeSuresi.Checked = AnaSayfa.OyunPlani.DusunmeSuresiniGoster;
+            ayarlarToolStripMenuItem.DropDownItems.Insert(ayarlarToolStripMenuItem.DropDownItems.Count, dusunmeSuresi);
             ayarlarToolStripMenuItem.DropDownItems.Insert(ayarlarToolStripMenuItem.DropDownItems.Count, new ToolStripSeparator());
             ekle("Kaydetme Seçenekleri", () =>
             {

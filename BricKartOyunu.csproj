@@ -197,6 +197,7 @@
     <Compile Include="Forms\YardimForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Forms\SembolRenk.cs" />
     <Compile Include="Forms\BricOyna.IhaleAnalizi.cs">
       <DependentUpon>BricOyna.cs</DependentUpon>
       <SubType>Form</SubType>

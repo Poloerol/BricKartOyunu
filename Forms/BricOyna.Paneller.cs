@@ -250,6 +250,43 @@ namespace BricKartOyunu
                 "[SetupSeedPanel] Seed paneli oluşturuldu.");
         }
 
+        // ─── Düşünme süresi sayacı: Seed panelinin altında, yapay zekâ ~1 sn'den uzun düşününce görünür ───
+        private Panel _dusunmePanel;
+        private string _dusunmeMetin = "";
+
+        private void DusunmeSayaciniGuncelle(string oyuncuAdi, long ms)
+        {
+            if (ms < 1000 || seedPanel == null || seedPanel.IsDisposed) return;
+            if (!AnaSayfa.OyunPlani.DusunmeSuresiniGoster) return;
+            if (_dusunmePanel == null || _dusunmePanel.IsDisposed)
+            {
+                _dusunmePanel = new Panel
+                {
+                    Size = new Size(seedPanel.Width, 28),
+                    BackColor = Color.FromArgb(245, 245, 220),
+                    BorderStyle = BorderStyle.FixedSingle,
+                    Visible = false
+                };
+                // Form düşünürken kilitlenebildiği (Enabled=false) için yazıyı kendimiz çizeriz: devre dışı renge dönmesin
+                _dusunmePanel.Paint += (s, e) =>
+                    TextRenderer.DrawText(e.Graphics, _dusunmeMetin, new Font("Segoe UI", 9F, FontStyle.Bold),
+                        _dusunmePanel.ClientRectangle, Color.FromArgb(60, 60, 90),
+                        TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
+                Controls.Add(_dusunmePanel);
+            }
+            _dusunmePanel.Location = new Point(seedPanel.Left, seedPanel.Bottom + 10);
+            _dusunmeMetin = "Düşünüyor: " + oyuncuAdi + " · " + (ms / 1000.0).ToString("0.0") + " sn";
+            _dusunmePanel.Visible = true;
+            _dusunmePanel.BringToFront();
+            _dusunmePanel.Invalidate();
+            _dusunmePanel.Update();
+        }
+
+        private void DusunmeSayaciniKapat()
+        {
+            if (_dusunmePanel != null && !_dusunmePanel.IsDisposed) _dusunmePanel.Visible = false;
+        }
+
         /// <summary>
         /// Seed Yönetimi (ComboBox + Sil / Dağıt): rastgele dağıtım kaynaklarının hepsinde aktif (ihale sırasında da); PBN / Depo / Kullanıcı Girişi / Pratik / Maç modlarında pasif.
         /// </summary>
@@ -461,17 +498,7 @@ namespace BricKartOyunu
         {
             public SembolRenkliEtiket() { SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true); }
 
-            public static Color SembolRengi(char c, Color varsayilan)
-            {
-                switch (c)
-                {
-                    case '♣': return Color.FromArgb(0, 140, 0);
-                    case '♦': return Color.FromArgb(235, 120, 0);
-                    case '♥': return Color.FromArgb(215, 0, 0);
-                    case '♠': return Color.Black;
-                    default: return varsayilan;
-                }
-            }
+            public static Color SembolRengi(char c, Color varsayilan) { return SembolRenk.Renk(c, varsayilan); }
 
             protected override void OnPaint(PaintEventArgs e)
             {

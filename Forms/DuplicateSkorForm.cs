@@ -107,13 +107,12 @@ namespace BricKartOyunu.Forms
             _icerik.Controls.Add(new Panel { Left = x, Top = y + 28, Width = genislik, Height = 1, BackColor = Color.Gray });
         }
 
-        private Label Etiket(string metin, int x, int y, int w, ContentAlignment hiza)
+        private Label Etiket(string metin, int x, int y, int w, ContentAlignment hiza, bool sembolRenkli = false)
         {
-            return new Label
-            {
-                Text = metin, Left = x, Top = y, Width = w, Height = 26,
-                TextAlign = hiza, AutoSize = false, Font = _yazi
-            };
+            Label l = sembolRenkli ? new SembolRenk.Etiket() : new Label();
+            l.Text = metin; l.Left = x; l.Top = y; l.Width = w; l.Height = 26;
+            l.TextAlign = hiza; l.AutoSize = false; l.Font = _yazi;
+            return l;
         }
 
         private Label Hucre(string metin, int x, int y, int w, ContentAlignment hiza)
@@ -125,7 +124,7 @@ namespace BricKartOyunu.Forms
         private Label SatirEkle(string etiket, int x, int y, int etiketGenislik, int degerGenislik)
         {
             _icerik.Controls.Add(Etiket(etiket, x, y, etiketGenislik, ContentAlignment.MiddleRight));
-            var deger = Etiket("", x + etiketGenislik + 8, y, degerGenislik, ContentAlignment.MiddleLeft);
+            var deger = Etiket("", x + etiketGenislik + 8, y, degerGenislik, ContentAlignment.MiddleLeft, etiket == "Kontrat:");
             _icerik.Controls.Add(deger);
             return deger;
         }

@@ -93,6 +93,7 @@ namespace BricKartOyunu.Forms
             sol.Columns.Add("Löve", 48, HorizontalAlignment.Right);
             sol.Columns.Add("Skor", 70, HorizontalAlignment.Right);
             sol.Columns.Add(ucuncu, 56, HorizontalAlignment.Right);
+            SembolRenk.ListeyiRenklendir(sol, 1);   // Kontrat sütunu
 
             var kayitlar = MacDurumu.Kayitlar();
             int topSkor = 0, topImp = 0; double topBam = 0;

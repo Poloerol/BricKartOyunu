@@ -93,6 +93,7 @@ namespace BricKartOyunu.Forms
             _liste.Columns.Add("Sapma", 56);
             _liste.Columns.Add("Sorumlu", 66);
             _liste.Columns.Add("Değerlendirme", 190);
+            SembolRenk.ListeyiRenklendir(_liste, 3);   // Kontrat sütunu
             _liste.DoubleClick += (s, e) => Ac();
             _liste.ColumnClick += (s, e) => Sirala(e.Column);
 

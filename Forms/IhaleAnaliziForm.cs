@@ -97,7 +97,9 @@ namespace BricKartOyunu.Forms
         private static void Satir(Control kap, int i, string etiket, string deger)
         {
             kap.Controls.Add(new Label { Text = etiket, Left = 8, Top = 20 + i * 18, Width = 112, Height = 17, Font = Yazi });
-            kap.Controls.Add(new Label { Text = deger, Left = 118, Top = 20 + i * 18, Width = 94, Height = 17, Font = Yazi, AutoEllipsis = true });
+            Label d = etiket == "Kontrat:" ? new SembolRenk.Etiket() : new Label();
+            d.Text = deger; d.Left = 118; d.Top = 20 + i * 18; d.Width = 94; d.Height = 17; d.Font = Yazi; d.AutoEllipsis = true;
+            kap.Controls.Add(d);
         }
 
         private void Kutu(string baslik, int x, int y, KontratBilgisi k)
@@ -112,7 +114,9 @@ namespace BricKartOyunu.Forms
         private static void Satir2(Control kap, int i, string etiket, string deger)
         {
             kap.Controls.Add(new Label { Text = etiket, Left = 8, Top = 20 + i * 18, Width = 70, Height = 17, Font = Yazi });
-            kap.Controls.Add(new Label { Text = deger, Left = 84, Top = 20 + i * 18, Width = 134, Height = 17, Font = Yazi, AutoEllipsis = true });
+            Label d = etiket == "Kontrat:" ? new SembolRenk.Etiket() : new Label();
+            d.Text = deger; d.Left = 84; d.Top = 20 + i * 18; d.Width = 134; d.Height = 17; d.Font = Yazi; d.AutoEllipsis = true;
+            kap.Controls.Add(d);
         }
 
         private void Yazdir()

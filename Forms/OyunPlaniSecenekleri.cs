@@ -54,6 +54,8 @@ namespace BricKartOyunu.Forms
         public bool OkuGosterme = false;
         public bool ElleriDondurme = false;
         public bool TekKartiOtomatikOyna = true;
+        /// <summary>Yapay zekâ uzun düşünürken Seed panelinin altında geçen süre sayacını gösterir.</summary>
+        public bool DusunmeSuresiniGoster = true;
 
         // Giriş sekmesi
         public IpucuGosterimi IpucuGosterimi = Forms.IpucuGosterimi.Istendiginde;

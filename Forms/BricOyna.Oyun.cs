@@ -684,12 +684,17 @@ namespace BricKartOyunu
             var gorev = System.Threading.Tasks.Task.Run(() => { string nn; sonuc = OyunZekasi.KartSec(baglam, out nn); n = nn; });
             bool kilitli = false; var eskiImlec = Cursor;
             var sw = System.Diagnostics.Stopwatch.StartNew();
+            string dusunenAd = PlayerIsmiTurkce(activePlayer);
+            long sonSayac = 0;
             while (!gorev.IsCompleted)
             {
                 if (!kilitli && sw.ElapsedMilliseconds > 300) { kilitli = true; Enabled = false; Cursor = Cursors.WaitCursor; }
+                long gecen = sw.ElapsedMilliseconds;
+                if (gecen - sonSayac >= 100) { sonSayac = gecen; DusunmeSayaciniGuncelle(dusunenAd, gecen); }
                 Application.DoEvents();
                 System.Threading.Thread.Sleep(10);
             }
+            DusunmeSayaciniKapat();
             if (kilitli) { Enabled = true; Cursor = eskiImlec; }
             if (gorev.IsFaulted) { neden = ""; return null; }
             neden = n;
