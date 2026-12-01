@@ -125,6 +125,20 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                 if (uz >= 6 && puan >= 13) return Seviye(d, np[1].Koz, 4);
             }
 
+            // 2b''-2. Rakip oyuna (3-4 seviye) yükseldi, daha önce 7+ kartlık (4+ büyük honörlü) majörümü söylemiştim: Pas yerine 4M (BK_S7B).
+            //         (Bord 11: 1♣-(1♥)-1♠-(3♥)-P-(4♥)-? ♠AKQJT42 → 4♠.)
+            if (Deney.Al("BK_S7B", 1) == 1 && np.Count >= 3 && np.Last().GercekTeklifMi && d.Rakipler.Contains(np.Last().Oyuncu) &&
+                np.Last().Seviye >= 3 && np.Last().Seviye <= 4 && np.Last().Koz != "NT" && hp >= 8)
+            {
+                foreach (var mj in new[] { "Maça", "Kupa" })
+                {
+                    if (mj == np.Last().Koz) continue;
+                    if (ElDegerlendirici.RenkUzunlugu(el, mj) >= 7 && el.Count(c => c.Suit == mj && c.Value >= 10) >= 4 &&
+                        np.Any(h => h.Oyuncu == d.AktifOyuncu && h.GercekTeklifMi && h.Koz == mj) && Cheapest(d, mj) <= 4)
+                        return Seviye(d, mj, 4);
+                }
+            }
+
             // 2b-3. 1X-(P)-1Y-(P)-1NT-(P): cevaplayan olarak 6+ kartlı kendi rengim varsa Pas yok:
             //      6-9 HP -> 2 seviye (oynamak için), 10-12 -> 3 seviye (davet), 13+ -> 3NT (7+ minör) / oyun (4M) / 3 seviye zorlayıcı.
             if (np.Count == 3 && np[0].Oyuncu == d.Partner && np[0].GercekTeklifMi && np[0].Seviye == 1 && np[0].Koz != "NT" &&
@@ -263,7 +277,15 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             }
             bool mKotu = d.BenZondayim && !d.RakipZonda;
             int mZon = mKotu ? 4 : 0;   // kötü zonda müdahale sıkı (ölçüm: 3 dilimde de kazanç)
-            if (sev >= 3 || hp < 8 + fark + mZon) return "Pas";
+            // 7+ kartlık (rakibin rengi dışında) renk: fazla her kart için +2 değer (7'li = +4, 8'li = +6); kötü zonda bile 8 HP ile 1 seviye girilir (BK_UB)
+            int uzunBonus = 0;
+            if (Deney.Al("BK_UB", 1) == 1)
+                foreach (var ur in Renkler)
+                {
+                    int ul = ElDegerlendirici.RenkUzunlugu(el, ur);
+                    if (ur != rk && ul >= 7) uzunBonus = Math.Max(uzunBonus, 2 * (ul - 5));
+                }
+            if (sev >= 3 || hp + uzunBonus < 8 + fark + mZon) return "Pas";
 
             // Dengeli 15-18 HP, rakibin rengini durduruyor: NT müdahalesi (1♦ – (1NT), 2♥ – (2NT) = 15-18).
             // Güçlü 2♣ açılışına karşı uygulanmaz.
@@ -1119,6 +1141,10 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                     gercek[0].Koz == uz && gercek[0].Seviye == 1 && gercek[1].Oyuncu == d.Partner &&
                     gercek[1].Seviye == 1 && gercek[1].Koz != "NT" && gercek[1].Koz != uz)
                     return Seviye(d, uz, 3);
+                // 7+ kartlık majör, 4+ büyük honör (AKQJ.. gibi) ve 10+ HP: ortağın açışıyla oyun gücündeyim → en ucuz seviyede kalmak yerine 4M (BK_S7)
+                if (Deney.Al("BK_S7", 1) == 1 && uzLen >= 7 && Major(uz) && hp >= 10 && u <= 4 && gercek[0].Oyuncu == d.Partner &&
+                    el.Count(c => c.Suit == uz && c.Value >= 10) >= 4)
+                    return Seviye(d, uz, 4);
                 if (u <= 2 + (est >= 22 ? 1 : 0)) return Seviye(d, uz, u);
             }
 
