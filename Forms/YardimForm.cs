@@ -169,11 +169,39 @@ namespace BricKartOyunu.Forms
 
         private void Ekle(string metin, float boyut, bool kalin)
         {
+            Color normal = kalin && boyut > 10.5F ? Color.FromArgb(20, 70, 120) : Color.Black;
+            var font = new Font("Segoe UI", boyut, kalin ? FontStyle.Bold : FontStyle.Regular);
+            int bas = 0;
+            for (int i = 0; i <= metin.Length; i++)
+            {
+                Color renk = i < metin.Length ? SembolRengi(metin[i]) : Color.Empty;
+                if (i < metin.Length && renk.IsEmpty) continue;
+                if (i > bas) Yaz(metin.Substring(bas, i - bas), font, normal);
+                if (i < metin.Length) Yaz(metin[i].ToString(), font, renk);
+                bas = i + 1;
+            }
+        }
+
+        private void Yaz(string parca, Font font, Color renk)
+        {
             _icerik.SelectionStart = _icerik.TextLength;
             _icerik.SelectionLength = 0;
-            _icerik.SelectionFont = new Font("Segoe UI", boyut, kalin ? FontStyle.Bold : FontStyle.Regular);
-            _icerik.SelectionColor = kalin && boyut > 10.5F ? Color.FromArgb(20, 70, 120) : Color.Black;
-            _icerik.AppendText(metin);
+            _icerik.SelectionFont = font;
+            _icerik.SelectionColor = renk;
+            _icerik.AppendText(parca);
+        }
+
+        // Renk sembolleri: ♣ yeşil, ♦ turuncu, ♥ kırmızı, ♠ siyah (renk sembolü değilse Color.Empty)
+        private static Color SembolRengi(char c)
+        {
+            switch (c)
+            {
+                case '♣': return Color.FromArgb(0, 140, 0);
+                case '♦': return Color.FromArgb(235, 120, 0);
+                case '♥': return Color.FromArgb(215, 0, 0);
+                case '♠': return Color.Black;
+                default: return Color.Empty;
+            }
         }
     }
 }

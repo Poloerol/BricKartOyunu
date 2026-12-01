@@ -113,7 +113,7 @@ namespace BricKartOyunu
             lblBilgiTur = BilgiSatiriOlustur(icerik, "Tur:", y); y += satirYuksekligi;
             lblBilgiDealer = BilgiSatiriOlustur(icerik, "Dealer:", y); y += satirYuksekligi;
             lblBilgiZon = BilgiSatiriOlustur(icerik, "Zon:", y); y += satirYuksekligi;
-            lblBilgiKontrat = BilgiSatiriOlustur(icerik, "Kontrat:", y); y += satirYuksekligi;
+            lblBilgiKontrat = BilgiSatiriOlustur(icerik, "Kontrat:", y, true); y += satirYuksekligi;
             lblBilgiDeklaran = BilgiSatiriOlustur(icerik, "Deklaran:", y); y += satirYuksekligi + 4;
             lblBilgiSeed = BilgiSatiriOlustur(icerik, "Seed:", y); y += satirYuksekligi;
 
@@ -431,7 +431,7 @@ namespace BricKartOyunu
         /// <summary>
         /// Etiket + değer satırı oluşturur (örn. "Dealer: Kuzey").
         /// </summary>
-        private Label BilgiSatiriOlustur(Panel parent, string baslik, int y)
+        private Label BilgiSatiriOlustur(Panel parent, string baslik, int y, bool sembolRenkli = false)
         {
             var lblBaslik = new Label
             {
@@ -444,18 +444,55 @@ namespace BricKartOyunu
             };
             parent.Controls.Add(lblBaslik);
 
-            var lblDeger = new Label
-            {
-                Location = new Point(80, y),
-                Size = new Size(parent.Width - 88, 20),
-                Text = "—",
-                Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
-                ForeColor = Color.DarkBlue,
-                TextAlign = ContentAlignment.MiddleLeft
-            };
+            var lblDeger = sembolRenkli ? new SembolRenkliEtiket() : new Label();
+            lblDeger.Location = new Point(80, y);
+            lblDeger.Size = new Size(parent.Width - 88, 20);
+            lblDeger.Text = "—";
+            lblDeger.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblDeger.ForeColor = Color.DarkBlue;
+            lblDeger.TextAlign = ContentAlignment.MiddleLeft;
             parent.Controls.Add(lblDeger);
 
             return lblDeger;
+        }
+
+        /// <summary>Metindeki ♣ ♦ ♥ ♠ simgelerini renkli çizen etiket (♣ yeşil, ♦ turuncu, ♥ kırmızı, ♠ siyah).</summary>
+        private class SembolRenkliEtiket : Label
+        {
+            public SembolRenkliEtiket() { SetStyle(ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true); }
+
+            private static Color SembolRengi(char c, Color varsayilan)
+            {
+                switch (c)
+                {
+                    case '♣': return Color.FromArgb(0, 140, 0);
+                    case '♦': return Color.FromArgb(235, 120, 0);
+                    case '♥': return Color.FromArgb(215, 0, 0);
+                    case '♠': return Color.Black;
+                    default: return varsayilan;
+                }
+            }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                const TextFormatFlags f = TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine
+                    | TextFormatFlags.Left | TextFormatFlags.VerticalCenter;
+                string metin = Text ?? "";
+                int x = 0, bas = 0;
+                for (int i = 1; i <= metin.Length; i++)
+                {
+                    bool bitir = i == metin.Length
+                        || SembolRengi(metin[i], ForeColor) != SembolRengi(metin[bas], ForeColor)
+                        || SembolRengi(metin[i], ForeColor) != ForeColor;
+                    if (!bitir) continue;
+                    string parca = metin.Substring(bas, i - bas);
+                    Color renk = SembolRengi(metin[bas], ForeColor);
+                    var olcu = TextRenderer.MeasureText(e.Graphics, parca, Font, new Size(int.MaxValue, Height), f);
+                    TextRenderer.DrawText(e.Graphics, parca, Font, new Rectangle(x, 0, olcu.Width, Height), renk, f);
+                    x += olcu.Width;
+                    bas = i;
+                }
+            }
         }
 
         /// <summary>
