@@ -11,12 +11,12 @@ Masadaki **Eylemler** menüsünde, bordu bitirdikten ya da oynarken kullanabilec
 
 ## Oyun Analizi (hamle hamle)
 - O ana kadar oynanan her kartı çift dummy ile değerlendirir: kaybedilen löve ve en iyi kart(lar) gösterilir. Kırmızı satırlar deklaran tarafı, mavi satırlar savunmadır.
-- Bord sonrası "hangi kartı yanlış oynadım?" sorusunun cevabıdır. Hesap birkaç saniye ile bir dakika sürebilir ve arka planda yapılır.
+- Bord sonrası "Hangi kartı yanlış oynadım?" sorusunun cevabıdır. Hesap birkaç saniye ile bir dakika sürebilir ve arka planda yapılır.
 
 ## Teklif Açıklamaları
 - İhaleyi tüm ellerle yeniden oynatır; her teklifin konvansiyon adı, açıklaması, elin özeti (HP, dağılım). Gerçek teklif motorun önerisinden farklıysa sarı satır ve motorun önerisi görünür. İnsan oyuncunun teklifinin gerçek anlamı bilinemediğinden açıklama motorun o elle vereceği çağrıya aittir.
 
 ## Oynama Karnesi ve Motor Karnesi
-- **Oynama Karnesi**: ihale motorunun bulduğu kontratı kart oynama motorunun dört elde oynayıp çift dummy sonucuna göre ne kadar löve kaybettiğini ölçer.
-- **Motor Karnesi**: ihale motorunun başarısını çift dummy par sonucuna göre toplu ölçer (geliştirici aracı).
-- **Pratik Listesi**: konvansiyon pratiğinde seed kopyalamak ya da bord seçmek için.
+- **Oynama Karnesi**: İhale motorunun bulduğu kontratı kart oynama motorunun dört elde oynayıp çift dummy sonucuna göre ne kadar löve kaybettiğini ölçer.
+- **Motor Karnesi**: İhale motorunun başarısını çift dummy par sonucuna göre toplu ölçer (geliştirici aracı).
+- **Pratik Listesi**: Konvansiyon pratiğinde seed kopyalamak ya da bord seçmek için.

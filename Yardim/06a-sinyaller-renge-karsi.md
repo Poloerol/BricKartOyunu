@@ -14,7 +14,7 @@ Honörlerin yeterince güçlü olduğu ama bitişik olmadığı renklerde (`Hxx+
 - **dördüncü**: 3 kartlık güçlü renkte **üçüncü**, 4 ya da daha uzun güçlü renkte **dördüncü en yüksek** kartla atılır.
 
 ## Özel atak düzenleri (onay kutuları)
-- **Rusinow**: bitişik honörlerden **ikincisi** atılır; böylece ortak, atağın A-K, K-Q gibi hangi honör ikilisinden geldiğini ayırt eder. Örneğin A-K'dan K, K-Q'dan Q atılır. İstisna: yalnızca iki kartlık (tek başına çift) honör ikilisinde en yüksek kart atılır (A-K ikilisinde A, sonra K). Rusinow yalnızca renk kontratlarına karşı kullanılır.
+- **Rusinow**: Bitişik honörlerden **ikincisi** atılır; böylece ortak, atağın A-K, K-Q gibi hangi honör ikilisinden geldiğini ayırt eder. Örneğin A-K'dan K, K-Q'dan Q atılır. İstisna: yalnızca iki kartlık (tek başına çift) honör ikilisinde en yüksek kart atılır (A-K ikilisinde A, sonra K). Rusinow yalnızca renk kontratlarına karşı kullanılır.
 - **Gazeteci (Journalist)**: Rusinow'a çok benzer: bitişik honörlerde ikinci en yüksek atılır. Ek olarak, honörsüz güçlü 3-4 kartta üçüncü, 5+ kartta beşinci en yüksek; zayıf elde 9'un altındaki en yüksek kart atılır. (NT'ye karşı Journalist farklıdır, bkz. "NT'ye karşı açılış".)
 - **Sıfır ya da iki üst** (aynı zamanda "Jack denies", yani "vale yok der" ya da kodlu 9-10-vale atakları): **vale** atağı elde valenin üstünde hiç kart olmadığını söyler. **9 ya da 10** atağı, o kartın üstünde ya hiç kart olmadığını ya da tam iki kart olduğunu söyler.
 - **MUD** (Middle-Up-Down): üç küçük kartta (ya da 9xx, 98x) önce **ortadaki** kart atılır, sonra en yüksek, en son en düşük oynanır.

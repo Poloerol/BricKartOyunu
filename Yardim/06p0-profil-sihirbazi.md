@@ -3,21 +3,21 @@
 **Ayarlar > N/S (E/W) Ortaklık Ayarları > Düzenle** (ya da **Yeni Profil**) bir ortaklığın ihale sistemini ve konvansiyonlarını dokuz sayfada kurduran sihirbazı açar. Her sayfanın altındaki **Yardım** düğmesi o sayfanın konusunu gösterir.
 
 ## Sayfalar
-1. **Ortaklık Profili**: ihale sistemi, iki seviye açılışlar, ihale agresifliği, sinyaller.
-2. **1NT Açılışları**: aralık, el tipleri, cevaplar, rakip müdahalesine karşı savunma.
-3. **Majör Açılışlar**: majör yükseltmeler, oyun denemeleri, forcing 1NT, Drury.
-4. **Minör Açılışlar**: kısa sinek, inverted minör, checkback ve sıçrama cevapları.
+1. **Ortaklık Profili**: İhale sistemi, iki seviye açılışlar, ihale agresifliği, sinyaller.
+2. **1NT Açılışları**: Aralık, el tipleri, cevaplar, rakip müdahalesine karşı savunma.
+3. **Majör Açılışlar**: Majör yükseltmeler, oyun denemeleri, forcing 1NT, Drury.
+4. **Minör Açılışlar**: Kısa sinek, inverted minör, checkback ve sıçrama cevapları.
 5. **Yüksek Seviye Açılışlar**: Multi, Flannery, güçlü 2♣, Ogust, Namyats, blokatif açılışlar.
 6. **Yüksek NT Açılışları**: 2NT aralığı, 3♣ cevabı, 3NT açılışı.
-7. **Slam Teklifleri**: as sorma ve kontrol gösterme yöntemleri.
-8. **Rekabetli İhale**: iki renkli müdahaleler, cue-bidler, özel kontralar.
+7. **Slam Teklifleri**: As sorma ve kontrol gösterme yöntemleri.
+8. **Rekabetli İhale**: İki renkli müdahaleler, cue-bidler, özel kontralar.
 9. **SAS Cevap Sistemleri**: Sasson cevap ve gelişim sistemleri.
 
 ## Düğmeler
-- **< Geri** / **Sonraki >**: sayfalar arasında gezinir.
-- **Son**: yaptığınız değişiklikleri profile işler.
-- **İptal**: değişiklikleri atar.
-- **Yardım**: açık sayfanın yardım konusunu gösterir.
+- **< Geri** / **Sonraki >**: Sayfalar arasında gezinir.
+- **Son**: Yaptığınız değişiklikleri profile işler.
+- **İptal**: Değişiklikleri atar.
+- **Yardım**: Açık sayfanın yardım konusunu gösterir.
 
 ## Bilmeniz gerekenler
 - **Seçenekler birbirini etkiler.** Bazı seçenekler birlikte açık olamaz (örneğin Cappelletti, D.O.N.T., Landy ve Hello'dan yalnızca biri). Birini seçince diğeri kendiliğinden kapanır.

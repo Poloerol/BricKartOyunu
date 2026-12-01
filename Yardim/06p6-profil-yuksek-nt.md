@@ -8,11 +8,11 @@ Aralık, iki ya da üç puanlık seçeneklerden biri olarak seçilir: **19-20**,
 ## 2NT Açılışına Cevaplar: 3♣
 - **Naturel**: 3♣ sinek teklifidir.
 - **Stayman**: 3♣ açıcıdan 4 kartlı majör sorar. Açıcı 3♦ ile majör olmadığını, 3♥ ya da 3♠ ile majörünü söyler.
-- **Puppet Stayman**: en az 3 HP ve 3-4 kartlı majörle, 5 kartlı majör yokken 3♣. Açıcı 5 kartlı majörü varsa onu söyler, bir ya da iki 4 kartlı majörü varsa 3♦ der, yoksa 3NT der.
+- **Puppet Stayman**: En az 3 HP ve 3-4 kartlı majörle, 5 kartlı majör yokken 3♣. Açıcı 5 kartlı majörü varsa onu söyler, bir ya da iki 4 kartlı majörü varsa 3♦ der, yoksa 3NT der.
 
 ## 3NT Açılışı
 - **25+ HP dengeli**: 3NT dengeli ve çok güçlü ellerle açılır.
-- **Gambling Three Notrump** (uzun sağlam minör açılışı): uzun, sağlam bir minör (7+ löve) ve dışarıda as ya da papaz yoktur; ortak çoğunlukla 3NT'de durur.
+- **Gambling Three Notrump** (uzun sağlam minör açılışı): Uzun, sağlam bir minör (7+ löve) ve dışarıda as ya da papaz yoktur; ortak çoğunlukla 3NT'de durur.
 - Gambling 3NT açıkken 3NT açılışına 4♣ Gerber olarak kullanılmaz; Gerber 1NT ve 2NT açılışlarından sonra (Gambling 3NT kapalıysa 3NT açılışından sonra da) çalışır.
 
 ## Not

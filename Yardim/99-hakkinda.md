@@ -1,7 +1,10 @@
 ﻿# Hakkında
 
 **Briç Kart Oyunu (BKO)**
-C# WinForms ile yazılmış briç oyun ve eğitim programı: ihale motoru, kart oynama motoru, çift dummy analizi ve çeşitli puanlama sistemleri.
+Erol GÖKMEN'in C# diliyle geliştirdiği WinForms ile yazılmış briç oyun ve eğitim programı: İhale motoru, kart oynama motoru, çift dummy analizi ve çeşitli puanlama sistemleri.
+
+## İletişim
+E-posta: egokmen6@gmail.com
 
 ## Yardım dosyalarını düzenleme
 - Yardım konuları exe yanındaki **Yardim** klasöründeki `.md` dosyalarıdır.

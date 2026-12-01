@@ -7,14 +7,14 @@ PBN (Portable Bridge Notation, `.pbn`) briç dağılımlarını düz metin olara
 **Ana Sayfa > Araçlar > Dağılım Deposu** ya da **Program > Araçlar > Dağılım Deposu**.
 - Kayıtlı bord dosyalarınız (PBN) listelenir; klasör: `%AppData%\BricKartOyunu\DagilimDeposu`.
 - Bir bord seçince eller dağılır; **Tamam** ile Deklarasyon penceresi açılır ve bordu oynarsınız.
-- **El Girişi**: dört eli elle girer ve depodaki seçili (ya da yeni) dosyaya yeni bord olarak ekler.
+- **El Girişi**: Dört eli elle girer ve depodaki seçili (ya da yeni) dosyaya yeni bord olarak ekler.
 
 ## Kart Dağıtıcı
-**Ana Sayfa > Araçlar > Kart Dağıtıcı**: her el için puan (HP) ve renk uzunluğu aralıkları ve dağıtıcı belirleyerek istediğiniz özellikte dağılımlar bulur.
+**Ana Sayfa > Araçlar > Kart Dağıtıcı**: Her el için puan (HP) ve renk uzunluğu aralıkları ve dağıtıcı belirleyerek istediğiniz özellikte dağılımlar bulur.
 - **Oluştur**/**Çalıştır** koşulu sağlayan dağılımları tarar; **Durdur** aramayı keser.
-- **İhale Belirle**: dağılımın belirli bir ihale ile eşleşmesini ister (örneğin bir konvansiyon kullanılsın).
+- **İhale Belirle**: Dağılımın belirli bir ihale ile eşleşmesini ister (örneğin bir konvansiyon kullanılsın).
 - Bulunanları **Kaydet** ile PBN olarak saklar ya da **Oyna** ile hemen oynarsınız.
-- **N/S ve E/W Ortaklık Profili**: aramada kullanılacak profiller.
+- **N/S ve E/W Ortaklık Profili**: Aramada kullanılacak profiller.
 
 ## Kendi dağılımlarınızı oynamak
 - **Oyun Ayarları > Dağıtım > Kullanıcı Girişli Dağılım**'ı seçip bir PBN dosyası gösterin. Bordlar sırayla oynanır.
@@ -23,5 +23,5 @@ PBN (Portable Bridge Notation, `.pbn`) briç dağılımlarını düz metin olara
 
 ## Bordu kaydetmek
 - Deal Complete penceresinde **Dağılımı PPL Olarak Kaydet**: ad, kısa açıklama ve yorum girip PBN dosyasına kaydedersiniz. Var olan dosya seçilirse bord sonuna eklenir.
-- **Bu Dağılımı Yazdır**: bordun özetini yazıcıya gönderir.
-- **Eylemler > İhale Numarasını Kopyala**: dağılımın numarasını panoya alır.
+- **Bu Dağılımı Yazdır**: Bordun özetini yazıcıya gönderir.
+- **Eylemler > İhale Numarasını Kopyala**: Dağılımın numarasını panoya kopyalar.

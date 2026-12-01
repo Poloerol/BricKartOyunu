@@ -17,18 +17,18 @@
 
 ## Oyun denemeleri
 Açıcının 1M açılışı 2M'e yükseltildiğinde, oyun daveti için yeni renk teklifleri:
-- **Yok**: oyun denemesi yapılmaz.
-- **Uzun Renk**: en çok kayıplı olduğunuz rengi (yardım rengi) en ucuz biçimde teklif edersiniz.
-- **Kısa Renk**: tekil ya da void rengi teklif edersiniz; tekil/void yoksa 2NT.
-- **Hem uzun hem kısa renk**: ikisi birlikte kullanılır; kısa renk denemesinden sonra cevaplayan en ucuz teklifi yapar ve açıcı kısa rengi belirtir.
+- **Yok**: Oyun denemesi yapılmaz.
+- **Uzun Renk**: En çok kayıplı olduğunuz rengi (yardım rengi) en ucuz biçimde teklif edersiniz.
+- **Kısa Renk**: Tekil ya da void rengi teklif edersiniz; tekil/void yoksa 2NT.
+- **Hem uzun hem kısa renk**: İkisi birlikte kullanılır; kısa renk denemesinden sonra cevaplayan en ucuz teklifi yapar ve açıcı kısa rengi belirtir.
 
 ## 1NT
 Majör açılışa cevap olarak 1NT'nin anlamı:
-- **Naturel**: 6-9 HP, açıcı kendi eline göre devam eder, pas da edebilir.
-- **Forcing**: bir tur zorlayıcıdır; açıcı pas geçemez. Açıcı 6 kartlıysa majörünü tekrar eder, 3 kartlı alt renkte ya da NT'de devam eder.
-- **Yarım Forcing**: zorlayıcıdır, ancak açıcı minimum dengeli (5-3-3-2) ise pas edebilir.
+- **Naturel**: 6-9 HP, açıcı kendi eline göre devam eder, Pas da edebilir.
+- **Forcing**: Bir tur zorlayıcıdır; açıcı pas geçemez. Açıcı 6 kartlıysa majörünü tekrar eder, 3 kartlı alt renkte ya da NT'de devam eder.
+- **Yarım Forcing**: Zorlayıcıdır, ancak açıcı minimum dengeli (5-3-3-2) ise pas edebilir.
 
 ## Üçüncü el açılışlarına konvansiyonel cevaplar
 - **Yok**.
-- **Drury**: 3. ya da 4. elde açılan majörden sonra, daha önce pas geçmiş cevaplayanın 2♣ teklifi "gerçek açılış mı, hafif mi?" diye sorar; açıcı 2♦ ile zayıf (hafif) açılış olduğunu söyler.
+- **Drury**: 3. ya da 4. elde açılan majörden sonra, daha önce Pas geçmiş cevaplayanın 2♣ teklifi "gerçek açılış mı, hafif mi?" diye sorar; açıcı 2♦ ile zayıf (hafif) açılış olduğunu söyler.
 - **Ters Drury**: aynı yapı ters çalışır: açıcı 2♦ ile **güçlü** açılış olduğunu söyler.

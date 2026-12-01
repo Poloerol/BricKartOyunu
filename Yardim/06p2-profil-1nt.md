@@ -14,8 +14,8 @@ Hangi dengeli ya da yarı dengeli ellerle 1NT açılabileceği:
 
 ## 1NT Açılışlarına Cevaplar
 - **2♣**:
-  - **Naturel**: sinek teklifidir.
-  - **Stayman**: açıcıdan 4 kartlı majör sorar.
+  - **Naturel**: Sinek teklifidir.
+  - **Stayman**: Açıcıdan 4 kartlı majör sorar.
   - **Extended Stayman**: Stayman'ın genişletilmiş devamı.
   - **Puppet Stayman**: 5 kartlı majör olup olmadığını sorar.
 - **Transfer Teklifleri**: **Jacoby Transferleri** (2♦ → kupa, 2♥ → maça), **Texas Transferleri** (4♦ → kupa, 4♥ → maça, oyun seviyesinde), **Smolen** (Stayman'dan sonra 5-4 majör gösterme; Stayman'ı gerektirir).
@@ -33,7 +33,7 @@ Rakip 1NT'ye müdahale ettiğinde zayıf ve güçlü elleri ayırt eden yönteml
 Rakibin 1NT açılışına karşı müdahale sistemi: **Naturel**, **D.O.N.T.**, **Brozel**, **Hello**, **Cappelletti**, **Astro**, **Landy** (hepsi aynı anda değil, biri seçilir).
 
 ## 1NT'ye Penaltı Kontrası Sonrası Kaçış
-Rakip 1NT'ye cezai kontra yaptığında kaçış yöntemi:
+Rakip 1NT'ye ceza kontra yaptığında kaçış yöntemi:
 - **Naturel**: yapay anlam yoktur.
 - **Robinson**, **Exit transfer** (kontra sonrası redkontra sinek, 2♣ karo, 2♦ kupa, 2♥ maça transferidir), **D.O.N.T. (Kaçış)**, **Helvic**: ikili ya da tek renkli elleri ikinci seviyede göstermek için farklı yöntemler.
 

@@ -6,7 +6,7 @@ Briç Kart Oyunu (BKO), bilgisayara karşı briç oynamanızı, ihale ve kart oy
 - **Ana Sayfa > Oyna > Briç Oyna** ile masayı açın.
 - Kartlar dağıtılır; sıra size gelince teklif panelinden çağrınızı seçin. Diğer oyuncular seçili ihale sistemiyle teklif verir.
 - İhale bitince kontrat, deklaran ve dummy belirlenir. Kart oynama sırası sizdeyse kartınıza tıklayarak oynarsınız.
-- 13 löve bitince **Deal Complete** penceresi açılır: puanlamaya, ihale ve oyun incelemesine bakabilir, sonraki ele geçebilirsiniz.
+- 13 löve bitince **İhale Sonucu** penceresi açılır: puanlamaya, ihale ve oyun incelemesine bakabilir, sonraki ele geçebilirsiniz.
 
 ## Sık kullanılan kısayollar
 - **F1**: Yardım

@@ -13,8 +13,8 @@ Bir düğmeye basınca ortada seçenekler belirir ve geri dönmek için **Geri**
 ## Menüler
 - **Dosya**: Çıkış.
 - **Ayarlar**: Oyun Ayarları, N/S ve E/W ortaklık anlaşmaları, basit anlaşmalar, ayarları sıfırlama.
-- **Görünüm**: kart yüzleri (Klasik, DEU, FRA, Sembols), kart arka yüzü, masa rengi.
-- **Yardım**: bu pencere. Kısayol **F1**.
+- **Görünüm**: Kart yüzleri (Klasik, DEU, FRA, Sembols), kart arka yüzü, masa rengi.
+- **Yardım**: Bu pencere. Kısayol **F1**.
 
 Eylemler, Değerlendirme, Eller ve İpucu menüleri Ana Sayfada pasiftir; masa açılınca etkinleşir.
 

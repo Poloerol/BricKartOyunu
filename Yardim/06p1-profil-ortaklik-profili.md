@@ -10,9 +10,9 @@ Hazır sistemlerden birini seçmek, tüm konvansiyonları o sistemin varsayılan
 - **Standart (5'li Majör, Güçlü NT)**
 - **2/1 Game Force**: Temel, Orta ve Gelişmiş düzeyler
 - **Sasson (SAS, Kısa Sinek)**
-- **Başlangıç (Basit)**: yeni başlayanlar için sade bir set
+- **Başlangıç (Basit)**: Yeni başlayanlar için sade bir set
 - **Zayıf NT (12-14)**
-- **Özel**: hazır sistemlerden hiçbirine tam uymayan, elle değiştirilmiş profil. Sihirbazdaki bir seçeneği elle değiştirirseniz sistem otomatik olarak "Özel" görünür.
+- **Özel**: Hazır sistemlerden hiçbirine tam uymayan, elle değiştirilmiş profil. Sihirbazdaki bir seçeneği elle değiştirirseniz sistem otomatik olarak "Özel" görünür.
 
 Bir hazır sistemi seçtikten sonra sayfaları gezip istediğiniz konvansiyonları ayrıca değiştirebilirsiniz.
 
@@ -23,8 +23,8 @@ Bir hazır sistemi seçtikten sonra sayfaları gezip istediğiniz konvansiyonlar
 
 ## İhale Agresifliği
 Beş düzeyden biri seçilir: **Çok Temkinli**, **Temkinli**, **Orta**, **Atak**, **Çok atak**. Daha atak düzeyde bilgisayar daha zayıf elle de teklif verir.
-- **Müdahale**: rakibin 1 seviye açılışına (ve varsa zayıf ikisine) müdahale etme kararı.
-- **Blokatif Açılış**: zayıf iki, 3 seviye engelleyici açılış ve zayıf sıçramalı müdahale kararı.
+- **Müdahale**: Rakibin 1 seviye açılışına (ve varsa zayıf ikisine) müdahale etme kararı.
+- **Blokatif Açılış**: Zayıf iki, 3 seviye engelleyici açılış ve zayıf sıçramalı müdahale kararı.
 - **Açılış**: 1 seviyede renk açma kararı. 1NT açılışlarını etkilemez.
 
 ## Sinyalleri Göster

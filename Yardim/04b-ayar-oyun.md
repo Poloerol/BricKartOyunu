@@ -9,9 +9,9 @@ Oyun türünü ve oyun akışının hızını belirler.
 Bilgisayarın her teklif ya da kartından önce beklediği süre: 0 (anlık), 1 ya da 2 saniye.
 
 ## Çalışan seçenekler
-- **Her zaman hızlı otomatik oyna**: otomatik oynatma çok kısa bekleme ile çalışır.
-- **Her zaman kontrat için ihale**: eliniz açılınca doğrudan ihaleye geçilir.
-- **Tek kartı otomatik oyna**: oynayabileceğiniz tek kart varsa kendiliğinden oynanır.
+- **Her zaman hızlı otomatik oyna**: Otomatik oynatma çok kısa bekleme ile çalışır.
+- **Her zaman kontrat için ihale**: Eliniz açılınca doğrudan ihaleye geçilir.
+- **Tek kartı otomatik oyna**: Oynayabileceğiniz tek kart varsa kendiliğinden oynanır.
 
 ## Henüz etkisi olmayan seçenekler
 Aşağıdakiler pencerede görünür ve kaydedilir, ancak program şu an bunları kullanmaz (ileride bağlanacak):

@@ -10,7 +10,7 @@ Her satırın açık olması, o açılış ya da durum için SAS tablosunun kull
 - **2♦ Açılış Sistemi**, **2♥ Cevap Sistemi**, **2♠ Cevap Sistemi**: iki seviye açılışlar ve cevapları.
 - **2NT Cevap Sistemi**: 2NT açılışına cevaplar. Açıkken Texas transferleri uygulanmaz: 2NT-4♦ ve 4♥/4♠ SAS'ın kendi anlamlarını taşır.
 - **Araya Giriş Cevapları**: ortağın araya girişine cevaplar; rakip 1 seviyede açtığında ve sağdaki rakip pas dediğinde.
-- **İki Renkli Araya Girişler**: rakibin açılışına iki renkli araya girişin gelişimi.
+- **İki Renkli Araya Girişler**: Rakibin açılışına iki renkli araya girişin gelişimi.
 
 ## Nerede?
 - **1♣ ve 1♦ cevap sistemleri** bu sayfada değil, **4. sayfa (Minör Açılışlar)** altındadır.
