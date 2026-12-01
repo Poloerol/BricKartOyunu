@@ -55,6 +55,7 @@
             this.BtnKontratAyar.TabIndex = 1;
             this.BtnKontratAyar.Text = "Kontratı Ayarla";
             this.BtnKontratAyar.UseVisualStyleBackColor = true;
+            this.BtnKontratAyar.Click += new System.EventHandler(this.BtnKontratAyar_Click);
             // 
             // BtnElDegistir
             // 

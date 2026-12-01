@@ -160,6 +160,32 @@ namespace BricKartOyunu.Forms
             this.Close();
         }
 
+        // İhale yapmadan kontratı elle belirleyip oyuna geçer.
+        private void BtnKontratAyar_Click(object sender, EventArgs e)
+        {
+            var onceki = _bricOyna.SeciliElGorunumu;
+            using (var f = new KontratBelirleForm(_bricOyna))
+            {
+                Point ekran = _bricOyna.playZonePanel.PointToScreen(Point.Empty);
+                Size boyut = _bricOyna.playZonePanel.Size;
+                f.Location = new Point(
+                    ekran.X + (boyut.Width - f.Width) / 2,
+                    ekran.Y + (boyut.Height - f.Height) / 2);
+
+                Hide();   // iki pencere üst üste durmasın, eller de görünsün
+                if (f.ShowDialog(_bricOyna) != DialogResult.OK)
+                {
+                    _bricOyna.ElGorunumuDegistir(onceki);
+                    Show(_bricOyna);
+                    return;
+                }
+
+                var oyun = _bricOyna;
+                ProgramatikKapat();
+                oyun.KontratiElleBaslat(f.Kontrat, f.Deklaran, f.KontrCarpani, f.AtakRengi, f.AtakDegeri);
+            }
+        }
+
         private void BtnOyundanCik_Click(object sender, EventArgs e)
         {
             // 🔹 DÜZELTME: Burada AnaSayfa'yı AYRICA aramıyor/oluşturmuyoruz.

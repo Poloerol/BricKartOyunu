@@ -362,6 +362,33 @@ namespace BricKartOyunu
             }
 
         }
+        /// <summary>Şu anki el görünümü (yalnız Güney / hepsi / D-B / K-G).</summary>
+        public ElGorunumu SeciliElGorunumu
+        {
+            get
+            {
+                if (hepsiniGösterToolStripMenuItem.Checked) return ElGorunumu.Hepsi;
+                if (BtnEW.Checked) return ElGorunumu.DoguBati;
+                if (BtnNS.Checked) return ElGorunumu.KuzeyGuney;
+                return ElGorunumu.Guney;
+            }
+        }
+
+        /// <summary>Gösterme düğmesi gibi davranır: seçili görünüm yeniden istenirse yalnız Güney'e döner.</summary>
+        public void ElGorunumuDegistir(ElGorunumu gorunum)
+        {
+            switch (gorunum)
+            {
+                case ElGorunumu.Hepsi: BtnHepsi_Click(this, EventArgs.Empty); break;
+                case ElGorunumu.DoguBati: BtnEW_Click(this, EventArgs.Empty); break;
+                case ElGorunumu.KuzeyGuney: BtnNS_Click(this, EventArgs.Empty); break;
+                default:   // yalnız Güney: açık olan görünümü kapat
+                    var acik = SeciliElGorunumu;
+                    if (acik != ElGorunumu.Guney) ElGorunumuDegistir(acik);
+                    break;
+            }
+        }
+
         private void BtnGuney_Click(object sender, EventArgs e)
         {
             // Aktif oyuncu insan oyuncu ise bu buton zaten inaktif olmalı, işlem yapma

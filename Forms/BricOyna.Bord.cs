@@ -1208,6 +1208,52 @@ namespace BricKartOyunu
             UpdatePlayerBadges();
         }
 
+        /// <summary>Verilen atak kartı, deklaranın solundaki oyuncunun elinde mi?</summary>
+        public bool AtakKartiElde(Player deklaran, string renk, int deger)
+        {
+            return OyuncuEli(SonrakiOyuncu(deklaran)).Any(k => k.Suit == renk && k.Value == deger);
+        }
+
+        /// <summary>
+        /// "Kontrat Belirle" penceresinden gelen kontratla ihale yapmadan oyunu başlatır. Deklaran Kuzey ise
+        /// ihale sonundaki gibi eller takas edilir. Atak kartı verildiyse (renk null değil) hemen oynanır.
+        /// </summary>
+        public void KontratiElleBaslat(string kontrat, Player deklaran, int kontrCarpani, string atakRengi, int atakDegeri)
+        {
+            DeklarasyonAsamasindaButonlariAktifEt();
+            // Yapılmış bir ihale yok: önceki ihalenin geçmişi kalmasın
+            IhaleGecmisiniKaydet(new List<string>(), _dealer.ToString());
+
+            if (deklaran == Player.Kuzey)
+            {
+                string kontrEk = kontrCarpani == 2 ? " XX" : kontrCarpani == 1 ? " X" : "";
+                Player atakci = SonrakiOyuncu(deklaran);
+                IhaleBilgiForm.Goster(this, "El Değişimi", kontrat, kontrEk,
+                    PlayerIsmiTurkce(deklaran), PlayerIsmiTurkce(atakci), DealerAdi, ZonAdi, Seed.ToString(),
+                    "Kontrat " + KoltukHaritasi.Ad(Player.Kuzey) + " oyuncusunda kaldı.\n\n" +
+                    "El değişimi yapılacak:\n" +
+                    "•  Kuzey ile Güney elleri yer değiştirecek\n" +
+                    "•  Doğu ile Batı elleri yer değiştirecek\n\n" +
+                    "Böylece siz deklaran olacak, " + KoltukHaritasi.Ad(Player.Kuzey) + " dummy olacak\n" +
+                    "ve Batı ilk kartını oynayacaktır.");
+                DeklarasyonElDegisiminiUygula();
+                deklaran = Player.Guney;
+            }
+
+            Player solRakip = SonrakiOyuncu(deklaran);
+            IhaleTamamlandiBaslat(kontrat, deklaran.ToString(), solRakip.ToString(), kontrCarpani);
+            DurumCubuguGuncelle();
+
+            if (atakRengi == null) return;
+            var kart = OyuncuEli(solRakip).FirstOrDefault(k => k.Suit == atakRengi && k.Value == atakDegeri);
+            if (kart == null) return;
+            // Atağı yapay zekâ seçmesin: başlatılan zamanlayıcı durdurulup seçilen kart oynanır
+            _aiTimer?.Stop();
+            _aiTimer?.Dispose();
+            _aiTimer = null;
+            KartOyna(solRakip, kart, kart.Image);
+        }
+
         private Player SonrakiOyuncu(Player mevcut)
         {
             switch (mevcut)
