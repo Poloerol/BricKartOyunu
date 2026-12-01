@@ -1215,14 +1215,76 @@ namespace BricKartOyunu
         }
 
         /// <summary>
-        /// "Kontrat Belirle" penceresinden gelen kontratla ihale yapmadan oyunu başlatır. Deklaran Kuzey ise
-        /// ihale sonundaki gibi eller takas edilir. Atak kartı verildiyse (renk null değil) hemen oynanır.
+        /// Dört eli de ihale motoruna (tarafların anlaşma profilleriyle) oynatıp çağrıları dağıtıcıdan başlayarak
+        /// döndürür. Masadaki duruma dokunmaz.
         /// </summary>
-        public void KontratiElleBaslat(string kontrat, Player deklaran, int kontrCarpani, string atakRengi, int atakDegeri)
+        public List<string> MotorIhalesi()
+        {
+            var sira = new[] { Player.Kuzey, Player.Dogu, Player.Guney, Player.Bati };
+            int ilk = Array.IndexOf(sira, _dealer);
+            bool zonNs, zonEw;
+            IhaleZonu(out zonNs, out zonEw);
+
+            var motorlar = new Dictionary<Taraf, Class.Bidding.IhaleMotoru>();
+            var durum = new Class.Bidding.BiddingState();
+            durum.Reset(_dealer);
+            var gecmis = new List<Class.Bidding.IhaleHamlesi>();
+            var teklifler = new List<string>();
+
+            for (int i = 0; i < 60 && !durum.AuctionFinished; i++)
+            {
+                Player p = sira[(ilk + i) % 4];
+                var taraf = AnlasmaYonetici.TarafOf(p);
+                Class.Bidding.IhaleMotoru motor;
+                if (!motorlar.TryGetValue(taraf, out motor))
+                    motorlar[taraf] = motor = new Class.Bidding.IhaleMotoru(AnlasmaYonetici.Mevcut(taraf));
+
+                string teklif = "Pas";
+                try
+                {
+                    string aday = motor.TeklifVer(new Class.Bidding.IhaleDurumu
+                    {
+                        AktifOyuncu = p,
+                        AktifOyuncuEli = OyuncuEli(p),
+                        Anlasma = motor.Anlasma,
+                        TurNo = 1,
+                        ZonNS = zonNs,
+                        ZonEW = zonEw,
+                        Gecmis = new List<Class.Bidding.IhaleHamlesi>(gecmis)
+                    });
+                    if (!string.IsNullOrEmpty(aday) && Class.Bidding.BidValidator.IsLegal(durum, p, Class.Bidding.Bid.Parse(aday)))
+                        teklif = aday;
+                }
+                catch (Exception ex) { System.Diagnostics.Debug.WriteLine("[MotorIhalesi] " + ex.Message); }
+
+                durum.ApplyBid(p, Class.Bidding.Bid.Parse(teklif));
+                gecmis.Add(new Class.Bidding.IhaleHamlesi { Oyuncu = p, Teklif = teklif, Sira = i + 1, GecerliMi = true });
+                teklifler.Add(teklif);
+            }
+            return teklifler;
+        }
+
+        /// <summary>MotorIhalesi sonucundaki nihai kontrat; deklaran iç koltuk olarak verilir.</summary>
+        public IhaleSonucu MotorKontrati(List<string> teklifler, out Player deklaran)
+        {
+            var sira = new[] { Player.Kuzey, Player.Dogu, Player.Guney, Player.Bati };
+            var sonuc = IhaleSonucu.Coz(teklifler, Array.IndexOf(sira, _dealer));
+            deklaran = sira[sonuc.Deklaran];
+            return sonuc;
+        }
+
+        /// <summary>
+        /// "Kontrat Belirle" penceresinden gelen kontratla ihale yapmadan oyunu başlatır. Deklaran Kuzey ise
+        /// ihale sonundaki gibi eller takas edilir. Atak kartı verildiyse (renk null değil) hemen oynanır;
+        /// verilmediyse atağı sırası gelen oyuncu (yapay zekâ ya da insan) yapar.
+        /// </summary>
+        /// <param name="ihale">Kontratı doğuran ihale (dağıtıcıdan başlayarak); elle değiştirildiyse boş.</param>
+        public void KontratiElleBaslat(string kontrat, Player deklaran, int kontrCarpani, string atakRengi, int atakDegeri,
+                                       List<string> ihale)
         {
             DeklarasyonAsamasindaButonlariAktifEt();
-            // Yapılmış bir ihale yok: önceki ihalenin geçmişi kalmasın
-            IhaleGecmisiniKaydet(new List<string>(), _dealer.ToString());
+            // Kontrata uyan ihale yoksa liste boştur: önceki ihalenin geçmişi kalmasın
+            IhaleGecmisiniKaydet(ihale ?? new List<string>(), _dealer.ToString());
 
             if (deklaran == Player.Kuzey)
             {

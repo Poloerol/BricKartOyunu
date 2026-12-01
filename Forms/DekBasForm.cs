@@ -182,7 +182,7 @@ namespace BricKartOyunu.Forms
 
                 var oyun = _bricOyna;
                 ProgramatikKapat();
-                oyun.KontratiElleBaslat(f.Kontrat, f.Deklaran, f.KontrCarpani, f.AtakRengi, f.AtakDegeri);
+                oyun.KontratiElleBaslat(f.Kontrat, f.Deklaran, f.KontrCarpani, f.AtakRengi, f.AtakDegeri, f.IhaleGecmisi);
             }
         }
 

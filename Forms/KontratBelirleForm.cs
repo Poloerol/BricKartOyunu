@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 using BricKartOyunu.Class;
@@ -16,7 +17,7 @@ namespace BricKartOyunu.Forms
     public class KontratBelirleForm : Form
     {
         private static readonly Player[] FizikselKoltuklar = { Player.Kuzey, Player.Dogu, Player.Guney, Player.Bati };
-        private static readonly string[] KozAd = { "Sinek", "Karo", "Kupa", "Maça", "Kozsuz" };
+        private static readonly string[] KozAd = { "Sinek", "Karo", "Kupa", "Maça", "Sanzatu" };
         private static readonly string[] KozSimge = { "♣", "♦", "♥", "♠", "NT" };
         private static readonly string[] KartRengi = { "Sinek", "Karo", "Kupa", "Maça" };
         private static readonly string[] KartAd = { "2", "3", "4", "5", "6", "7", "8", "9", "10", "Vale", "Kız", "Papaz", "As" };
@@ -36,6 +37,54 @@ namespace BricKartOyunu.Forms
         public string AtakRengi { get { return _atakBelirle.Checked ? KartRengi[_renk.SelectedIndex] : null; } }
         /// <summary>İlk atak kartının değeri (2–14).</summary>
         public int AtakDegeri { get { return _kart.SelectedIndex + 2; } }
+
+        // Motorun ihalesi ve ondan çıkan öneri (herkes pas geçtiyse ya da masa yoksa _oneri null)
+        private List<string> _motorIhalesi;
+        private string _oneri;
+
+        /// <summary>Seçim motorun önerisiyle aynıysa motorun ihalesi, kullanıcı değiştirdiyse boş liste.</summary>
+        public List<string> IhaleGecmisi
+        {
+            get { return _oneri != null && _oneri == SecimAnahtari() ? new List<string>(_motorIhalesi) : new List<string>(); }
+        }
+
+        private string SecimAnahtari() { return Kontrat + "|" + Deklaran + "|" + KontrCarpani; }
+
+        /// <summary>Alanları motorun bu dağılımda ulaştığı kontratla doldurur.</summary>
+        private void MotorOnerisiniUygula()
+        {
+            _motorIhalesi = _bricOyna.MotorIhalesi();
+            Player deklaran;
+            var sonuc = _bricOyna.MotorKontrati(_motorIhalesi, out deklaran);
+            if (sonuc.Pas)
+            {
+                Controls.Add(new Label { Text = "Motor: herkes\npas geçiyor", AutoSize = true, Location = new Point(178, 170) });
+                return;
+            }
+            _seviye.SelectedIndex = sonuc.Seviye - 1;
+            _koz.SelectedIndex = sonuc.Koz == 4 ? 4 : 3 - sonuc.Koz;   // IhaleSonucu: 0=♠ .. 3=♣, 4=NT
+            _deklaran.SelectedIndex = Array.IndexOf(FizikselKoltuklar, KoltukHaritasi.Fiz(deklaran));
+            _kontr.SelectedIndex = (int)sonuc.Kontr;
+            _oneri = SecimAnahtari();
+        }
+
+        private void InitializeComponent()
+        {
+            this.SuspendLayout();
+            // 
+            // KontratBelirleForm
+            // 
+            this.ClientSize = new System.Drawing.Size(284, 261);
+            this.Name = "KontratBelirleForm";
+            this.Load += new System.EventHandler(this.KontratBelirleForm_Load);
+            this.ResumeLayout(false);
+
+        }
+
+        private void KontratBelirleForm_Load(object sender, EventArgs e)
+        {
+
+        }
 
         public KontratBelirleForm(BricOyna bricOyna)
         {
@@ -87,6 +136,8 @@ namespace BricKartOyunu.Forms
 
             AcceptButton = tamam;
             CancelButton = iptal;
+
+            if (_bricOyna != null) MotorOnerisiniUygula();
         }
 
         private void Tamam_Click(object sender, EventArgs e)

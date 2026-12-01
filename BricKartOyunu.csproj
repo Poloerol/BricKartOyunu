@@ -751,6 +751,9 @@
     <EmbeddedResource Include="Forms\KartDagitici.resx">
       <DependentUpon>KartDagitici.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\KontratBelirleForm.resx">
+      <DependentUpon>KontratBelirleForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\Konvansiyon.resx">
       <DependentUpon>Konvansiyon.cs</DependentUpon>
     </EmbeddedResource>
