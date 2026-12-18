@@ -248,7 +248,7 @@ namespace BricKartOyunu
         }
 
         // ─── Düşünme süresi sayacı: Seed panelinin altında, yapay zekâ ~1 sn'den uzun düşününce görünür ───
-        // Görünüm Seed Yönetimi paneliyle aynı: koyu başlık ("Düşünüyor...") + krem gövde; gövdedeki Seed kutusu satırında
+        // Görünüm Seed Yönetimi paneliyle aynı: koyu başlık ("Doğu / Düşünüyor...") + krem gövde; gövdedeki Seed kutusu satırında
         // soldan sağa dolan ilerleme çubuğu. Süre sınırı (Düzey Ayarları) aşılırsa çubuk kayan bloğa döner.
         private Panel _dusunmePanel;
         private string _dusunmeOyuncu = "";
@@ -293,16 +293,11 @@ namespace BricKartOyunu
             var baslik = new Rectangle(0, 0, w, 22);
             using (var br = new SolidBrush(Color.FromArgb(60, 60, 90))) g.FillRectangle(br, baslik);
             using (var f = new Font("Segoe UI", 8.5F, FontStyle.Bold))
-                TextRenderer.DrawText(g, "Düşünüyor...", f, baslik, Color.White,
+                TextRenderer.DrawText(g, _dusunmeOyuncu + " / Düşünüyor...", f, baslik, Color.White,
                     TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
 
-            // Sol etiket: düşünen oyuncu (Seed: etiketinin yerinde)
-            using (var f = new Font("Segoe UI", 9F, FontStyle.Regular))
-                TextRenderer.DrawText(g, _dusunmeOyuncu, f, new Rectangle(6, 30, 46, 22), Color.FromArgb(80, 80, 80),
-                    TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
-
             // İlerleme çubuğu (Seed kutusunun yerinde)
-            var cubuk = new Rectangle(54, 30, Math.Max(40, w - 54 - 10), 22);
+            var cubuk = new Rectangle(10, 30, Math.Max(40, w - 20), 22);
             g.FillRectangle(Brushes.White, cubuk);
             var ic = Rectangle.Inflate(cubuk, -2, -2);
             Rectangle dolu;

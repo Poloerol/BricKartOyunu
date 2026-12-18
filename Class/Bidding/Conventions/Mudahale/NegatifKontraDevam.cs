@@ -20,7 +20,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
     ///
     /// Öncelik 22: Responsive Double Cevap ile aynı grup; Temel Mantık yedeğinden önce.
     /// </summary>
-    public class NegatifKontraDevam : IKonvansiyon
+    public class NegatifKontraDevam : IKonvansiyon, IBilincliPas
     {
         public string Ad => "Negatif Kontra Devam";
         public string Aciklama => "Ortağın negatif kontrasından sonra açıcının ikinci teklifi";
@@ -44,8 +44,35 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             return true;
         }
 
+        /// <summary>
+        /// Negatif kontracının ikinci sözü: ortağım açtı, rakip girdi, ben kontra dedim, ortağım kontramın majörünü söyledi.
+        /// Ortağın en ucuz seviyedeki tekrarı minimumdur (güçlü olsa sıçrardı).
+        /// </summary>
+        private static bool Cevapci(IhaleDurumu d, out string major, out int sicrama)
+        {
+            major = null; sicrama = 0;
+            if (d == null || d.AktifOyuncuEli == null || d.AktifOyuncuEli.Count != 13 || d.IhaleBittiMi()) return false;
+            var son = d.Gecmis.LastOrDefault();
+            if (son == null || !son.PasMi || !d.Rakipler.Contains(son.Oyuncu)) return false;
+            var g = d.Gecmis.Where(h => h.GercekTeklifMi || h.KontrMi || h.SKontrMi).ToList();
+            if (g.Count != 4) return false;
+            if (g[0].Oyuncu != d.Partner || !g[0].GercekTeklifMi || g[0].Seviye != 1 || g[0].Koz == "NT") return false;
+            if (!d.Rakipler.Contains(g[1].Oyuncu) || !g[1].GercekTeklifMi || g[1].Koz == "NT" || g[1].Seviye > 3) return false;
+            if (!g[2].KontrMi || g[2].Oyuncu != d.AktifOyuncu) return false;
+            var t = g[3];
+            if (t.Oyuncu != d.Partner || !t.GercekTeklifMi || (t.Koz != "Kupa" && t.Koz != "Maça")) return false;
+            if (t.Koz == g[0].Koz || t.Koz == g[1].Koz || ElDegerlendirici.RenkUzunlugu(d.AktifOyuncuEli, t.Koz) < 4) return false;
+            string ucuz = KozYardimcisi.YasalaYukselt("1" + KozYardimcisi.KozSembolu(t.Koz), g[1].Teklif);
+            sicrama = t.Seviye - (ucuz[0] - '0');
+            if (t.Seviye >= 4 || sicrama < 0 || sicrama > 1) return false;
+            major = t.Koz;
+            return true;
+        }
+
         public bool UygunMu(IhaleDurumu durum)
         {
+            string cm; int cs;
+            if (Cevapci(durum, out cm, out cs)) return true;
             IhaleHamlesi a, m;
             if (!Dizi(durum, out a, out m)) return false;
             int uzun = ElDegerlendirici.RenkUzunlugu(durum.AktifOyuncuEli, m.Koz);
@@ -62,6 +89,17 @@ namespace BricKartOyunu.Class.Bidding.Conventions
 
         public string TeklifVer(IhaleDurumu durum)
         {
+            string cm; int cs;
+            if (Cevapci(durum, out cm, out cs))
+            {
+                int puan = ElDegerlendirici.ToplamPuan(durum.AktifOyuncuEli, cm);
+                string oyun = "4" + KozYardimcisi.KozSembolu(cm);
+                if (cs == 1) return puan >= 9 ? oyun : "Pas";                 // ortak sıçradı: 16-18
+                if (puan >= 13) return oyun;
+                if (puan < 11) return "Pas";
+                int seviye = durum.Gecmis.Last(h => h.GercekTeklifMi).Seviye + 1;   // davet
+                return seviye >= 4 ? oyun : seviye + KozYardimcisi.KozSembolu(cm);
+            }
             IhaleHamlesi acis, mud;
             if (!Dizi(durum, out acis, out mud)) return "Pas";
             var el = durum.AktifOyuncuEli;
@@ -77,7 +115,14 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                 .OrderByDescending(r => ElDegerlendirici.RenkUzunlugu(el, r))
                 .ThenBy(r => Array.IndexOf(sira, r))
                 .FirstOrDefault();
-            if (major != null) return En(major);
+            if (major != null)
+            {
+                string ucuz = En(major);
+                if (hp < 16) return ucuz;
+                // Güçlü açıcı minimum gibi görünmesin: 16-18 sıçrar, 19+ oyunu söyler
+                int seviye = hp >= 19 ? 4 : Math.Min(4, ucuz[0] - '0' + 1);
+                return Math.Max(seviye, ucuz[0] - '0') + KozYardimcisi.KozSembolu(major);
+            }
 
             // 2) 6+ kartlı kendi rengim
             if (ElDegerlendirici.RenkUzunlugu(el, acis.Koz) >= 6) return En(acis.Koz);

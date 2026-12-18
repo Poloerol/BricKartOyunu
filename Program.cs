@@ -11,6 +11,7 @@ namespace BricKartOyunu
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            Buton3D.Baslat();   // bütün butonlar 3B görünümlü
 
             try
             {

@@ -48,6 +48,36 @@ namespace BricKartOyunu.Class.Bidding.Conventions
         // ═════════════════════════════════════════════════════════════════
         // ANA GİRİŞ
         // ═════════════════════════════════════════════════════════════════
+        /// <summary>
+        /// Pas geçmiş el, ortak 1♠ açtı, bende tam 3 maça + 5'li kupa: 4♠'e sıçramak yerine 2♥ ile kupa uyumu aranır
+        /// (Bord 8: 9 kartlık kupa uyumu dururken 4-1 dağılan maçada 4♠). Açıcı ve cevapçının devam teklifleri de burada.
+        /// Dönüş null: bu dizi değil.
+        /// </summary>
+        private string PasliElKupa(IhaleDurumu d, List<Card> el, int hp, List<IhaleHamlesi> g, List<IhaleHamlesi> gercek)
+        {
+            if (gercek.Count < 1 || gercek.Count > 3) return null;
+            if (g.Any(h => !h.PasMi && !h.GercekTeklifMi)) return null;                        // kontra yok
+            if (gercek.Any(h => d.Rakipler.Contains(h.Oyuncu))) return null;                   // rakip konuşmamış
+            var acis = gercek[0];
+            if (acis.Teklif != "1♠") return null;
+            Player cevapci = acis.Oyuncu == d.Partner ? d.AktifOyuncu : d.Partner;
+            if (!g.TakeWhile(h => h != acis).Any(h => h.PasMi && h.Oyuncu == cevapci)) return null;   // pas geçmiş el
+            int kupa = ElDegerlendirici.RenkUzunlugu(el, "Kupa");
+
+            if (gercek.Count == 1)
+                return acis.Oyuncu == d.Partner && hp >= 10 && kupa >= 5 && ElDegerlendirici.RenkUzunlugu(el, "Maça") == 3 ? "2♥" : null;
+
+            if (gercek[1].Teklif != "2♥") return null;
+            if (gercek.Count == 2)
+            {
+                if (acis.Oyuncu != d.AktifOyuncu || kupa < 4) return null;
+                int puan = ElDegerlendirici.ToplamPuan(el, "Kupa");
+                return puan >= 15 ? "4♥" : puan >= 12 ? "3♥" : "Pas";
+            }
+            if (acis.Oyuncu != d.Partner || gercek[2].Teklif != "3♥") return null;
+            return hp >= 10 ? "4♥" : "Pas";
+        }
+
         public string TeklifVer(IhaleDurumu d)
         {
             var el = d?.AktifOyuncuEli;
@@ -68,6 +98,9 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             bool ortakKonustu = gercek.Any(h => h.Oyuncu == d.Partner);
             bool benKonustum = gercek.Any(h => h.Oyuncu == d.AktifOyuncu);
             bool rakipKonustu = gercek.Any(h => d.Rakipler.Contains(h.Oyuncu));
+
+            string pgk = PasliElKupa(d, el, hp, g, gercek);
+            if (pgk != null) return pgk;
 
             // 2a. Ortak 3 seviyesindeki rakip engel açılışına takeout kontra yaptı, sağdaki rakip pas: pas yok (ceza pası hariç)
             string tk = OrtakTakeoutKontrasinaCevap(d, el, hp, dengeli, g, gercek);
@@ -1293,7 +1326,14 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             int ucuz = Cheapest(d, fit);
 
             // Oyun gücü varsa oyuna git (rakip engel yapsa bile)
-            if (est >= 26.5 && T >= 4 && ucuz <= T) return Seviye(d, fit, T);
+            if (est >= 26.5 && T >= 4 && ucuz <= T)
+            {
+                // Minör uyumda dengeli el ve rakip renginde durdurucu varsa 5m yerine 3NT (Bord 56: 1♣-(1♥)-5♣ yerine 3NT).
+                if (!Major(fit) && dengeli && Cheapest(d, "NT") <= 3 && NTOlur(el, rakipRenkleri) && rakipRenkleri.Count > 0 &&
+                    !gercek.Any(h => h.Oyuncu == d.AktifOyuncu))
+                    return Seviye(d, "NT", 3);
+                return Seviye(d, fit, T);
+            }
 
             // Yarış: ancak yeterli puan + LOTT izin veriyorsa ve ortak zaten güç gösterdiyse
             bool ortakGuc = ar.Min >= 6;

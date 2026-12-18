@@ -57,12 +57,19 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                     {
                         string r5 = z.Kupa >= z.Maca ? "♥" : "♠";
                         if (m5 >= 6 && z.Hp >= 12) return "6" + r5;     // slam değeri: doğrudan (eski kural)
-                        if (m5 >= 6 && z.Hp >= 4) return null;          // oyun değeri 6+: Texas (4♦/4♥)
+                        // oyun değeri 6+: Texas açıksa 4♦/4♥ ona kalır; kapalıysa transfer (Bord 120: 6♠ ile 3NT deniyordu)
+                        bool texas = z.D != null && z.D.Anlasma != null && z.D.Anlasma.TexasTransfers;
+                        if (m5 >= 6 && z.Hp >= 4 && texas) return null;
                         return z.Kupa >= z.Maca ? "3♦" : "3♥";           // transfer
                     }
                     return null;
                 }
             }
+
+            // 2♣-2♦-3NT (dengeli 25-27): 5+ majör varsa oyun majörde (Bord 93: 10 kartlık kupa uyumu kaçıyordu)
+            if (z.Es("O:2♣", "B:2♦", "O:3NT") && z.Hp <= 6 && Math.Max(z.Maca, z.Kupa) >= 5)
+                return z.Kupa >= z.Maca ? "4♥" : "4♠";
+            if (z.Es("B:2♣", "O:2♦", "B:3NT", "O:4♥") || z.Es("B:2♣", "O:2♦", "B:3NT", "O:4♠")) return "Pas";
 
             // Cevapçı: 2NT sonrası
             if (z.Es("O:2NT") || ikiSinek)

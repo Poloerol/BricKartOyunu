@@ -20,6 +20,11 @@ namespace BricKartOyunu.Forms
         private const string KulupListesiUrl = SiteKoku + "/?lang=tr";
         private const string VarsayilanKulup = "marmaris";
         private static readonly string KulupDosyasi = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "PBNDonusturucu", "kulup.txt");
+        private static readonly string KaynakDosyasi = Path.Combine(Path.GetDirectoryName(KulupDosyasi), "kaynak.txt");
+        private static readonly string BsKulupDosyasi = Path.Combine(Path.GetDirectoryName(KulupDosyasi), "kulup-bs.txt");
+        private static readonly string KlasorDosyasi = Path.Combine(Path.GetDirectoryName(KulupDosyasi), "klasor.txt");
+        private ComboBox cmbKaynak;
+        private bool Bs { get { return cmbKaynak.SelectedIndex == 1; } }
 
         private TextBox txtLink;
         private ComboBox cmbKulup, cmbAy;
@@ -48,7 +53,7 @@ namespace BricKartOyunu.Forms
 
         private void ArayuzuOlustur()
         {
-            Text = "Vugraph Briç Kulüpleri PBN Dönüştürücü";
+            Text = "Briç Turnuvaları PBN Dönüştürücü";
             ClientSize = new Size(700, 640);
             StartPosition = FormStartPosition.CenterScreen;
             FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -98,22 +103,35 @@ namespace BricKartOyunu.Forms
                 Location = new Point(20, 552), Width = 660, Height = 40, Font = new Font("Segoe UI", 10f, FontStyle.Bold),
                 BackColor = Color.FromArgb(0, 120, 215), ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Enabled = false
             };
-            btnKaydet.Click += (s, e) => Kaydet();
+            btnKaydet.Click += async (s, e) => await Kaydet();
 
             lblDurum = new Label { Text = "Hazır. Ay ve yılı seçip 'Takvimi Getir'e basın.", Location = new Point(20, 614), AutoSize = true, ForeColor = Color.DimGray, Font = new Font("Segoe UI", 8.5f) };
 
             Controls.AddRange(new Control[] { lblKulup, cmbKulup, btnKulup, lblTakvim, cmbAy, nudYil, btnTakvim, lstTurnuva, btnCiftler, txtLink, btnLink, ipucu,
                                               lblTurnuvaBilgi, lstCift, chkSaha, btnKaydet, lblDurum });
+
+            // En üste kaynak seçimi satırı: diğer her şey aşağı kayar
+            const int kaydirma = 34;
+            foreach (Control c in Controls) c.Top += kaydirma;
+            ClientSize = new Size(ClientSize.Width, ClientSize.Height + kaydirma);
+            var lblKaynak = new Label { Text = "Kaynak:", Location = new Point(20, 20), AutoSize = true, Font = kalin };
+            cmbKaynak = new ComboBox { Location = new Point(75, 16), Width = 260, DropDownStyle = ComboBoxStyle.DropDownList };
+            cmbKaynak.Items.AddRange(new object[] { "Vugraph (clubs.vugraph.com)", "Bridge Solutions (bridgesoln.com)" });
+            cmbKaynak.SelectedIndex = Oku(KaynakDosyasi, "1") == "0" ? 0 : 1;
+            chkSaha.Enabled = !Bs;
+            cmbKaynak.SelectionChangeCommitted += async (s, e) => await KaynakDegisti();
+            Controls.AddRange(new Control[] { lblKaynak, cmbKaynak });
         }
 
         private void Mesgul(bool mesgul)
         {
-            btnTakvim.Enabled = btnCiftler.Enabled = btnLink.Enabled = btnKulup.Enabled = cmbKulup.Enabled = !mesgul;
+            btnTakvim.Enabled = btnCiftler.Enabled = btnLink.Enabled = btnKulup.Enabled = cmbKulup.Enabled = cmbKaynak.Enabled = !mesgul;
             btnKaydet.Enabled = !mesgul && lstCift.Items.Count > 0;
             Cursor = mesgul ? Cursors.WaitCursor : Cursors.Default;
         }
 
         private KulupOge SeciliKulup { get { return cmbKulup.SelectedItem as KulupOge; } }
+        private string KulupKodu { get { var k = SeciliKulup; return k != null ? k.Kod : VarsayilanKulup; } }
 
         private string Taban
         {
@@ -131,9 +149,9 @@ namespace BricKartOyunu.Forms
             Mesgul(true);
             try
             {
-                lblDurum.Text = "Kayıtlı kulüpler okunuyor (clubs.vugraph.com)...";
-                string html = await Indir(KulupListesiUrl);
-                var liste = Vugraph.KulupListesiAyristir(html);
+                lblDurum.Text = "Kayıtlı kulüpler okunuyor ...";
+                string html = await Indir(Bs ? BridgeSolutions.SiteKoku + "/clubs" : KulupListesiUrl);
+                var liste = Bs ? BridgeSolutions.KulupListesiAyristir(html) : Vugraph.KulupListesiAyristir(html);
                 if (liste.Count == 0) throw new Exception("Kulüp listesi sayfada bulunamadı.");
 
                 string istenen = SeciliKulup != null ? SeciliKulup.Kod : SonKulupKodu();
@@ -159,10 +177,42 @@ namespace BricKartOyunu.Forms
             finally { Mesgul(false); }
         }
 
-        private string SonKulupKodu()
+        private static string Oku(string dosya, string yoksa)
         {
-            try { if (File.Exists(KulupDosyasi)) return File.ReadAllText(KulupDosyasi).Trim(); } catch { }
-            return VarsayilanKulup;
+            try { if (File.Exists(dosya)) return File.ReadAllText(dosya).Trim(); } catch { }
+            return yoksa;
+        }
+
+        private static void Yaz(string dosya, string deger)
+        {
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(dosya));
+                File.WriteAllText(dosya, deger);
+            }
+            catch { }
+        }
+
+        private string SonKulupKodu() { return Oku(Bs ? BsKulupDosyasi : KulupDosyasi, VarsayilanKulup); }
+
+        private async Task KaynakDegisti()
+        {
+            Yaz(KaynakDosyasi, cmbKaynak.SelectedIndex.ToString());
+            chkSaha.Enabled = !Bs;   // Bridge Solutions çift sayfasında diğer masaların sonucu yok
+            cmbKulup.Items.Clear();
+            cmbKulup.Text = "";
+            oncekiKulup = "";
+            Temizle();
+            await KuluplariGetir();
+        }
+
+        private void Temizle()
+        {
+            lstTurnuva.Items.Clear();
+            lstCift.Items.Clear();
+            lblTurnuvaBilgi.Text = "";
+            turnuva = null;
+            btnKaydet.Enabled = false;
         }
 
         private string oncekiKulup = "";
@@ -180,18 +230,9 @@ namespace BricKartOyunu.Forms
             }
             if (string.Equals(oncekiKulup, k.Kod, StringComparison.OrdinalIgnoreCase)) return;
             oncekiKulup = k.Kod;
-            lstTurnuva.Items.Clear();
-            lstCift.Items.Clear();
-            lblTurnuvaBilgi.Text = "";
-            turnuva = null;
-            btnKaydet.Enabled = false;
+            Temizle();
             lblDurum.Text = k.Ad + " seçildi. 'Takvimi Getir'e basın.";
-            try
-            {
-                Directory.CreateDirectory(Path.GetDirectoryName(KulupDosyasi));
-                File.WriteAllText(KulupDosyasi, k.Kod);
-            }
-            catch { }
+            Yaz(Bs ? BsKulupDosyasi : KulupDosyasi, k.Kod);
         }
 
         private async Task<string> Indir(string url)
@@ -209,8 +250,10 @@ namespace BricKartOyunu.Forms
             {
                 int ay = cmbAy.SelectedIndex + 1, yil = (int)nudYil.Value;
                 lblDurum.Text = AyAdlari[ay - 1] + " " + yil + " takvimi okunuyor...";
-                string html = await Indir(Taban + "/calendar/" + yil + "-" + ay.ToString("00"));
-                var liste = Vugraph.TakvimAyristir(html, ay, yil);
+                string html = await Indir(Bs ? BridgeSolutions.SiteKoku + "/club/" + KulupKodu
+                                             : Taban + "/calendar/" + yil + "-" + ay.ToString("00"));
+                var liste = Bs ? BridgeSolutions.TakvimAyristir(html).FindAll(t => t.Gun.Month == ay && t.Gun.Year == yil)
+                               : Vugraph.TakvimAyristir(html, ay, yil);
                 lstTurnuva.Items.Clear();
                 foreach (var t in liste) lstTurnuva.Items.Add(t);
                 if (liste.Count > 0)
@@ -218,7 +261,8 @@ namespace BricKartOyunu.Forms
                     lstTurnuva.SelectedIndex = lstTurnuva.Items.Count - 1;
                     lblDurum.Text = liste.Count + " turnuva listelendi. Birini seçip çift tıklayın ya da 'Çiftlerini Getir'e basın.";
                 }
-                else lblDurum.Text = "Bu ayda turnuva bulunamadı.";
+                else lblDurum.Text = Bs ? "Bu ayda turnuva yok. Site yalnız son turnuvaları listeler; eskiler için bağlantı yapıştırın."
+                                        : "Bu ayda turnuva bulunamadı.";
             }
             catch (Exception ex) { Hata("Takvim okunamadı", ex); }
             finally { Mesgul(false); }
@@ -228,6 +272,12 @@ namespace BricKartOyunu.Forms
 
         private async Task LinktenAc()
         {
+            if (txtLink.Text.IndexOf("bridgesoln.com", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                await BsLinktenAc();
+                return;
+            }
+            if (Bs && txtLink.Text.IndexOf("vugraph", StringComparison.OrdinalIgnoreCase) >= 0) { cmbKaynak.SelectedIndex = 0; await KaynakDegisti(); }
             var m = Regex.Match(txtLink.Text, @"clubs\.vugraph\.com/([^/?#]+)/results/(\d{4}-\d{2}-\d{2}(?:-\d+)?)", RegexOptions.IgnoreCase);
             if (!m.Success)
             {
@@ -242,6 +292,22 @@ namespace BricKartOyunu.Forms
             cmbKulup.SelectedItem = bulunan;
             KulupDegisti();
             await CiftleriGetir(m.Groups[2].Value);
+        }
+
+        private async Task BsLinktenAc()
+        {
+            var m = Regex.Match(txtLink.Text, @"bridgesoln\.com/club/[^/?#\s]+/tournament/\d+(?:/(?:imp)?pairsummary/(\d+))?", RegexOptions.IgnoreCase);
+            if (!m.Success)
+            {
+                MessageBox.Show(this, "Geçerli bir turnuva ya da çift linki girin\n(https://bridgesoln.com/club/kulüp/tournament/numara).", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (!Bs) { cmbKaynak.SelectedIndex = 1; await KaynakDegisti(); }
+            string adres = "https://" + Regex.Replace(m.Value, @"/(?:imp)?pairsummary/\d+$", "", RegexOptions.IgnoreCase);
+            await CiftleriGetir(adres);
+            // Çift linki verildiyse o çifti seç
+            foreach (CiftOge c in lstCift.Items)
+                if (c.No.ToString() == m.Groups[1].Value) { lstCift.SelectedItem = c; break; }
         }
 
         private async Task CiftleriGetir(string eventId)
@@ -261,6 +327,7 @@ namespace BricKartOyunu.Forms
             try
             {
                 lblDurum.Text = "Turnuva sonuçları okunuyor...";
+                if (Bs) { await BsTurnuvaAc(eventId); return; }
                 string html = await Indir(Taban + "/results/" + eventId);
                 turnuva = Vugraph.TurnuvaAyristir(html, eventId);
                 turnuva.Kulup = SeciliKulup != null ? SeciliKulup.Ad : "";
@@ -281,16 +348,62 @@ namespace BricKartOyunu.Forms
             finally { Mesgul(false); }
         }
 
+        private async Task BsTurnuvaAc(string adres)
+        {
+            string html = await Indir(adres);
+            var t = BridgeSolutions.TurnuvaAyristir(html, adres);
+            var kulup = SeciliKulup;
+            // Yapıştırılan link başka kulübe ait olabilir: adını listeden bul
+            string kod = Regex.Match(adres, @"/club/([^/]+)/").Groups[1].Value;
+            foreach (var o in cmbKulup.Items) { var k = o as KulupOge; if (k != null && string.Equals(k.Kod, kod, StringComparison.OrdinalIgnoreCase)) { kulup = k; break; } }
+            t.Kulup = kulup != null ? kulup.Ad : kod;
+
+            lstCift.Items.Clear();
+            lblTurnuvaBilgi.Text = "";
+            turnuva = null;
+            if (t.Ciftler.Count == 0)
+            {
+                var seanslar = BridgeSolutions.SeanslariAyristir(html, adres, t.Tarih ?? DateTime.Today);
+                if (seanslar.Count > 0)
+                {
+                    lstTurnuva.Items.Clear();
+                    foreach (var s in seanslar) lstTurnuva.Items.Add(s);
+                    lblDurum.Text = "Bu turnuvanın seansları listelendi; birini seçip çift tıklayın.";
+                }
+                else lblDurum.Text = "Bu turnuvada çift listesi yok (takım turnuvaları desteklenmiyor).";
+                return;
+            }
+            turnuva = t;
+            foreach (var c in t.Ciftler) lstCift.Items.Add(c);
+            lstCift.SelectedIndex = 0;
+            lblTurnuvaBilgi.Text = t.Ad + (t.Tarih.HasValue ? "  (" + t.Tarih.Value.ToString("dd.MM.yyyy") + ")" : "") + "  -  " + t.Ciftler.Count + " çift";
+            lblDurum.Text = "Bir çift seçip kaydet düğmesine basın.";
+        }
+
         // ───────────────────────── 3) Seçili çiftin bordlarını PBN'e kaydet ─────────────────────────
 
-        private void Kaydet()
+        private async Task Kaydet()
         {
             var cift = lstCift.SelectedItem as CiftOge;
             if (cift == null || turnuva == null) return;
 
             // Turnuvanın tüm verisi çiftlerle birlikte indi; burada yeniden indirme yok
             var atlananlar = new List<string>();
-            var bordlar = Vugraph.CiftinBordlari(turnuva, cift, atlananlar);
+            var secilenTurnuva = turnuva;
+            List<BordDetayi> bordlar;
+            if (cift.Adres.Length == 0) bordlar = Vugraph.CiftinBordlari(secilenTurnuva, cift, atlananlar);
+            else
+            {
+                // Bridge Solutions: bordlar çiftin kendi sayfasında
+                Mesgul(true);
+                try
+                {
+                    lblDurum.Text = "Çiftin bordları okunuyor...";
+                    bordlar = BridgeSolutions.CiftinBordlari(await Indir(cift.Adres), cift, atlananlar);
+                }
+                catch (Exception ex) { Hata("Bordlar okunamadı", ex); return; }
+                finally { Mesgul(false); }
+            }
             if (bordlar.Count == 0)
             {
                 string neden = atlananlar.Count > 0 ? "\n\n" + string.Join("\n", atlananlar) : "";
@@ -298,27 +411,31 @@ namespace BricKartOyunu.Forms
                 return;
             }
 
-            string tarihAd = turnuva.Tarih.HasValue ? turnuva.Tarih.Value.ToString("yyyy-MM-dd") + " " : "";
-            string onerilen = Vugraph.DosyaAdi(tarihAd + Vugraph.Ascii(turnuva.Ad) + " - " + Vugraph.Ascii(cift.Ad)) + ".pbn";
+            string tarihAd = secilenTurnuva.Tarih.HasValue ? secilenTurnuva.Tarih.Value.ToString("yyyy-MM-dd") + " " : "";
+            string onerilen = Vugraph.DosyaAdi(tarihAd + Vugraph.Ascii(secilenTurnuva.Ad) + " - " + Vugraph.Ascii(cift.Ad)) + ".pbn";
+            // Son kaydedilen klasör; yoksa ya da artık bulunamıyorsa masaüstü
+            string klasor = Oku(KlasorDosyasi, "");
+            if (!Directory.Exists(klasor)) klasor = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
             string yol;
             using (var sfd = new SaveFileDialog
             {
                 Filter = "PBN Dosyası (*.pbn)|*.pbn",
                 Title = "PBN Dosyasını Kaydet",
-                InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
+                InitialDirectory = klasor,
                 FileName = onerilen,
                 OverwritePrompt = true
             })
             {
                 if (sfd.ShowDialog(this) != DialogResult.OK) return;
                 yol = sfd.FileName;
+                Yaz(KlasorDosyasi, Path.GetDirectoryName(yol));
             }
 
             try
             {
                 var pbn = new StringBuilder();
-                pbn.Append(Vugraph.PbnBaslik(turnuva, cift, bordlar.Count));
-                foreach (var bord in bordlar) pbn.Append(Vugraph.PbnBord(turnuva, cift, bord, chkSaha.Checked));
+                pbn.Append(Vugraph.PbnBaslik(secilenTurnuva, cift, bordlar.Count));
+                foreach (var bord in bordlar) pbn.Append(Vugraph.PbnBord(secilenTurnuva, cift, bord, chkSaha.Enabled && chkSaha.Checked));
                 File.WriteAllText(yol, pbn.ToString().Replace("\r\n", "\n").Replace("\n", "\r\n"), new UTF8Encoding(false));
                 lblDurum.Text = "Tamamlandı: " + bordlar.Count + " bord kaydedildi.";
 

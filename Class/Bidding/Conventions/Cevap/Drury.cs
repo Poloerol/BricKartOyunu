@@ -55,6 +55,10 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                 durum.AktifOyuncuEli, partnerKozu);
             if (destek < 3) return false;
 
+            // 5'li kupa + tam 3 maça: 2♥ ile kupa uyumu aranır (TemelMantik.PasliElKupa)
+            if (partnerSon == "1♠" && destek == 3 &&
+                ElDegerlendirici.RenkUzunlugu(durum.AktifOyuncuEli, "Kupa") >= 5) return false;
+
             // 10+ HP
             int hp = ElDegerlendirici.HCP(durum.AktifOyuncuEli);
             if (hp < 10) return false;

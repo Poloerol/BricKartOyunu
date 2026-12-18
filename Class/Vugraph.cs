@@ -41,6 +41,7 @@ namespace BricKartOyunu.Class
     {
         public string EventId;
         public string Kulup = "";
+        public string Kaynak = "";    // PBN başlığındaki kaynak; boşsa Vugraph
         public string Ad = "";
         public DateTime? Tarih;
         public string Saat = "";
@@ -57,6 +58,7 @@ namespace BricKartOyunu.Class
         public string Ad { get { return string.Join(" - ", Oyuncular); } }
         public string Skor = "";
         public string Yon = "";    // "NS" / "EW"; sayfa vermiyorsa boş
+        public string Adres = "";  // Bridge Solutions: çift sayfası
 
         public override string ToString()
         {
@@ -249,7 +251,7 @@ namespace BricKartOyunu.Class
             return int.TryParse(Eksi(s), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out v) ? (int?)v : null;
         }
 
-        private static SahaSonucu SonucAyristir(JToken s)
+        internal static SahaSonucu SonucAyristir(JToken s)
         {
             var r = new SahaSonucu { NsCift = (int?)s["ns"] ?? 0, EwCift = (int?)s["ew"] ?? 0 };
             var skor = Dizi(s["s"]).Select(x => Metin(x)).ToArray();
@@ -336,7 +338,7 @@ namespace BricKartOyunu.Class
             return ciftler.TryGetValue(no, out c) && sira < c.Oyuncular.Length ? Ascii(c.Oyuncular[sira]) : "";
         }
 
-        private static void DogrulaEller(string[] el)
+        internal static void DogrulaEller(string[] el)
         {
             var gorulen = new HashSet<string>();
             for (int i = 0; i < 4; i++)
@@ -422,7 +424,7 @@ namespace BricKartOyunu.Class
             if (!string.IsNullOrEmpty(t.Kulup)) sb.AppendLine("% Kulup: " + Ascii(t.Kulup));
             sb.AppendLine("% Turnuva: " + Ascii(t.Ad) + (t.Tarih.HasValue ? " " + t.Tarih.Value.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture) + " " + t.Saat : ""));
             sb.AppendLine("% Cift: " + Ascii(cift.Ad) + " | Katilan cift: " + t.Ciftler.Count + " | Bord sayisi: " + bordSayisi);
-            sb.AppendLine("% Kaynak: clubs.vugraph.com event=" + t.EventId);
+            sb.AppendLine("% Kaynak: " + (t.Kaynak.Length > 0 ? t.Kaynak : "clubs.vugraph.com event=" + t.EventId));
             sb.AppendLine();
             return sb.ToString();
         }

@@ -135,6 +135,17 @@ namespace BricKartOyunu.Tests
             M("YA75 pas geçmiş el: P-P-1♣-(1♥)-?, 9 HP 3 maça, 5'li sinek, tek karo -> 3♣", TestHelpers.ElOlustur("K42", "J983", "8", "KQT85"), "3♣", "Pas", "Pas", "1♣", "1♥");
             M("YA74 1♣-(1♥)-P-P, açıcı 14 HP 6'lı sinek, 2 kupa -> 2♣ (yeniden açış)", TestHelpers.ElOlustur("J", "Q4", "AQ52", "AJ7632"), "2♣", "1♣", "1♥", "Pas", "Pas");
             M("YA76 1♦-(1♠)-Dbl-P: açıcı 4 küçük maçayla ceza pası vermez -> teklif (2♦)", TestHelpers.ElOlustur("Q762", "T83", "AQ853", "A"), "2♦", "Pas", "Pas", "1♦", "1♠", "Dbl", "Pas");
+            M("YA77 Bord 56: 1♣-(1♥), dengeli, kupa tutuk -> 5♣ değil 3NT", TestHelpers.ElOlustur("Q74", "KJ8", "J2", "KQT54"), "3NT", "1♣", "1♥");
+            M("YA78 Bord 93: 2♣-2♦-3NT, 5 kupa -> 4♥", TestHelpers.ElOlustur("QT5", "T7643", "T", "9832"), "4♥", "2♣", "Pas", "2♦", "Pas", "3NT", "Pas");
+            M("YA79 Bord 120: 2NT, 6 maça, Texas kapalı -> transfer 3♥", TestHelpers.ElOlustur("J96542", "J97", "KJT9", ""), "3♥", "Pas", "Pas", "2NT", "Pas");
+            M("YA80 1♣-(2♦)-Dbl-2♥: negatif kontracı 9 HP -> Pas (4♥ değil)", TestHelpers.ElOlustur("AK76", "QT85", "T7", "T54"), "Pas", "1♣", "2♦", "Dbl", "Pas", "2♥", "Pas");
+            M("YA81 aynı dizi, 11 puan -> davet 3♥", TestHelpers.ElOlustur("AK76", "QJ85", "T7", "T54"), "3♥", "1♣", "2♦", "Dbl", "Pas", "2♥", "Pas");
+            M("YA82 aynı dizi, 13+ puan -> 4♥", TestHelpers.ElOlustur("AK76", "KJ85", "T7", "Q54"), "4♥", "1♣", "2♦", "Dbl", "Pas", "2♥", "Pas");
+            M("YA83 (2♦)-Dbl sonrası açıcı 17 HP, 4 kupa -> 3♥ sıçrama", TestHelpers.ElOlustur("Q2", "AK43", "A4", "KJ872"), "3♥", "1♣", "2♦", "Dbl", "Pas");
+            M("YA84 Bord 8: pas geçmiş el, 3 maça + 5 kupa -> 2♥ (4♠ değil)", TestHelpers.ElOlustur("K65", "AQ862", "65", "QT6"), "2♥", "Pas", "Pas", "Pas", "1♠", "Pas");
+            M("YA85 Bord 8: açıcı 4 kupa, sinek yok -> 4♥", TestHelpers.ElOlustur("Q8432", "KJ93", "AK83", ""), "4♥", "Pas", "Pas", "Pas", "1♠", "Pas", "2♥", "Pas");
+            M("YA86 pas geçmiş 2♥, açıcı düz minimum 4 kupa -> 3♥", TestHelpers.ElOlustur("AQ842", "KJ93", "Q8", "74"), "3♥", "Pas", "Pas", "Pas", "1♠", "Pas", "2♥", "Pas");
+            M("YA87 pas geçmiş 2♥ - 3♥ sonrası 11 HP -> 4♥", TestHelpers.ElOlustur("K65", "AQ862", "65", "QT6"), "4♥", "Pas", "Pas", "Pas", "1♠", "Pas", "2♥", "Pas", "3♥", "Pas");
             var kozDurum = TestHelpers.DurumOlustur(TestHelpers.ElOlustur("A8765", "KQT87", "QJ2", ""), Player.Guney, "1♠", "Pas", "2♣", "Pas", "2♥", "Pas", "3♠", "Pas", "4♣", "Pas");
             string koz = kozDurum.AnlasilanKoz();
             bool kozTamam = koz == "Maça";

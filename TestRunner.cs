@@ -5657,11 +5657,11 @@ namespace BricKartOyunu
         public static void Test_Lebensohl_Reverse_Guclu()
         {
             Yaz("════════════════════════════════════════");
-            Yaz("TEST 15.2 — Lebensohl Reverse: 1♦-1♠-2♥-3♣ (9+ OP)");
+            Yaz("TEST 15.2 — Lebensohl Reverse: 1♦-1♠-2♥-3NT (9+ OP, sinek tutulu)");
             Yaz("════════════════════════════════════════");
 
             // 1♦ (Kuzey) - 1♠ (Güney) - 2♥ (Kuzey reverse) - ? (Güney)
-            // Güney: 9+ OP + 4+ ♣ → 3♣ forcing
+            // Güney: 9+ OP, dördüncü renkte (♣KQJx) durdurucu → 3NT
             var guneyEli = new List<Card>
     {
         // 5'li ♠
@@ -5684,7 +5684,32 @@ namespace BricKartOyunu
     };
             // 4+3+2+1 = 10 HP ✓, 4'lü ♣, 5'li ♠
 
-            // ... geri kalanı aynı ...
+            var gecmis = new List<IhaleHamlesi>
+            {
+                new IhaleHamlesi { Oyuncu = Player.Kuzey, Teklif = "1♦",  Sira = 1, GecerliMi = true },
+                new IhaleHamlesi { Oyuncu = Player.Dogu,  Teklif = "Pas", Sira = 2, GecerliMi = true },
+                new IhaleHamlesi { Oyuncu = Player.Guney, Teklif = "1♠",  Sira = 3, GecerliMi = true },
+                new IhaleHamlesi { Oyuncu = Player.Bati,  Teklif = "Pas", Sira = 4, GecerliMi = true },
+                new IhaleHamlesi { Oyuncu = Player.Kuzey, Teklif = "2♥",  Sira = 5, GecerliMi = true },
+                new IhaleHamlesi { Oyuncu = Player.Dogu,  Teklif = "Pas", Sira = 6, GecerliMi = true },
+            };
+            var durum = new IhaleDurumu
+            {
+                AktifOyuncu = Player.Guney,
+                AktifOyuncuEli = guneyEli,
+                Anlasma = OrtaklikAnlasmasi.Varsayilan(),
+                Gecmis = gecmis,
+            };
+
+            Yaz($"HCP: {ElDegerlendirici.HCP(guneyEli)}");
+            Yaz("Beklenen: 3NT");
+            Yaz("────────────────────────────────────────");
+
+            var motor = new IhaleMotoru(durum.Anlasma);
+            string sonuc = motor.TeklifVer(durum);
+            Yaz($"Motor → {sonuc}");
+            Yaz(sonuc == "3NT" ? "✅ DOĞRU" : $"❌ YANLIŞ (beklenen 3NT)");
+            Yaz("════════════════════════════════════════");
         }
 
         public static void Test_Lebensohl_Reverse_SignOff()
@@ -16090,4 +16115,4 @@ new IhaleHamlesi { Oyuncu = Player.Guney, Teklif = "2♣", Sira = 4 },
         }
 
     }
-}
+}
