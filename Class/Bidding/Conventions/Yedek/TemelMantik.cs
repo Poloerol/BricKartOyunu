@@ -49,6 +49,35 @@ namespace BricKartOyunu.Class.Bidding.Conventions
         // ANA GİRİŞ
         // ═════════════════════════════════════════════════════════════════
         /// <summary>
+        /// 1NT açtım, rakip 2 seviyesinde araya girdi, ortak 3 seviyesinde majör söyledi (5+ kart, oyun zorlayan):
+        /// Pas yok. 3+ destekle 4M, değilse 3NT. (Rakip rengindeki cue ve Rubensohl transferleri hariç.)
+        /// </summary>
+        private string NTMudahaleSonrasiUcMajor(IhaleDurumu d, List<Card> el, List<IhaleHamlesi> g, List<IhaleHamlesi> gercek)
+        {
+            if (gercek.Count != 3 || (d.Anlasma != null && d.Anlasma.Rubensohl)) return null;
+            if (gercek[0].Oyuncu != d.AktifOyuncu || gercek[0].Teklif != "1NT") return null;
+            if (!d.Rakipler.Contains(gercek[1].Oyuncu) || gercek[1].Seviye != 2) return null;
+            var ortak = gercek[2];
+            if (ortak.Oyuncu != d.Partner || ortak.Seviye != 3 || !Major(ortak.Koz) || ortak.Koz == gercek[1].Koz) return null;
+            if (g.Any(h => !h.PasMi && !h.GercekTeklifMi) || !g[g.Count - 1].PasMi) return null;
+            return ElDegerlendirici.RenkUzunlugu(el, ortak.Koz) >= 3 ? Seviye(d, ortak.Koz, 4) : Seviye(d, "NT", 3);
+        }
+
+        /// <summary>
+        /// 1M açtım, ortak 1 seviyesinde yeni renk söyledi; elimde 7+ kartlık, üst onörleri sağlam majör ve 16+ HP var: 4M.
+        /// </summary>
+        private string SaglamUzunMajor(IhaleDurumu d, List<Card> el, int hp, List<IhaleHamlesi> gercek)
+        {
+            if (gercek.Count < 2 || gercek.Count > 3 || hp < 17) return null;
+            var acis = gercek[0];
+            if (acis.Oyuncu != d.AktifOyuncu || acis.Seviye != 1 || !Major(acis.Koz)) return null;
+            if (gercek[1].Oyuncu != d.Partner || gercek[1].Seviye != 1) return null;
+            if (gercek.Count == 3 && (!d.Rakipler.Contains(gercek[2].Oyuncu) || gercek[2].Seviye > 3)) return null;
+            if (ElDegerlendirici.RenkUzunlugu(el, acis.Koz) < 7 || el.Count(c => c.Suit == acis.Koz && c.Value >= 11) < 3) return null;
+            return Cheapest(d, acis.Koz) <= 4 ? Seviye(d, acis.Koz, 4) : null;
+        }
+
+        /// <summary>
         /// Pas geçmiş el, ortak 1♠ açtı, bende tam 3 maça + 5'li kupa: 4♠'e sıçramak yerine 2♥ ile kupa uyumu aranır
         /// (Bord 8: 9 kartlık kupa uyumu dururken 4-1 dağılan maçada 4♠). Açıcı ve cevapçının devam teklifleri de burada.
         /// Dönüş null: bu dizi değil.
@@ -101,6 +130,9 @@ namespace BricKartOyunu.Class.Bidding.Conventions
 
             string pgk = PasliElKupa(d, el, hp, g, gercek);
             if (pgk != null) return pgk;
+
+            string nt3 = NTMudahaleSonrasiUcMajor(d, el, g, gercek) ?? SaglamUzunMajor(d, el, hp, gercek);
+            if (nt3 != null) return nt3;
 
             // 2a. Ortak 3 seviyesindeki rakip engel açılışına takeout kontra yaptı, sağdaki rakip pas: pas yok (ceza pası hariç)
             string tk = OrtakTakeoutKontrasinaCevap(d, el, hp, dengeli, g, gercek);

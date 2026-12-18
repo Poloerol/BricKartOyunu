@@ -91,7 +91,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
 
         /// <summary>
         /// 1NT – 2♥ – 2♠ (ya da 1NT – 2♦ – 2♥) sonrası: tam 5 kartlık majör, 10-14 HP ve
-        /// tekil/void yok → 3NT (açıcı 3'lü destekle 4M'ye düzeltebilir). Aksi halde null.
+        /// 3NT (açıcı 3'lü destekle 4M'ye düzeltebilir). Aksi halde null.
         /// </summary>
         private static string Rol3Teklifi(IhaleDurumu durum)
         {
@@ -111,8 +111,6 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             if (ElDegerlendirici.RenkUzunlugu(el, major) != 5) return null;
             int hp = NTA.HcpStd(durum, el);
             if (hp < 10 || hp > 14) return null;
-            foreach (var r in new[] { "Maça", "Kupa", "Karo", "Sinek" })
-                if (ElDegerlendirici.RenkUzunlugu(el, r) <= 1) return null;   // tekil/void → 4M
             return "3NT";
         }
 
