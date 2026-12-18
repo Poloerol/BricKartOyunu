@@ -95,6 +95,12 @@ namespace BricKartOyunu.Tests
             for (int k = 0; k < 20; k++) tp.Lov[k] = 6;
             K("DD15 herkes 6: par dört pas", ParHesabi.Hesapla(tp, 0, false, false).Pas);
 
+            // açılış atağı kart seçimi (renk büyükten küçüğe sıralı)
+            Func<int[], List<Card>> renk = degerler => { var l = new List<Card>(); foreach (var v in degerler) l.Add(new Card { Suit = "Sinek", Value = v }); return l; };
+            K("AT1 koz kontratında KQ52: rua", OyunZekasi.AtakKarti(renk(new[] { 13, 12, 5, 2 }), false, null, false).Value == 13);
+            K("AT2 sanzatuda KQ52: dördüncü", OyunZekasi.AtakKarti(renk(new[] { 13, 12, 5, 2 }), true, null, false).Value == 2);
+            K("AT3 koz kontratında K852: dördüncü", OyunZekasi.AtakKarti(renk(new[] { 13, 8, 5, 2 }), false, null, false).Value == 2);
+
             sonucEkle("  Çift dummy: " + _gecen + " geçti, " + _kalan + " kaldı");
             return _kalan;
         }

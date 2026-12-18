@@ -170,7 +170,7 @@ namespace BricKartOyunu.Forms
                     if (!string.IsNullOrEmpty(_txtSonuclar.Text))
                     {
                         Clipboard.SetText(_txtSonuclar.Text);
-                        MessageBox.Show("Sonuçlar panoya kopyalandı!", "Bilgi",
+                        MessageBox.Show(_sonucForm, "Sonuçlar panoya kopyalandı!", "Bilgi",
                             MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                 };
@@ -178,7 +178,10 @@ namespace BricKartOyunu.Forms
             }
 
             _txtSonuclar?.Clear();
-            _sonucForm.Show();
+            // Sahipli açılır: başka programa geçip dönünce pencere Test Formu'nun arkasında kaybolmaz
+            // (görev çubuğunda düğmesi olmadığından geri getirmenin yolu kalmıyordu).
+            if (!_sonucForm.Visible) _sonucForm.Show(this);
+            else _sonucForm.Activate();
         }
 
         private void OzetiGuncelle()

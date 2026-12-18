@@ -543,7 +543,7 @@ namespace BricKartOyunu.Class
         }
 
         /// <summary>Seçilen renkten hangi kartın atılacağı.</summary>
-        private static Card AtakKarti(List<Card> c, bool nt, AtakKurallari.AtakOnerisi kural, bool ortakRengi)
+        internal static Card AtakKarti(List<Card> c, bool nt, AtakKurallari.AtakOnerisi kural, bool ortakRengi)
         {
             if (AtakKurallari.AtakKitabiAktif && nt)
             {
@@ -553,6 +553,7 @@ namespace BricKartOyunu.Class
             }
             if (kural != null) return kural.Kart;
             int n = c.Count;
+            if (!nt && n >= 4 && c[0].Value == 13 && c[1].Value == 12) return c[0];   // koz kontratında KQxx(x): rua (küçük atmak onör altından ataktır)
             if (n <= 2) return c[0];                       // tekli / ikili: üstten
             if (n == 3)
             {
