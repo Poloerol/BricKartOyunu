@@ -1,13 +1,10 @@
 ﻿using BricKartOyunu.Class;
 using BricKartOyunu.Forms;
 using System;
-using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
-using BricKartOyunu.Class.Bidding;
-using BricKartOyunu.Class.Bidding.Conventions;
 
 
 namespace BricKartOyunu
@@ -498,7 +495,6 @@ namespace BricKartOyunu
             _currentTour++;
             DagiticiyiAyarla();
             activePlayer = _dealer;
-            _declarer = _dealer;
             _atakYapacakOyuncu = _dealer;
             _kontrat = null;
             _kontratDeklaran = _dealer;
@@ -731,7 +727,6 @@ namespace BricKartOyunu
 
         public void UpdateInfoBoard(Player deklaran)
         {
-            _declarer = deklaran;
             if (lblTour == null || lblNorth == null || lblEast == null ||
                 lblSouth == null || lblWest == null) return;
 

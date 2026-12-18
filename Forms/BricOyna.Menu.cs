@@ -6,8 +6,6 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
-using BricKartOyunu.Class.Bidding;
-using BricKartOyunu.Class.Bidding.Conventions;
 
 
 namespace BricKartOyunu

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>Limit-Plus Cue-Bids: 1M–(rakip rengi c)–cue-bid = 3+ destekle limit raise ya da daha iyisi (10+ HP).</summary>
     internal sealed class LimitPlusCueBids : YeniKonvTaban

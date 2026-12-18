@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>
     /// Strong NT (1NT) Açılış Konvansiyonu.

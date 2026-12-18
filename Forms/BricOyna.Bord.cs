@@ -6,8 +6,6 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
-using BricKartOyunu.Class.Bidding;
-using BricKartOyunu.Class.Bidding.Conventions;
 
 
 namespace BricKartOyunu
@@ -491,7 +489,6 @@ namespace BricKartOyunu
 
             _oyunAsamasi = OyunAsamasi.Baslangic;
             activePlayer = _dealer;
-            _declarer = _dealer;
             _atakYapacakOyuncu = _dealer;
             _kontrat = null;
             _kontratDeklaran = _dealer;
@@ -524,7 +521,6 @@ namespace BricKartOyunu
             DagiticiyiAyarla();
             if (!ManuelGirisAl()) { Close(); return; }   // Kullanıcı Girişli Dağılım: eller elle girilir (İptal: oyun kapanır)
             activePlayer = _dealer;
-            _declarer = _dealer;
             _atakYapacakOyuncu = _dealer;
 
             _kontrat = null;
@@ -929,7 +925,6 @@ namespace BricKartOyunu
             DagiticiyiAyarla();
             if (!ManuelGirisAl()) { Close(); return; }   // Kullanıcı Girişli Dağılım: eller elle girilir (İptal: oyun kapanır)
             activePlayer = _dealer;
-            _declarer = _dealer;
             _atakYapacakOyuncu = _dealer;
 
             // 🔹 Yeni el başlıyor — kontrat bilgilerini sıfırla
@@ -980,13 +975,8 @@ namespace BricKartOyunu
         private int _kazanilanElNS = 0;
         private int _kazanilanElEW = 0;
 
-        // 🔹 UI'ya yansıtmak için public erişim
-        public string Kontrat => _kontrat;
         public Player KontratDeklaran => _kontratDeklaran;
         public int BordNo => _currentTour;
-        public Player AtakYapacakOyuncu => _atakYapacakOyuncu;
-        public int KazanilanElNS => _kazanilanElNS;
-        public int KazanilanElEW => _kazanilanElEW;
 
         // ====================================================================
         // OYUN BİLGİ PANELİ (Sağ üst köşe)
@@ -1008,17 +998,11 @@ namespace BricKartOyunu
 
         private Panel seedPanel;
 
-        //private Button btnSeedSil;
-        //private Button btnSeedDagit;
-        //private readonly Queue<int> _seedHafizasi = new Queue<int>(10);
-        //private const int MaxSeedHafiza = 10;
 
 
 
         private const int BilgiPanelGenislik = 220;
-        private const int BilgiPanelYukseklik = 190;
         private const int BilgiPanelSagBosluk = 20;
-        private const int BilgiPanelUstBosluk = 70;
 
         /// <summary>
         /// Bir Player enum değerini Türkçe oyuncu ismine çevirir.
@@ -1137,7 +1121,6 @@ namespace BricKartOyunu
             if (BtnileriAl != null) BtnileriAl.Enabled = false;
             _kontrat = kontrat;
             _kontratDeklaran = OyuncuyaCevir(deklaran);
-            _declarer = _kontratDeklaran;
             _atakYapacakOyuncu = OyuncuyaCevir(solRakip);
             // NOT: _dealer bord dağıtıcısıdır; açılış atağını yapanla değiştirilmez
             // (aksi halde "D" harfi, Dealer bilgisi, Replay ve sonraki bord dağıtıcısı kayar).

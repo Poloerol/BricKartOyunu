@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>New Minor Forcing: 1x–1y–1NT sonrası yeni minör (2♣, açılış ♣ ise 2♦) = 11+ HP, y desteği / dörtlü majör sorusu.</summary>
     internal sealed class NewMinorForcing : YeniKonvTaban

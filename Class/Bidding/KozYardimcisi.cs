@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding
+﻿namespace BricKartOyunu.Class.Bidding
 {
     /// <summary>
     /// Koz (renk) ile ilgili ortak yardımcı metotlar.
@@ -159,22 +155,5 @@ namespace BricKartOyunu.Class.Bidding
         public static readonly string[] TumRenkler =
             { "Maça", "Kupa", "Karo", "Sinek" };
 
-        /// <summary>
-        /// Tüm kozlar (NT dahil).
-        /// </summary>
-        public static readonly string[] TumKozlar =
-            { "Maça", "Kupa", "Karo", "Sinek", "NT" };
-
-        /// <summary>
-        /// Majör renkler.
-        /// </summary>
-        public static readonly string[] MajorRenkler =
-            { "Maça", "Kupa" };
-
-        /// <summary>
-        /// Minör renkler.
-        /// </summary>
-        public static readonly string[] MinorRenkler =
-            { "Karo", "Sinek" };
     }
 }

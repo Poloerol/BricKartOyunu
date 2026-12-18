@@ -6,7 +6,6 @@ using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Windows.Forms;
 using BricKartOyunu.Class.Bidding;
-using BricKartOyunu.Class.Bidding.Conventions;
 
 namespace BricKartOyunu.Forms
 {
@@ -97,7 +96,6 @@ namespace BricKartOyunu.Forms
 
         // Yeni temiz deklarasyon motoru (Güney insan, diğerleri AI)
         private HumanVsAiBiddingSession _humanVsAiSession;
-        private BiddingPresenter _biddingPresenter;
 
         // İleri alınan (redo) hamleleri tutar
         private readonly List<(string Oyuncu, string Teklif)> _ileriAlinanHamleler
@@ -180,7 +178,6 @@ namespace BricKartOyunu.Forms
             _anlasmaEW = AnlasmaYonetici.Mevcut(Taraf.EW);
             _anlasmaSurum = AnlasmaYonetici.Surum;
             _humanVsAiSession = null;
-            _biddingPresenter = null;
 
             System.Diagnostics.Debug.WriteLine("[DeklarasyonForm] Yeni ihale oturumu hazır.");
         }
@@ -307,10 +304,6 @@ namespace BricKartOyunu.Forms
 
         private void SonrakiOyuncuyaGec()
         {
-            System.Diagnostics.Debug.WriteLine(
-        $"[SonrakiOyuncuyaGec] ÇAĞRILDI — aktif: {_aktifOyuncu}, " +
-        $"çağıran: {new System.Diagnostics.StackTrace().GetFrame(1)?.GetMethod()?.Name}");
-
             if (string.IsNullOrEmpty(_aktifOyuncu)) return;
 
             int idx = Array.IndexOf(OyuncuSirasi, _aktifOyuncu);
@@ -1336,10 +1329,6 @@ namespace BricKartOyunu.Forms
         /// </summary>
         private void AITetikle()
         {
-            System.Diagnostics.Debug.WriteLine(
-        $"[AITetikle] ÇAĞRILDI — aktif: {_aktifOyuncu}, " +
-        $"çağıran: {new System.Diagnostics.StackTrace().GetFrame(1)?.GetMethod()?.Name}");
-
             // AI aktif mi?
             if (!_aiAktif) return;
 
@@ -1398,7 +1387,6 @@ namespace BricKartOyunu.Forms
             if (_bricOyna == null)
             {
                 _humanVsAiSession = null;
-                _biddingPresenter = null;
                 return;
             }
 
@@ -1408,8 +1396,7 @@ namespace BricKartOyunu.Forms
                 hands[p] = _bricOyna.GetOyuncuEli(p) ?? new List<Card>();
             }
 
-            _biddingPresenter = new BiddingPresenter(Player.Guney, hands, Player.Guney);
-            _humanVsAiSession = _biddingPresenter.Session;
+            _humanVsAiSession = new HumanVsAiBiddingSession(Player.Guney, hands, Player.Guney);
 
             foreach (var h in _ihaleHamleleri)
             {
@@ -1422,7 +1409,7 @@ namespace BricKartOyunu.Forms
 
         private void RefreshContractFieldsFromSession()
         {
-            var state = _biddingPresenter?.State ?? _humanVsAiSession?.State;
+            var state = _humanVsAiSession?.State;
             if (state == null)
                 return;
 

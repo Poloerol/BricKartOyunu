@@ -42,11 +42,6 @@ namespace BricKartOyunu.Class.Bidding
         public Player AktifOyuncu { get; set; }
 
         /// <summary>
-        /// Kullanıcı (insan) oyuncu. Genelde Güney.
-        /// </summary>
-        public Player InsanOyuncu { get; set; } = Player.Guney;
-
-        /// <summary>
         /// Aktif oyuncunun eli (13 kart).
         /// </summary>
         public List<Card> AktifOyuncuEli { get; set; }
@@ -124,12 +119,6 @@ namespace BricKartOyunu.Class.Bidding
             Gecmis.Where(h => h.GercekTeklifMi).LastOrDefault()?.Oyuncu;
 
         /// <summary>
-        /// Son hamle (herhangi bir: Pas, teklif, Kontr, vs.).
-        /// </summary>
-        public IhaleHamlesi SonHamle =>
-            Gecmis.LastOrDefault();
-
-        /// <summary>
         /// Üst üste pas sayısı (sondan geriye doğru).
         /// </summary>
         public int UstUstePasSayisi
@@ -143,31 +132,6 @@ namespace BricKartOyunu.Class.Bidding
                     else break;
                 }
                 return sayi;
-            }
-        }
-
-        /// <summary>
-        /// Son teklife Kontr atıldı mı?
-        /// </summary>
-        public bool SonTeklifeKontrVarMi
-        {
-            get
-            {
-                // Son hamle Kontr mı?
-                if (SonHamle != null && SonHamle.KontrMi) return true;
-                return false;
-            }
-        }
-
-        /// <summary>
-        /// Son teklife S.Kontr atıldı mı?
-        /// </summary>
-        public bool SonTeklifeSKontrVarMi
-        {
-            get
-            {
-                if (SonHamle != null && SonHamle.SKontrMi) return true;
-                return false;
             }
         }
 
@@ -483,25 +447,6 @@ namespace BricKartOyunu.Class.Bidding
             AktifOyuncu = SonrakiOyuncu(AktifOyuncu);
         }
 
-        /// <summary>
-        /// Son hamleyi iptal eder (geri al).
-        /// </summary>
-        public bool SonHamleyiGeriAl()
-        {
-            if (Gecmis.Count == 0) return false;
-
-            var son = Gecmis[Gecmis.Count - 1];
-            Gecmis.RemoveAt(Gecmis.Count - 1);
-
-            // Sırayı geri al
-            AktifOyuncu = son.Oyuncu;
-
-            System.Diagnostics.Debug.WriteLine(
-                $"[IhaleDurumu] Hamle geri alındı: {son}");
-
-            return true;
-        }
-
         // ═══════════════════════════════════════════════════════════════════
         // YARDIMCI STATİK METOTLAR
         // ═══════════════════════════════════════════════════════════════════
@@ -574,17 +519,5 @@ namespace BricKartOyunu.Class.Bidding
         // ═══════════════════════════════════════════════════════════════════
         // DEBUG
         // ═══════════════════════════════════════════════════════════════════
-
-        /// <summary>
-        /// İhale durumunu özet metin olarak yazdırır (debug için).
-        /// </summary>
-        public string Ozet()
-        {
-            var sonHamleler = Gecmis.Skip(Math.Max(0, Gecmis.Count - 4));
-            string son = string.Join(" | ", sonHamleler.Select(h => h.ToString()));
-
-            return $"Aktif: {AktifOyuncu}, Hamle sayısı: {Gecmis.Count}, " +
-                   $"Son: {son}";
-        }
     }
 }

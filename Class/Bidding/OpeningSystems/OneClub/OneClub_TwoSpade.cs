@@ -1,10 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using BricKartOyunu.Class;
-using BricKartOyunu.Class.Bidding.Interfaces;
-using static BricKartOyunu.Class.Bidding.OpeningSystems.OneClub.OcTablo;
-
-namespace BricKartOyunu.Class.Bidding.OpeningSystems.OneClub
+﻿namespace BricKartOyunu.Class.Bidding.OpeningSystems.OneClub
 {
     /// <summary>
     /// 1♣ ⇒ 2♠ GELİŞİMİ (SAS kitabı s.23): cevapçı 6+♣ iyi renk davet veya 5/4 minör FG.

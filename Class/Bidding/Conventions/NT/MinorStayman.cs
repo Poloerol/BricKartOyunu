@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>
     /// Minör Stayman: 1NT–2♠ = oyun zorlayan, en az 4-4 minörlü, 4'lü majörü olmayan, şlem ilgili el (15+ HP).

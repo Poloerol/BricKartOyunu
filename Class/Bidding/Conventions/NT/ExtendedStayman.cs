@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>Extended Stayman: 1NT'ye karşı zayıf (0-7 HP) 4-4 majörlü el 2♣ ile başlar; 2♦ cevabına 2♥ (geçer/düzelt) der.</summary>
     internal sealed class ExtendedStayman : YeniKonvTaban

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>1m–2NT Invitational: minör açılışına 2NT = 11-12 HP dengeli, 4'lü majör yok; açıcı 15+ ile 3NT, aksi hâlde geçer.</summary>
     internal sealed class OneMinorTwoNTInv : YeniKonvTaban

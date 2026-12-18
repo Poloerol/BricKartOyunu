@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>Truscott 2NT: 1M–(Dbl)–2NT = 4+ destekli limit raise (10-12 HP); açıcı 15+ ile oyun, aksi hâlde 3M.</summary>
     internal sealed class Truscott2NT : YeniKonvTaban

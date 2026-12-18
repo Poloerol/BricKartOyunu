@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>Robinson: ortağın 1NT'si kontra edilince 2♣ Stayman, 2♦/2♥ transfer, S.Kontra = ♣ transferi.</summary>
     internal sealed class Robinson : YeniKonvTaban

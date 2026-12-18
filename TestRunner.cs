@@ -5,8 +5,6 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using BricKartOyunu.Class.Bidding.Interfaces;
-using BricKartOyunu.Class.Bidding.OpeningSystems.OneClub;
 
 namespace BricKartOyunu
 {
@@ -142,13 +140,6 @@ namespace BricKartOyunu
             anlasma.Cappelletti = true;
             anlasma.Dont = false;   // ikisi aynı anda aktif olamaz
             return anlasma;
-        }
-
-        private static OrtaklikAnlasmasi ZayifIkiAnlasmasi()
-        {
-            var a = OrtaklikAnlasmasi.Varsayilan();
-            a.ZayifIki = true;
-            return a;
         }
 
         private static OrtaklikAnlasmasi MultiLandyAnlasmasi()
@@ -13267,14 +13258,6 @@ new IhaleHamlesi { Oyuncu = Player.Guney, Teklif = "2♣", Sira = 4 },
             var a = OrtaklikAnlasmasi.Varsayilan();
             a.Serious3NT = true;
             a.NonSerious3NT = false;
-            return a;
-        }
-
-        private static OrtaklikAnlasmasi NonSerious3NTAnlasmasi()
-        {
-            var a = OrtaklikAnlasmasi.Varsayilan();
-            a.Serious3NT = false;
-            a.NonSerious3NT = true;
             return a;
         }
 

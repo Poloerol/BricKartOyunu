@@ -2,7 +2,6 @@
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
-using BricKartOyunu.Class;
 
 namespace BricKartOyunu.Forms
 {
@@ -45,31 +44,11 @@ namespace BricKartOyunu.Forms
         /// <summary>Düzenlenen ayarlar. Tamam'a basılınca güncel değerlerle değişir.</summary>
         public OyunPlaniSecenekleri Secenekler { get; private set; }
 
-        public OyunPlaniAyarlari() : this(null) { }
-
         public OyunPlaniAyarlari(OyunPlaniSecenekleri mevcut)
         {
             Secenekler = mevcut != null ? mevcut.Klonla() : new OyunPlaniSecenekleri();
             Kurulum();
             Yukle(Secenekler);
-        }
-
-        private void InitializeComponent()
-        {
-            this.SuspendLayout();
-            // 
-            // OyunPlaniAyarlari
-            // 
-            this.ClientSize = new System.Drawing.Size(284, 261);
-            this.Name = "OyunPlaniAyarlari";
-            this.Load += new System.EventHandler(this.OyunPlaniAyarlari_Load);
-            this.ResumeLayout(false);
-
-        }
-
-        private void OyunPlaniAyarlari_Load(object sender, EventArgs e)
-        {
-
         }
 
         // ───────────────────────────── kurulum ─────────────────────────────
@@ -392,28 +371,6 @@ namespace BricKartOyunu.Forms
             YukleIc(o);
         }
 
-        /// <summary>PBN dosyası seçtirir; en az bir geçerli bord varsa true.</summary>
-        private bool PbnSec()
-        {
-            using (var dlg = new OpenFileDialog())
-            {
-                dlg.Title = "Oynanacak bordların PBN dosyası";
-                dlg.Filter = "Taşınabilir Briç Notasyonu (*.pbn)|*.pbn|Tüm dosyalar|*.*";
-                if (!string.IsNullOrEmpty(_pbnYolu) && File.Exists(_pbnYolu)) dlg.FileName = _pbnYolu;
-                if (dlg.ShowDialog(this) != DialogResult.OK) return false;
-                int adet = PbnOkuyucu.Oku(dlg.FileName).Count;
-                if (adet == 0)
-                {
-                    MessageBox.Show(this, "Dosyada okunabilir bord bulunamadı.", "PBN", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return false;
-                }
-                _pbnYolu = dlg.FileName;
-                MessageBox.Show(this, adet + " bord bulundu. Bordlar sırayla bu dosyadan oynanacak.\n(Bord 1'den başlamak için \"Yeni Bord Numaralarını Kullan\" kutusunu işaretleyin.)",
-                    "PBN", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return true;
-            }
-        }
-
         private void YukleIc(OyunPlaniSecenekleri o)
         {
             _pbnYolu = o.PbnYolu ?? "";
@@ -457,7 +414,6 @@ namespace BricKartOyunu.Forms
         {
             var o = Secenekler;
             o.DagitimKaynagi = (DagitimKaynagi)Secili(_rbKaynak);
-            if (!string.Equals(o.PbnYolu, _pbnYolu, StringComparison.OrdinalIgnoreCase)) o.PbnBaslangic = 0;   // başka dosya: baştan
             o.PbnYolu = _pbnYolu;
             o.EnIyiEl = (EnIyiEl)Secili(_rbEnIyi);
             o.Dagitici = (DagiticiSecimi)Secili(_rbDagitici);

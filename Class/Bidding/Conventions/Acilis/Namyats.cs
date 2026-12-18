@@ -1,5 +1,4 @@
-﻿using BricKartOyunu.Class.Bidding;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 
 namespace BricKartOyunu.Class.Bidding.Conventions

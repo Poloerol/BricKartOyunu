@@ -1,8 +1,10 @@
-# Durum (son güncelleme: 2026-11-17)
+# Durum (son güncelleme: 2026-12-18)
 
 ## Şu an
-- Dal `main`; son commit `9e8a44e` (push edildi). Başka bir Claude oturumu aynı motorda çalışabiliyor: ölçüme ya da motor düzenlemesine başlamadan önce `git log -5` ve `git status` bak.
-- Testler: ihale testlerinin tamamı geçiyor (267 test, 0 başarısız; `TestRunner` içinden çalışır).
+- Dal `main`. Başka bir Claude oturumu aynı motorda çalışabiliyor: ölçüme ya da motor düzenlemesine başlamadan önce `git log -5` ve `git status` bak.
+- Testler: 941 test, 0 başarısız (`Tools/Olcum` içindeki `Testler.exe` ya da `TestRunner`).
+- 18 Aralık kod temizliği: erişilemeyen üyeler, `KonvansiyonSecimForm`, `BiddingPresenter`, kullanılmayan `using`'ler ve dört tek seferlik ölçüm aracı silindi.
+- Bağlanmamış olduğu görülen (silinen, git geçmişinde duran) iki parça: `InvertedMinors.AciciCevabi` (1m-2m sonrası açıcı tekrarı) ve `PimcOyuncu.IhaleAraliklari` (ihaleden koltuk HCP aralığı; PIMC örneklemesi bunu kullanmıyor).
 - Derleme: `dotnet build BricKartOyunu.sln` ya da MSBuild. Uygulama açıkken `bin\Debug\BricKartOyunu.exe` kilitlenir; bu derleme hatası değil kopyalama hatasıdır.
 
 ## Ölçüm yöntemi (Motor Karnesi, arayüzsüz)

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>Wolff Signoff: 1x–1y–1NT sonrası 2♣ = 2♦'e röle; zayıf, uzun minörlü el oradan oturur.</summary>
     internal sealed class WolffSignoff : YeniKonvTaban

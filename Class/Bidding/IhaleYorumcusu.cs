@@ -71,7 +71,6 @@ namespace BricKartOyunu.Class.Bidding
             switch (renk) { case S: return "♠"; case H: return "♥"; case D: return "♦"; case C: return "♣"; }
             return "";
         }
-        private static int Sira(string renk) { return Array.IndexOf(new[] { C, D, H, S }, renk); }
 
         private static string[] Kurallar(List<string> h, OrtaklikAnlasmasi an)
         {

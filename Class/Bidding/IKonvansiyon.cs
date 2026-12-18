@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-
-namespace BricKartOyunu.Class.Bidding
+﻿namespace BricKartOyunu.Class.Bidding
 {
     /// <summary>
     /// Tüm ihale konvansiyonlarının uygulayacağı arayüz.

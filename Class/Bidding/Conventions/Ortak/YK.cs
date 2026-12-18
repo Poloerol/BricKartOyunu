@@ -34,7 +34,6 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             foreach (var r in Renk) { int u = el.Count(c => c.Suit == r); if (u > n) { n = u; en = r; } }
             return en;
         }
-        public static int Uz(List<Card> el, string renk) { return el.Count(c => c.Suit == renk); }
 
         /// <summary>Verilen renkte A, K, Q'dan kaçı var.</summary>
         public static int ÜstHonor(List<Card> el, string renk) { return el.Count(c => c.Suit == renk && c.Value >= 12); }

@@ -104,8 +104,6 @@ namespace BricKartOyunu.Forms
             _ozet.Text = sb.ToString();
         }
 
-        private static string baslangicMetni(int n) { return n.ToString(); }
-
         private void ListeyiDoldur()
         {
             if (_sonuc == null) return;

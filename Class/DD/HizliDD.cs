@@ -91,27 +91,6 @@ namespace BricKartOyunu.Class
         private void IlgiYok() { _r0 = _r1 = _r2 = _r3 = 13; }
         private void IlgiyiAl(int a0, int a1, int a2, int a3) { _r0 = a0; _r1 = a1; _r2 = a2; _r3 = a3; }
 
-        /// <summary>eller: 4 koltuğun elleri (renk*16+sıra bit konumu). lider: ilk löveyi açan koltuk.
-        /// Dönen değer: N/S'nin (0 ve 2. koltuk) en iyi oyunla alacağı toplam löve.</summary>
-        public bool Dene(ulong[] eller, int lider, int hedef)
-        {
-            Hazirla(eller, lider);
-            return Lov(hedef);
-        }
-
-        private int Hazirla(ulong[] eller, int lider)
-        {
-            int n = 0;
-            for (int s = 0; s < 4; s++)
-                for (int r = 0; r < 4; r++)
-                    _h[s * 4 + r] = (int)((eller[s] >> (r * 16)) & 0x1FFF);
-            for (int r = 0; r < 4; r++) _oynanan[r] = 0;
-            for (int r = 0; r < 4; r++) n += Pop(_h[r]);
-            _kalan = n;
-            _lider = lider;
-            return n;
-        }
-
         public int Coz(ulong[] eller, int lider, int tahmin = -1)
         {
             _iptal = false;

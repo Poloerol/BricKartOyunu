@@ -1,5 +1,3 @@
-using System;
-
 namespace BricKartOyunu.Class.Bidding.OpeningSystems.OneClub
 {
     /// <summary>

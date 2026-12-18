@@ -6,8 +6,6 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
-using BricKartOyunu.Class.Bidding;
-using BricKartOyunu.Class.Bidding.Conventions;
 
 
 namespace BricKartOyunu
@@ -224,7 +222,6 @@ namespace BricKartOyunu
                 DurumCubuguGuncelle();
             }
         }
-        private Player _declarer = Player.Guney;
 
         private Player _dealer = Player.Guney;   // Yeni elin dağıtanı (ihaleyi başlatan)
 
@@ -329,10 +326,6 @@ namespace BricKartOyunu
         private readonly Dictionary<Player, PictureBox> _masadakiKartlar
             = new Dictionary<Player, PictureBox>();
 
-        // 🔹 Kart karıştırma için tek Random instance. Her dağıtımda yeni Random()
-        // oluşturmak, aynı milisaniyede yapılan ardışık çağrılarda aynı seed'e
-        // düşüp aynı dağıtıma sebep olabiliyordu. Tek instance bunu engeller.
-        private static readonly Random _rng = new Random();
         // ═══════════════════════════════════════════════════════════════════
         // SEED TABANLI KART DAĞITIMI
         // ═══════════════════════════════════════════════════════════════════
@@ -799,7 +792,6 @@ namespace BricKartOyunu
                 DagiticiyiAyarla();
             }
             activePlayer = _dealer;
-            _declarer = _dealer;   // İhale henüz yok; geçici
 
             // Aktif oyuncu Güney ise "aktif oyuncu" butonu pasif olmalı
             BtnGuney.Checked = false;

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>Weak Jump-Shift Responses: ortağın 1x açılışına sıçramalı yeni renk (2♦/2♥/2♠) = 6+ renk, 0-6 HP; açıcı geçer.</summary>
     internal sealed class WeakJumpShiftResp : YeniKonvTaban

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>
     /// Texas transferleri: 1NT (ya da 2NT) – 4♦ = ♥ transferi, 4♥ = ♠ transferi.

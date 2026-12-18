@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>Mini-Roman 2♦: ♦ tekil/void, ♠♥♣ 4'lü (11-15 HP); cevaplayan en uzun renge geçer/düzeltir, açıcı geçer.</summary>
     internal sealed class MiniRoman2D : YeniKonvTaban

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>
     /// Forcing 1NT'den sonra cevapçının İKİNCİ teklifi: 1M – 1NT – 2x (açıcı yeni renk söyledi, 2 seviye).

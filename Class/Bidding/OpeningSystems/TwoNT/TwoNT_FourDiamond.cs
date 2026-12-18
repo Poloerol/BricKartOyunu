@@ -1,6 +1,3 @@
-using System.Collections.Generic;
-using BricKartOyunu.Class;
-using BricKartOyunu.Class.Bidding.Interfaces;
 using BricKartOyunu.Class.Bidding.OpeningSystems.OneClub;
 
 namespace BricKartOyunu.Class.Bidding.OpeningSystems.TwoNT

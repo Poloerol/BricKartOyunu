@@ -33,8 +33,6 @@ namespace BricKartOyunu.Class
         {
             return Al(koz, taraf) >= Al(koz, taraf + 2) ? taraf : taraf + 2;
         }
-
-        public bool Tam { get { foreach (var v in Lov) if (v < 0) return false; return true; } }
     }
 
     internal static class DdsNative

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>Weak Jump Overcalls: (1x) sonrası sıçramalı 2♦/2♥/2♠ = 6 kartlık iyi renk, 5-9 HP; ilerletici destekle yükseltir.</summary>
     internal sealed class WeakJumpOvercalls : YeniKonvTaban

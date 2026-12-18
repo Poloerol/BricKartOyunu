@@ -25,8 +25,7 @@ namespace BricKartOyunu.Class
 
     public sealed class KarneOzeti
     {
-        public int Bord, ParAlan, PasPar;
-        public double ToplamImpKaybi;          // deklaran tarafının IMP kaybı toplamı
+        public int Bord, ParAlan;
         public double ToplamSapma, NsSapma, EwSapma;   // par'dan toplam sapma; sorumlu tarafa göre
         public readonly Dictionary<IhaleHatasi, int> Hatalar = new Dictionary<IhaleHatasi, int>();
         public double OrtalamaImpKaybi { get { return Bord == 0 ? 0 : ToplamSapma / Bord; } }   // bord başına par'dan sapma
@@ -129,9 +128,6 @@ namespace BricKartOyunu.Class
                 o.Bord++;
                 var h = b.Degerlendirme.Hata;
                 int n; o.Hatalar.TryGetValue(h, out n); o.Hatalar[h] = n + 1;
-                int imp = b.Degerlendirme.ImpDeklaran;
-                if (b.Sonuc.Pas) imp = -Math.Abs(b.Degerlendirme.ImpNs);
-                if (imp < 0) o.ToplamImpKaybi += -imp;
                 o.ToplamSapma += b.Degerlendirme.Sapma;
                 if (b.Degerlendirme.Sorumlu == 0) o.NsSapma += b.Degerlendirme.Sapma;
                 else if (b.Degerlendirme.Sorumlu == 1) o.EwSapma += b.Degerlendirme.Sapma;

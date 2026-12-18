@@ -9,7 +9,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using BricKartOyunu.Class;
-using BricKartOyunu.Class.Bidding;
 
 namespace BricKartOyunu.Forms
 {
@@ -266,27 +265,16 @@ namespace BricKartOyunu.Forms
                 f.ShowDialog(this);
         }
 
-        /// <summary>Test/ekran görüntüsü için sonuçları verip özeti çizer.</summary>
-        public Bitmap OzetGoruntusu(List<KarneBord> bordlar)
-        {
-            _ozet.Guncelle(bordlar);
-            var bmp = new Bitmap(_ozet.Width > 0 ? _ozet.Width : 1040, _ozet.Height);
-            using (var g = Graphics.FromImage(bmp)) _ozet.Ciz(g, bmp.Width, bmp.Height);
-            return bmp;
-        }
-
         // ═════════════════════════════════════════════════════════════
         private sealed class OzetKanvasi : Control
         {
             public static readonly Color Zemin = Color.FromArgb(13, 24, 19);
             public static readonly Color Panel = Color.FromArgb(22, 38, 30);
-            public static readonly Color Cizgi = Color.FromArgb(46, 70, 58);
             public static readonly Color Metin = Color.FromArgb(232, 239, 233);
             public static readonly Color Soluk = Color.FromArgb(146, 170, 156);
             private KarneOzeti _o = new KarneOzeti();
             private List<KarneBord> _b = new List<KarneBord>();
             private readonly Font _fBuyuk = new Font("Segoe UI Semibold", 22f, FontStyle.Bold);
-            private readonly Font _fOrta = new Font("Segoe UI Semibold", 10f, FontStyle.Bold);
             private readonly Font _fKucuk = new Font("Segoe UI", 8.5f);
 
             public OzetKanvasi()

@@ -890,17 +890,6 @@ namespace BricKartOyunu.Class.Bidding
                  + string.Join(Environment.NewLine, satirlar);
         }
 
-        public List<string> OncelikCakismalari()
-        {
-            return _konvansiyonlar
-                .Where(k => k.AktifMi)
-                .GroupBy(k => k.Oncelik)
-                .Where(g => g.Count() > 1)
-                .OrderBy(g => g.Key)
-                .Select(g => $"[{g.Key}] " + string.Join(", ", g.Select(k => k.Ad)))
-                .ToList();
-        }
-
         public string Ozet()
         {
             var aktifler = AktifKonvansiyonlar();

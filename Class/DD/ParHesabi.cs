@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace BricKartOyunu.Class
 {
@@ -27,7 +25,6 @@ namespace BricKartOyunu.Class
         public static readonly string[] KoltukHarf = { "N", "E", "S", "W" };
         // ihale sırası (♣ < ♦ < ♥ < ♠ < NT) -> DDS koz numarası
         private static readonly int[] KozOf = { 3, 2, 1, 0, 4 };
-        private static readonly int[] SiraOf = { 3, 2, 1, 0, 4 };   // koz -> ihale sırası (simetrik)
 
         public static string KontratMetni(int seviye, int koz, bool kontrlu)
         {

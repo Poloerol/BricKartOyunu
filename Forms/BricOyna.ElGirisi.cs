@@ -89,7 +89,6 @@ namespace BricKartOyunu
         private void ManuelYenidenDagit()
         {
             activePlayer = _dealer;
-            _declarer = _dealer;
             _atakYapacakOyuncu = _dealer;
             _kontrat = null;
             _kontratDeklaran = _dealer;

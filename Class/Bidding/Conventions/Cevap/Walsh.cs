@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>Walsh: 1♣ açılışına 4♥+4♠ ile 1♥; tek 4'lü majör, 5'li majör yok, 4+♦ ve 6-10 HP ile majör atlanıp 1♦ denir.</summary>
     internal sealed class Walsh : YeniKonvTaban

@@ -1,11 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
 using BricKartOyunu.Class;
@@ -467,7 +463,7 @@ namespace BricKartOyunu.Forms
         private class PbnBlok
         {
             public List<string> Satirlar = new List<string>();
-            public string Ad = "", Dagitici = "", Deal = "";
+            public string Ad = "";
             public bool DealVar;
         }
 
@@ -498,8 +494,7 @@ namespace BricKartOyunu.Forms
                             d.Bordlar.Add(blok);
                         }
                         if (tag == "Event") blok.Ad = deger;
-                        else if (tag == "Dealer") blok.Dagitici = deger;
-                        else if (tag == "Deal") { blok.Deal = deger; blok.DealVar = true; }
+                                                else if (tag == "Deal") blok.DealVar = true;
                     }
                     if (blok == null) d.Baslik.Add(satir); else blok.Satirlar.Add(satir);
                 }

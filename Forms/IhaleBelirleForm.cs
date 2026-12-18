@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Linq;
 using System.Windows.Forms;
 using BricKartOyunu.Class;
 using BricKartOyunu.Class.Bidding;
@@ -15,7 +14,6 @@ namespace BricKartOyunu.Forms
     public class IhaleBelirleForm : Form
     {
         private static readonly Player[] KoltukSirasi = { Player.Kuzey, Player.Dogu, Player.Guney, Player.Bati };   // dağıtıcı sırası
-        private static readonly string[] KoltukAd = { "Kuzey", "Doğu", "Güney", "Batı" };
         private static readonly Player[] SutunSirasi = { Player.Bati, Player.Kuzey, Player.Dogu, Player.Guney };      // tablo: W N E S
         private static readonly string[] SutunAd = { "Batı", "Kuzey", "Doğu", "Güney" };
         private static readonly string[] Sembol = { "♣", "♦", "♥", "♠", "NT" };

@@ -190,12 +190,6 @@ namespace BricKartOyunu.Class.Bidding
         public Player Player { get; set; }
         public Bid Bid { get; set; }
         public int TurnNumber { get; set; }
-        public DateTime Timestamp { get; set; } = DateTime.Now;
-
-        public string ToDisplay()
-        {
-            return string.Format("{0} - {1}", Player, Bid.ToDisplayString());
-        }
     }
 
     public sealed class BiddingState
@@ -483,41 +477,6 @@ namespace BricKartOyunu.Class.Bidding
 
         public BiddingState State => _state;
 
-        public bool TryHumanBid(Bid bid)
-        {
-            if (_state.CurrentPlayer != _humanPlayer)
-                throw new InvalidOperationException("Şimdi insanın sırası değil.");
-
-            if (!BidValidator.IsLegal(_state, _humanPlayer, bid))
-                return false;
-
-            _state.ApplyBid(_humanPlayer, bid);
-            return true;
-        }
-
-        public bool IsHumanTurn()
-        {
-            return _state.CurrentPlayer == _humanPlayer;
-        }
-
-        public Bid AskAiForBid(Player aiPlayer, List<Card> hand, IBidAiStrategy strategy)
-        {
-            if (_state.CurrentPlayer != aiPlayer)
-                throw new InvalidOperationException(string.Format("Şimdi {0} sırası değil.", aiPlayer));
-
-            var bid = strategy.Decide(_state, aiPlayer, hand);
-
-            if (!BidValidator.IsLegal(_state, aiPlayer, bid))
-                bid = Bid.Pass();
-
-            _state.ApplyBid(aiPlayer, bid);
-            return bid;
-        }
-
-        public bool IsAuctionFinished()
-        {
-            return _state.IsAuctionFinished();
-        }
     }
 
     public sealed class HumanVsAiBiddingSession
@@ -543,32 +502,6 @@ namespace BricKartOyunu.Class.Bidding
         }
 
         public BiddingState State => _engine.State;
-
-        public bool IsHumanTurn => _engine.IsHumanTurn();
-
-        public bool TryHumanBid(string bidText)
-        {
-            var bid = Bid.Parse(bidText);
-            return _engine.TryHumanBid(bid);
-        }
-
-        public Bid PerformAiTurn(Player aiPlayer)
-        {
-            if (!IsAiPlayer(aiPlayer))
-                throw new InvalidOperationException(string.Format("{0} AI oyuncusu değil.", aiPlayer));
-
-            if (_engine.State.CurrentPlayer != aiPlayer)
-                throw new InvalidOperationException(string.Format("Şimdi {0} sırası değil.", aiPlayer));
-
-            var hand = _hands[aiPlayer];
-            var strategy = _aiStrategies[aiPlayer];
-            return _engine.AskAiForBid(aiPlayer, hand, strategy);
-        }
-
-        public bool IsAiPlayer(Player player)
-        {
-            return player != Player.Guney;
-        }
 
 
     }

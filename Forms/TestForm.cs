@@ -26,20 +26,8 @@ namespace BricKartOyunu.Forms
         {
             InitializeComponent();
             _sonuclar = new List<TestSonucu>();
-            // Butonlar Designer'da bağlı (btnTestleriCalistir_Click, btnExit_Click)
+            // Butonlar Designer'da bağlı (BtnTestleriCalistir_Click_1, BtnExit_Click_1)
             this.ShowInTaskbar = false;
-        }
-
-        // Designer'da butona çift tıklayınca otomatik oluşur
-        private void btnTestleriCalistir_Click(object sender, EventArgs e)
-        {
-            BtnTestleriCalistir_Click(sender, e);
-        }
-
-        // Designer'da butona çift tıklayınca otomatik oluşur
-        private void btnExit_Click(object sender, EventArgs e)
-        {
-            this.Close();
         }
 
         private void BtnTestleriCalistir_Click(object sender, EventArgs e)

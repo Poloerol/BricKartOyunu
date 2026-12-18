@@ -57,8 +57,6 @@ namespace BricKartOyunu.Forms
         private Button _btnSil, _btnDuzenle, _btnBeceri;
         private readonly List<Kutu> _kutular = new List<Kutu>();
 
-        public AnlasmaForm(Taraf taraf) : this(taraf, null, null, null) { }
-
         internal AnlasmaForm(Taraf taraf, List<AnlasmaProfil> devir, string seciliAd, bool? ogrenme)
         {
             _taraf = taraf;
@@ -474,24 +472,6 @@ namespace BricKartOyunu.Forms
             SeciliyiGoster();
         }
 
-        private void InitializeComponent()
-        {
-            this.SuspendLayout();
-            // 
-            // AnlasmaForm
-            // 
-            this.ClientSize = new System.Drawing.Size(284, 261);
-            this.Name = "AnlasmaForm";
-            this.Load += new System.EventHandler(this.AnlasmaForm_Load);
-            this.ResumeLayout(false);
-
-        }
-
-        private void AnlasmaForm_Load(object sender, EventArgs e)
-        {
-
-        }
-
         private void ProfilSil()
         {
             if (_secili.Sabit || _profiller.Count <= 1) return;
@@ -706,7 +686,7 @@ namespace BricKartOyunu.Forms
             "SAS Cevap Sistemleri"
         };
 
-        // Aynı anda yalnızca biri açık olabilen alanlar (KonvansiyonSecimForm ile aynı kurallar)
+        // Aynı anda yalnızca biri açık olabilen alanlar (çakışma kuralları)
         internal static readonly string[][] Dislayan =
         {
             new[] { "Cappelletti", "Dont", "MultiLandy", "HelloOver1NT" },
@@ -868,13 +848,6 @@ namespace BricKartOyunu.Forms
             var c = new CheckBox { Text = t, AutoSize = false, Bounds = new Rectangle(x, y, w, 20) };
             c.Click += (s, e) => { Koy(alan, c.Checked); Hepsi(); };
             _yenile.Add(() => c.Checked = Al(alan));
-            ust.Controls.Add(c);
-            return c;
-        }
-
-        private static CheckBox CbPasif(Control ust, string t, int x, int y, int w = 200)
-        {
-            var c = new CheckBox { Text = t, AutoSize = false, Bounds = new Rectangle(x, y, w, 20), Enabled = false };
             ust.Controls.Add(c);
             return c;
         }

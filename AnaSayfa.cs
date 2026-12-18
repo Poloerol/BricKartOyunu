@@ -1,5 +1,4 @@
 ﻿using BricKartOyunu.Class;
-using BricKartOyunu.Class.Bidding;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -40,9 +39,6 @@ namespace BricKartOyunu.Forms
 
         private static readonly string KirmiziArkaYol = Path.Combine(
             Application.StartupPath, "Resources", "Cards", "Backs", "Back.png");
-
-        private static readonly string MaviArkaYol = Path.Combine(
-            Application.StartupPath, "Resources", "Cards", "Backs", AppState.ArkaYuzSiyah);
 
         private static readonly string AnaCoverYol = Path.Combine(
             Application.StartupPath, "Images", "Backgrounds", "AnaCover.png");
@@ -633,12 +629,6 @@ namespace BricKartOyunu.Forms
         // ANA BUTONLAR
         // ====================================================================
 
-        private void BtnOyna_Click(object sender, EventArgs e)
-        {
-            // Deprecated: artık ana butonlar MainButton_Click ile işleniyor
-            MainButton_Click(sender, e);
-        }
-
         private void MainButton_Click(object sender, EventArgs e)
         {
             // Butonlar kilitliyse işlem yapma
@@ -1184,61 +1174,6 @@ namespace BricKartOyunu.Forms
             {
                 testForm.ShowDialog();
             }
-        }
-
-        private void BtnUnusual2NTRakip1Maca_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void BtnResponsiveDouble_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void BtnSupportDouble_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void BtnMichaelsNegatif_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void BtnTemelMantikRakipMudahele_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void BtnUnusual2NTRakip1Kupa_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void BtnUnusual2NTRakip1Karo_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void BtnMichaelsRakipKaroActi_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void BtnMichaelsRakipMacaActi_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void BtnTemelMantikYeniRenk_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void BtnUnusual2NTRakip1Sinek_Click(object sender, EventArgs e)
-        {
-
         }
 
         private void ayarlarToolStripMenuItem_Click(object sender, EventArgs e)

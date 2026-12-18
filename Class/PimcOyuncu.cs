@@ -71,17 +71,6 @@ namespace BricKartOyunu.Class
             }
         }
 
-        private static Player KoltuktenOyuncu(int k)
-        {
-            switch (k & 3)
-            {
-                case 0: return Player.Kuzey;
-                case 1: return Player.Dogu;
-                case 2: return Player.Guney;
-                default: return Player.Bati;
-            }
-        }
-
         private static int KartHcpC(Card c) { return c.Value > 10 ? c.Value - 10 : 0; }
 
         private static int RenkNo(string suit) { return Array.IndexOf(OyunKurallari.Renkler, suit); }
@@ -277,32 +266,6 @@ namespace BricKartOyunu.Class
             SonOzet = "PIMC: " + dunya + " dünya, " + olcu + " (" + sw.ElapsedMilliseconds + " ms)";
             neden = SonOzet;
             return secim;
-        }
-    }
-    /// <summary>Bitmiş ihaleden her koltuk için [min,max] HCP aralığı çıkarır (IhaleKoruma.PartnerAraligi ile).</summary>
-    public static class IhaleAraliklari
-    {
-        public static Dictionary<Player, int[]> Hesapla(List<string> ihale, string baslangic, Func<Player, BricKartOyunu.Class.Bidding.OrtaklikAnlasmasi> anlasmaOf)
-        {
-            try
-            {
-                if (ihale == null || ihale.Count == 0 || string.IsNullOrEmpty(baslangic)) return null;
-                Player bas = (Player)Enum.Parse(typeof(Player), baslangic);
-                var sonuc = new Dictionary<Player, int[]>();
-                foreach (Player x in new[] { Player.Kuzey, Player.Dogu, Player.Guney, Player.Bati })
-                {
-                    var an = anlasmaOf != null ? anlasmaOf(x) : null;
-                    if (an == null) an = BricKartOyunu.Class.Bidding.OrtaklikAnlasmasi.Varsayilan();
-                    var d = new BricKartOyunu.Class.Bidding.IhaleDurumu { AktifOyuncu = bas, Anlasma = an };
-                    foreach (var t in ihale) d.HamleEkle(t);
-                    var d2 = new BricKartOyunu.Class.Bidding.IhaleDurumu { AktifOyuncu = BricKartOyunu.Class.Bidding.IhaleDurumu.PartnerBul(x), Anlasma = an };
-                    d2.Gecmis.AddRange(d.Gecmis);
-                    var ar = BricKartOyunu.Class.Bidding.IhaleKoruma.PartnerAraligi(d2);
-                    if (ar.Min > 0 || ar.Max < 40) sonuc[x] = new[] { ar.Min, Math.Min(ar.Max, 37) };
-                }
-                return sonuc;
-            }
-            catch (Exception) { return null; }
         }
     }
 }

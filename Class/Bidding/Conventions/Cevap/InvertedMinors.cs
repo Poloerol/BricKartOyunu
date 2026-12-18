@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 
 namespace BricKartOyunu.Class.Bidding.Conventions
 {
@@ -99,71 +97,8 @@ namespace BricKartOyunu.Class.Bidding.Conventions
         // CEVAPÇININ INVERTED MINÖR DESTEĞİ
         // ═══════════════════════════════════════════════════════════════════
 
-        private string CevapciTeklifi(IhaleDurumu durum, List<Card> el, string minör)
-        {
-            int hp = ElDegerlendirici.HCP(el);
-            string sembol = KozYardimcisi.KozSembolu(minör);
-
-            // 13+ HP → 2m (Zon Forcing)
-            if (hp >= 13)
-                return "2" + sembol;
-
-            // 0-8 HP → 3m (Preemptive)
-            if (hp <= 8)
-                return "3" + sembol;
-
-            // 9-12 HP → 2m (1 tur Forcing)
-            return "2" + sembol;
-        }
-
         // ═══════════════════════════════════════════════════════════════════
         // AÇICININ INVERTED MINÖR'E CEVABI
         // ═══════════════════════════════════════════════════════════════════
-
-        private string AciciCevabi(IhaleDurumu durum, List<Card> el,
-            List<IhaleHamlesi> gercekTeklifler)
-        {
-            int hp = ElDegerlendirici.HCP(el);
-            bool dengeli = ElDegerlendirici.DengeliEl(el);
-
-            // Minör rengi bul
-            string minör = null;
-            foreach (var h in gercekTeklifler)
-            {
-                if (h.Oyuncu == durum.AktifOyuncu && h.Seviye == 1
-                    && (h.Koz == "Sinek" || h.Koz == "Karo"))
-                {
-                    minör = h.Koz;
-                    break;
-                }
-            }
-            if (string.IsNullOrEmpty(minör)) return "Pas";
-
-            string sembol = KozYardimcisi.KozSembolu(minör);
-            int minörUzunluk = ElDegerlendirici.RenkUzunlugu(el, minör);
-
-            // ─── 11-14 veya 18-19 dengeli → 2NT ───
-            if (dengeli && hp >= 11 && hp <= 14)
-                return "2NT";
-            if (dengeli && hp >= 18 && hp <= 19)
-                return "2NT";
-
-            // ─── 11-13 minimum, signoff → 3m ───
-            if (hp >= 11 && hp <= 13 && !dengeli)
-                return "3" + sembol;
-
-            // ─── Stopper gösterme (yeni majör) ───
-            // 2♥ veya 2♠: Forcing, stopper gösterir
-            // Basitleştirme: 4'lü majör yoksa ve stopper varsa göster
-            // (Nadir durum, atlanabilir)
-
-            // ─── Splinter (sıçramalı renk) ───
-            // 15+ HP + singleton → GF
-            // (Nadir durum, atlanabilir)
-
-            // Fallback
-            if (dengeli) return "2NT";
-            return "3" + sembol;
-        }
     }
 }

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Linq;
 using System.Windows.Forms;
 using BricKartOyunu.Class;
 using BricKartOyunu.Forms;
@@ -108,7 +107,6 @@ namespace BricKartOyunu
             _currentTour = bordNo;
             _dealer = _depoDagitici;
             activePlayer = _dealer;
-            _declarer = _dealer;
             _atakYapacakOyuncu = _dealer;
             _kontrat = null;
             _kontratDeklaran = _dealer;

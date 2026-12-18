@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>
     /// Ortağın güçlü 2♣ açılışına cevap: her elle 2♦ (yapay bekleme). Doğal 2NT / renk cevabı yoktur;

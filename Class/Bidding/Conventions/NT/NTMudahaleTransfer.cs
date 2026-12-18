@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>
     /// Ortağın doğal 1NT müdahalesinden (rakip 1 seviye renk açtı, 15-18 HP dengeli, rakip rengi tutuyor) sonra

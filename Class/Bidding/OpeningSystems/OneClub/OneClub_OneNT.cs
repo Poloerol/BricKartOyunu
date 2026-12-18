@@ -1,8 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using BricKartOyunu.Class;
-using BricKartOyunu.Class.Bidding.Interfaces;
-using static BricKartOyunu.Class.Bidding.OpeningSystems.OneClub.OcTablo;
+﻿using static BricKartOyunu.Class.Bidding.OpeningSystems.OneClub.OcTablo;
 
 namespace BricKartOyunu.Class.Bidding.OpeningSystems.OneClub
 {

@@ -13,14 +13,11 @@ namespace BricKartOyunu.Forms
     /// </summary>
     public sealed class IhaleAnaliziForm : Form
     {
-        private readonly ParAnalizi _a;
         private readonly string _baslik;
         private static readonly Font Yazi = new Font("Segoe UI", 9F);
-        private static readonly Font Kalin = new Font("Segoe UI", 9F, FontStyle.Bold);
 
         public IhaleAnaliziForm(ParAnalizi analiz, string baslik)
         {
-            _a = analiz;
             _baslik = baslik ?? "";
             Text = "İhale Analizi" + (string.IsNullOrEmpty(_baslik) ? "" : " — " + _baslik);
             FormBorderStyle = FormBorderStyle.FixedDialog;

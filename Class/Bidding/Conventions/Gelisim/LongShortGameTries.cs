@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>Long &amp; Short Game Tries: 1M–2M sonrası açıcının 3. seviyede söylediği yan renk = kısa renk (tekil/void) denemesi; cevaplayan o renkteki boşa giden değerlere göre karar verir.</summary>
     internal sealed class LongShortGameTries : YeniKonvTaban

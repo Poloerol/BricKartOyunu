@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>German 2♣ Relays: 2♣–2♦–2NT (22-24) sonrası Stayman/transfer sistemi açık: 3♣ Stayman, 3♦/3♥ majör transferi.</summary>
     internal sealed class German2CRelays : YeniKonvTaban

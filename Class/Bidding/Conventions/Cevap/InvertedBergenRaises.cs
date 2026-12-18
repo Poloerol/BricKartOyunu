@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>Inverted Bergen Raises: 1M–3♣ = 4'lü destek 10-12 HP (limit), 1M–3♦ = 4'lü destek 7-9 HP.</summary>
     internal sealed class InvertedBergenRaises : YeniKonvTaban

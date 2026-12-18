@@ -138,15 +138,6 @@ namespace BricKartOyunu.Class.Bidding
         }
 
         /// <summary>
-        /// En uzun rengi döndürür.
-        /// </summary>
-        public static string EnUzunRenk(List<Card> el)
-        {
-            var sayilar = RenkSayilari(el);
-            return sayilar.OrderByDescending(kv => kv.Value).First().Key;
-        }
-
-        /// <summary>
         /// İkinci en uzun rengi döndürür.
         /// </summary>
         /// <summary>

@@ -28,7 +28,6 @@ namespace BricKartOyunu.Class
         public bool Pas;
         public int Seviye, Koz, Deklaran;
         public KontrDurumu Kontr;
-        public bool Kontrlu { get { return Kontr != KontrDurumu.Yok; } }
         public int DdLove;
         public int DdNsSkor;       // çift dummy'de bu kontratın K-G skoru
         public int ParNsSkor;
@@ -44,8 +43,6 @@ namespace BricKartOyunu.Class
         public int Sorumlu;
         public string Baslik;
         public readonly List<string> Notlar = new List<string>();
-
-        public string KontratMetni { get { return Pas ? "Pas" : ParHesabi.KontratMetni(Seviye, Koz, Kontr) + " (" + ParHesabi.KoltukHarf[Deklaran] + ")"; } }
 
         public static IhaleDegerlendirme Degerlendir(DDTablo t, int dagitici, bool nsZon, bool ewZon,
                                                      bool pas, int seviye, int koz, int deklaran, KontrDurumu kontr)

@@ -86,18 +86,6 @@ namespace BricKartOyunu.Class
             new double[] { 10, 6, 4, 46.2 }, new double[] { 10, 5, 5, 31.1 }, new double[] { 10, 7, 3, 18.5 }, new double[] { 10, 8, 2, 3.8 }, new double[] { 10, 9, 1, 0.35 }, new double[] { 10, 10, 0, 0.01 },
         };
 
-        /// <summary>13 kartlık el dağılımları (sıralı: en uzun renkten en kısaya) ve kitaptaki yüzdeleri.</summary>
-        public static readonly int[][] KitapElDagilimlari = new int[][]
-        {
-            new[] {4,4,3,2}, new[] {5,3,3,2}, new[] {5,4,3,1}, new[] {5,4,2,2}, new[] {4,3,3,3}, new[] {6,3,2,2},
-            new[] {6,4,2,1}, new[] {6,3,3,1}, new[] {5,5,2,1}, new[] {4,4,4,1}, new[] {7,3,2,1}, new[] {6,4,3,0},
-            new[] {5,4,4,0}, new[] {5,5,3,0}, new[] {6,5,1,1}, new[] {6,5,2,0}, new[] {7,2,2,2}, new[] {7,4,1,1},
-            new[] {7,4,2,0}, new[] {7,3,3,0},
-        };
-        public static readonly double[] KitapElDagilimYuzdeleri =
-        {
-            21.55, 15.52, 12.93, 10.58, 10.54, 5.64, 4.70, 3.45, 3.17, 2.99, 1.88, 1.33, 1.24, 0.90, 0.71, 0.65, 0.51, 0.39, 0.36, 0.27
-        };
 
         /// <summary>13 kartlık elin dağılım kalıbının (renk uzunlukları, sırası önemsiz) kesin olasılığı (0..1).</summary>
         /// <summary>İki yapılacak empastan kaçı, "olanak" kadar empas fırsatından "gereken" tanesinin tutması olasılığı (her biri %50).</summary>

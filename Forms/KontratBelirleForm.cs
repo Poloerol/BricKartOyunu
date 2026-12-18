@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
 using BricKartOyunu.Class;
-using BricKartOyunu.Class.Bidding;
 
 namespace BricKartOyunu.Forms
 {
@@ -66,24 +65,6 @@ namespace BricKartOyunu.Forms
             _deklaran.SelectedIndex = Array.IndexOf(FizikselKoltuklar, KoltukHaritasi.Fiz(deklaran));
             _kontr.SelectedIndex = (int)sonuc.Kontr;
             _oneri = SecimAnahtari();
-        }
-
-        private void InitializeComponent()
-        {
-            this.SuspendLayout();
-            // 
-            // KontratBelirleForm
-            // 
-            this.ClientSize = new System.Drawing.Size(284, 261);
-            this.Name = "KontratBelirleForm";
-            this.Load += new System.EventHandler(this.KontratBelirleForm_Load);
-            this.ResumeLayout(false);
-
-        }
-
-        private void KontratBelirleForm_Load(object sender, EventArgs e)
-        {
-
         }
 
         public KontratBelirleForm(BricOyna bricOyna)

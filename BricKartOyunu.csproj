@@ -207,7 +207,6 @@
     </Compile>
     <Compile Include="AppState.cs" />
     <Compile Include="Class\AtakKurallari.cs" />
-    <Compile Include="Class\Bidding\BiddingPresenter.cs" />
     <Compile Include="Class\Bidding\HumanVsAiBidding.cs" />
     <Compile Include="Class\Bidding\Conventions\Acilis\BenjaminTwoBids.cs" />
     <Compile Include="Class\Bidding\Conventions\Acilis\BesliMajor.cs" />
@@ -572,9 +571,6 @@
     </Compile>
     <Compile Include="Forms\BordSonuAkisi.cs" />
     <Compile Include="Forms\AnlasmaYonetici.cs" />
-    <Compile Include="Forms\KonvansiyonSecimForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="Forms\AnlasmaForm.cs">
       <SubType>Form</SubType>
     </Compile>

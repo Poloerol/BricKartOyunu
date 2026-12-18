@@ -14,7 +14,6 @@ namespace BricKartOyunu.Class.Bidding
         public int[] MinUz = new int[4];               // IhaleAnalizi.Renkler sırasında alt uzunluk sınırı
         public bool Dengeli;                           // 1NT / 2NT açılışı gibi dengeli el
         public string EnIyiUyum;                       // ortaklıkla bilinen en iyi uyum (null: yok)
-        public string SonCagri;                        // koltuğun son çağrısı
         public string SonAciklama;                     // son çağrının kısa anlamı (Naturel / Yapay / Kontr ...)
 
         /// <summary>Listede gösterilecek satırlar.</summary>
@@ -199,7 +198,6 @@ namespace BricKartOyunu.Class.Bidding
             {
                 var h = gecmis[i];
                 var y = sonuc[h.Oyuncu];
-                y.SonCagri = h.Teklif;
                 string[] yapay = null;
                 if (h.GercekTeklifMi)
                 {

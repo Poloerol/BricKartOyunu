@@ -356,8 +356,6 @@ namespace BricKartOyunu.Forms
             if (string.Join("\n", calisma.Satirlar) == once) { _duzenlemeKaydedildi = true; return; }
 
             calisma.Ad = TagAl(calisma, "Event");
-            calisma.Dagitici = TagAl(calisma, "Dealer");
-            calisma.Deal = TagAl(calisma, "Deal");
             pbn.Bordlar[idx] = calisma;
 
             try

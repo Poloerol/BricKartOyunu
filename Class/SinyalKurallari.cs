@@ -118,15 +118,6 @@ namespace BricKartOyunu.Class
             }
             return null;
         }
-        /// <summary>Smith echo: SA'da deklaran bir renge ilk kez oynayınca yüksek-düşük = ilk atağın rengini sürmeni isterim.</summary>
-        public static Card SmithEcho(List<Card> kartlar, bool atakRengiIstiyorum, bool ilkKartMi)
-        {
-            var c = kartlar.OrderBy(k => k.Value).ToList();
-            if (c.Count < 2) return c[0];
-            // yüksek-düşük: önce yüksek (küçükler arasından), sonra düşük
-            if (atakRengiIstiyorum) return ilkKartMi ? c[1] : c[0];
-            return c[0];
-        }
 
         /// <summary>Lightner: dummy'nin ilk (yapay olmayan) yan rengini seç; yoksa null.</summary>
         public static string LightnerRengi(List<string> gec, string baslangic, Player ortagim,

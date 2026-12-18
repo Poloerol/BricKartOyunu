@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using BricKartOyunu.Class;
-using BricKartOyunu.Class.Bidding;
 using BricKartOyunu.Class.Bidding.Conventions;
 
 namespace BricKartOyunu.Tests

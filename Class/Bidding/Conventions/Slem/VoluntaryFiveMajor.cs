@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>Voluntary Five Major Bid: ortağın majör rengine karşı rakip 4 majör deyince, 4+ destekli, rakip rengi kısa, ≤9 HP el 5M ile fedakârlık yapar.</summary>
     internal sealed class VoluntaryFiveMajor : YeniKonvTaban

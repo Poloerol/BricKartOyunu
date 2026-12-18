@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>Artif. 2C/2D Resp. to 1M-X: 1M–(Dbl) sonrası 2♣ = 3'lü destekle limit raise (10-12), 2♦ = 3+ destekle oyun zorlayan raise (13+).</summary>
     internal sealed class Artificial2C2D : YeniKonvTaban

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>
     /// Rubensohl (transfer Lebensohl) — rakibin 1NT'sine 2♦ müdahalesi karşısında (ortak 1NT açtı, sağ rakip 2♦ dedi):

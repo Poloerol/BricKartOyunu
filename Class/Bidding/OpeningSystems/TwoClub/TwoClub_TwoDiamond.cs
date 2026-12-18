@@ -1,9 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using BricKartOyunu.Class;
-using BricKartOyunu.Class.Bidding.Interfaces;
-using BricKartOyunu.Class.Bidding.OpeningSystems.OneClub;
-using static BricKartOyunu.Class.Bidding.OpeningSystems.OneClub.OcTablo;
+﻿using BricKartOyunu.Class.Bidding.OpeningSystems.OneClub;
 
 namespace BricKartOyunu.Class.Bidding.OpeningSystems.TwoClub
 {
@@ -103,8 +98,6 @@ namespace BricKartOyunu.Class.Bidding.OpeningSystems.TwoClub
             if ((kupa ? e.S : e.H) == 4) return "3NT";
             return kupa ? "4♥" : "4♠";
         }
-
-        private static bool Honour(OcEl e, string renk) { return e.El.Any(c => c.Suit == renk && c.Value >= 12); }
 
         internal override string CevapciKarar(OcEl e, string rebid, string devam, string roleCevap)
         {

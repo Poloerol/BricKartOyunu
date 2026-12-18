@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>Maximal Overcall Double: 1M–2M raise, rakip 3 seviyesinde alt bir renk söyleyince açıcının kontrası oyun daveti (15+ HP).</summary>
     internal sealed class MaximalOvercallDbl : YeniKonvTaban

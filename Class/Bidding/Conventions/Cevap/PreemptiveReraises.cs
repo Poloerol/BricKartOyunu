@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>Preemptive Reraises: 1M–2M raise sonrası rakip 3 seviyesine kadar yarışırsa, 6+ kozlu ve ≤14 HP açıcı 4M ile önler.</summary>
     internal sealed class PreemptiveReraises : YeniKonvTaban

@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace BricKartOyunu.Class.Bidding.Conventions
 {
@@ -49,13 +47,6 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             return true;
         }
         public static bool Sag1NT(Dz z) { return z.Es("R:1NT") || z.Es("L:1NT"); }
-        public static string EnUzunRenk(Dz z, bool minorDahil = true)
-        {
-            string en = "Maça"; int n = -1;
-            foreach (var r in new[] { "Maça", "Kupa", "Karo", "Sinek" })
-            { if (!minorDahil && (r == "Karo" || r == "Sinek")) continue; if (z.Uz(r) > n) { n = z.Uz(r); en = r; } }
-            return en;
-        }
     }
 
     /// <summary>

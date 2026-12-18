@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace BricKartOyunu.Class.Bidding.Conventions
+﻿namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>
     /// Rakibin zayıf iki açılışına ortağımız doğal 2NT (15-18 HP, dengeli, rakip rengi tutuyor) ile müdahale etti,

@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using BricKartOyunu.Class;
 
 namespace BricKartOyunu.Class.Bidding.Interfaces
 {
