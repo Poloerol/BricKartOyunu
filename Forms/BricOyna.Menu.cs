@@ -143,6 +143,10 @@ namespace BricKartOyunu
             };
             ayarlarToolStripMenuItem.DropDownOpening += (s, e) => dusunmeSuresi.Checked = AnaSayfa.OyunPlani.DusunmeSuresiniGoster;
             ayarlarToolStripMenuItem.DropDownItems.Insert(ayarlarToolStripMenuItem.DropDownItems.Count, dusunmeSuresi);
+            var ipucuFormu = new ToolStripMenuItem("İpucu Penceresini Göster") { CheckOnClick = true, Checked = AnaSayfa.OyunPlani.IpucuPenceresiniGoster };
+            ipucuFormu.Click += (s, e) => AnaSayfa.OyunPlani.IpucuPenceresiniGoster = ipucuFormu.Checked;
+            ayarlarToolStripMenuItem.DropDownOpening += (s, e) => ipucuFormu.Checked = AnaSayfa.OyunPlani.IpucuPenceresiniGoster;
+            ayarlarToolStripMenuItem.DropDownItems.Insert(ayarlarToolStripMenuItem.DropDownItems.Count, ipucuFormu);
             ayarlarToolStripMenuItem.DropDownItems.Insert(ayarlarToolStripMenuItem.DropDownItems.Count, new ToolStripSeparator());
             ekle("Kaydetme Seçenekleri", () =>
             {

@@ -756,11 +756,10 @@ namespace BricKartOyunu
             BtnIpucu.Click += BtnIpucu_Click;
             BrnKartArka.Click += BrnKartArka_Click;
             BtnMasaRenk.Click += MasaRengiToolStripMenuItem_Click;
-            // Menü: İpucu > İpucu Göster (F2), araç çubuğu düğmesiyle aynı işlev; F2 tuşu IpucuTusuFiltresi'nde işlenir
+            // Menü başlığı "İpucu": tıklanınca doğrudan ipucu verir (alt menü yok), araç çubuğu düğmesiyle aynı işlev.
+            // F2 tuşu IpucuTusuFiltresi'nde işlenir.
             IpucuTusunuKur();
-            var ipucuGoster = new ToolStripMenuItem("İpucu Göster") { ShortcutKeyDisplayString = "F2" };
-            ipucuGoster.Click += (s, ev) => BtnIpucu_Click(s, ev);
-            ipucuToolStripMenuItem.DropDownItems.Add(ipucuGoster);
+            ipucuToolStripMenuItem.Click += BtnIpucu_Click;
 
             // 🔹 Araç çubuğu AnaSayfa ile aynı boyutta: 24x24 simge, otomatik yükseklik
             toolStrip1.ImageScalingSize = new Size(24, 24);

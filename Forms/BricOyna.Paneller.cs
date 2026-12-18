@@ -251,35 +251,85 @@ namespace BricKartOyunu
         }
 
         // ─── Düşünme süresi sayacı: Seed panelinin altında, yapay zekâ ~1 sn'den uzun düşününce görünür ───
+        // Görünüm Seed Yönetimi paneliyle aynı: koyu başlık ("Düşünüyor...") + krem gövde; gövdedeki Seed kutusu satırında
+        // soldan sağa dolan ilerleme çubuğu. Süre sınırı (Düzey Ayarları) aşılırsa çubuk kayan bloğa döner.
         private Panel _dusunmePanel;
-        private string _dusunmeMetin = "";
+        private string _dusunmeOyuncu = "";
+        private long _dusunmeMs;
+        private int _dusunmeLimitMs;
 
-        private void DusunmeSayaciniGuncelle(string oyuncuAdi, long ms)
+        private void DusunmeSayaciniGuncelle(string oyuncuAdi, long ms, int limitMs)
         {
-            if (ms < 1000 || seedPanel == null || seedPanel.IsDisposed) return;
+            if (ms < 500 || seedPanel == null || seedPanel.IsDisposed) return;
             if (!AnaSayfa.OyunPlani.DusunmeSuresiniGoster) return;
             if (_dusunmePanel == null || _dusunmePanel.IsDisposed)
             {
                 _dusunmePanel = new Panel
                 {
-                    Size = new Size(seedPanel.Width, 28),
+                    Size = new Size(seedPanel.Width, 58),
                     BackColor = Color.FromArgb(245, 245, 220),
                     BorderStyle = BorderStyle.FixedSingle,
                     Visible = false
                 };
-                // Form düşünürken kilitlenebildiği (Enabled=false) için yazıyı kendimiz çizeriz: devre dışı renge dönmesin
-                _dusunmePanel.Paint += (s, e) =>
-                    TextRenderer.DrawText(e.Graphics, _dusunmeMetin, new Font("Segoe UI", 9F, FontStyle.Bold),
-                        _dusunmePanel.ClientRectangle, Color.FromArgb(60, 60, 90),
-                        TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
+                EnableDoubleBuffer(_dusunmePanel);
+                // Form düşünürken kilitlenebildiği (Enabled=false) için her şeyi kendimiz çizeriz: devre dışı renge dönmesin
+                _dusunmePanel.Paint += DusunmePaneliCiz;
                 Controls.Add(_dusunmePanel);
             }
             _dusunmePanel.Location = new Point(seedPanel.Left, seedPanel.Bottom + 10);
-            _dusunmeMetin = "Düşünüyor: " + oyuncuAdi + " · " + (ms / 1000.0).ToString("0.0") + " sn";
+            _dusunmeOyuncu = oyuncuAdi;
+            _dusunmeMs = ms;
+            _dusunmeLimitMs = limitMs;
             _dusunmePanel.Visible = true;
             _dusunmePanel.BringToFront();
             _dusunmePanel.Invalidate();
             _dusunmePanel.Update();
+        }
+
+        private void DusunmePaneliCiz(object sender, PaintEventArgs e)
+        {
+            var g = e.Graphics;
+            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            int w = _dusunmePanel.ClientSize.Width;
+
+            // Başlık (Seed Yönetimi ile aynı)
+            var baslik = new Rectangle(0, 0, w, 22);
+            using (var br = new SolidBrush(Color.FromArgb(60, 60, 90))) g.FillRectangle(br, baslik);
+            using (var f = new Font("Segoe UI", 8.5F, FontStyle.Bold))
+                TextRenderer.DrawText(g, "Düşünüyor...", f, baslik, Color.White,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
+
+            // Sol etiket: düşünen oyuncu (Seed: etiketinin yerinde)
+            using (var f = new Font("Segoe UI", 9F, FontStyle.Regular))
+                TextRenderer.DrawText(g, _dusunmeOyuncu, f, new Rectangle(6, 30, 46, 22), Color.FromArgb(80, 80, 80),
+                    TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix | TextFormatFlags.EndEllipsis);
+
+            // İlerleme çubuğu (Seed kutusunun yerinde)
+            var cubuk = new Rectangle(54, 30, Math.Max(40, w - 54 - 10), 22);
+            g.FillRectangle(Brushes.White, cubuk);
+            var ic = Rectangle.Inflate(cubuk, -2, -2);
+            Rectangle dolu;
+            if (_dusunmeLimitMs > 0 && _dusunmeMs <= _dusunmeLimitMs)
+            {
+                dolu = new Rectangle(ic.X, ic.Y, (int)(ic.Width * (double)_dusunmeMs / _dusunmeLimitMs), ic.Height);
+            }
+            else
+            {
+                // Süre sınırı yok ya da aşıldı: kayan blok
+                int blok = ic.Width / 3;
+                int konum = (int)((_dusunmeMs / 6) % (ic.Width + blok)) - blok;
+                int x0 = Math.Max(ic.X, ic.X + konum), x1 = Math.Min(ic.Right, ic.X + konum + blok);
+                dolu = new Rectangle(x0, ic.Y, Math.Max(0, x1 - x0), ic.Height);
+            }
+            if (dolu.Width > 0)
+            {
+                using (var br = new System.Drawing.Drawing2D.LinearGradientBrush(dolu, Color.FromArgb(150, 195, 245), Color.FromArgb(95, 150, 225), 90f))
+                    g.FillRectangle(br, dolu);
+            }
+            using (var pen = new Pen(Color.FromArgb(150, 150, 150))) g.DrawRectangle(pen, cubuk);
+            using (var f = new Font("Segoe UI", 8.5F, FontStyle.Bold))
+                TextRenderer.DrawText(g, (_dusunmeMs / 1000.0).ToString("0.0") + " sn", f, cubuk, Color.FromArgb(40, 40, 70),
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
         }
 
         private void DusunmeSayaciniKapat()

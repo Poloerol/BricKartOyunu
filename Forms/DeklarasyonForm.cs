@@ -782,7 +782,8 @@ namespace BricKartOyunu.Forms
                               " ♦" + ElDegerlendirici.RenkUzunlugu(el, "Karo") +
                               " ♣" + ElDegerlendirici.RenkUzunlugu(el, "Sinek"));
                 IpucuYanipSonmeBaslat(teklif);
-                RenkliMesajGoster(this, "İpucu", sb.ToString());
+                if (AnaSayfa.OyunPlani.IpucuPenceresiniGoster)
+                    RenkliMesajGoster(this, "İpucu", sb.ToString());
             }
             catch (Exception ex)
             {

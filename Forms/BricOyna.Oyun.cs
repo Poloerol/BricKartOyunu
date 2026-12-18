@@ -685,12 +685,13 @@ namespace BricKartOyunu
             bool kilitli = false; var eskiImlec = Cursor;
             var sw = System.Diagnostics.Stopwatch.StartNew();
             string dusunenAd = PlayerIsmiTurkce(activePlayer);
+            int limitMs = PimcOyuncu.Aktif ? PimcOyuncu.SureMs(_oynananToplamEl) : 0;   // el başına süre sınırı (Düzey Ayarları); 0 = bilinmiyor
             long sonSayac = 0;
             while (!gorev.IsCompleted)
             {
                 if (!kilitli && sw.ElapsedMilliseconds > 300) { kilitli = true; Enabled = false; Cursor = Cursors.WaitCursor; }
                 long gecen = sw.ElapsedMilliseconds;
-                if (gecen - sonSayac >= 100) { sonSayac = gecen; DusunmeSayaciniGuncelle(dusunenAd, gecen); }
+                if (gecen - sonSayac >= 50) { sonSayac = gecen; DusunmeSayaciniGuncelle(dusunenAd, gecen, limitMs); }
                 Application.DoEvents();
                 System.Threading.Thread.Sleep(10);
             }
