@@ -328,19 +328,19 @@
             // toolBarToolStripMenuItem
             // 
             this.toolBarToolStripMenuItem.Name = "toolBarToolStripMenuItem";
-            this.toolBarToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
+            this.toolBarToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.toolBarToolStripMenuItem.Text = "Araç Çubuğu";
             // 
             // statusBarToolStripMenuItem
             // 
             this.statusBarToolStripMenuItem.Name = "statusBarToolStripMenuItem";
-            this.statusBarToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
-            this.statusBarToolStripMenuItem.Text = "Duırum Çubuğu";
+            this.statusBarToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.statusBarToolStripMenuItem.Text = "Durum Çubuğu";
             // 
             // masaRengiToolStripMenuItem
             // 
             this.masaRengiToolStripMenuItem.Name = "masaRengiToolStripMenuItem";
-            this.masaRengiToolStripMenuItem.Size = new System.Drawing.Size(175, 6);
+            this.masaRengiToolStripMenuItem.Size = new System.Drawing.Size(177, 6);
             this.masaRengiToolStripMenuItem.Click += new System.EventHandler(this.MasaRengiToolStripMenuItem_Click);
             // 
             // kartYüzleriToolStripMenuItem
@@ -351,7 +351,7 @@
             this.fraToolStripMenuItem,
             this.sembolsToolStripMenuItem});
             this.kartYüzleriToolStripMenuItem.Name = "kartYüzleriToolStripMenuItem";
-            this.kartYüzleriToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
+            this.kartYüzleriToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.kartYüzleriToolStripMenuItem.Text = "Kart Yüzleri";
             this.kartYüzleriToolStripMenuItem.DropDownOpening += new System.EventHandler(this.KartYuzleriToolStripMenuItem_DropDownOpening);
             // 
@@ -386,41 +386,41 @@
             // toolStripSeparator4
             // 
             this.toolStripSeparator4.Name = "toolStripSeparator4";
-            this.toolStripSeparator4.Size = new System.Drawing.Size(175, 6);
+            this.toolStripSeparator4.Size = new System.Drawing.Size(177, 6);
             // 
             // masaRengiToolStripMenuItem1
             // 
             this.masaRengiToolStripMenuItem1.Name = "masaRengiToolStripMenuItem1";
-            this.masaRengiToolStripMenuItem1.Size = new System.Drawing.Size(178, 22);
+            this.masaRengiToolStripMenuItem1.Size = new System.Drawing.Size(180, 22);
             this.masaRengiToolStripMenuItem1.Text = "Masa Rengi";
             // 
             // kartArkaYüzüToolStripMenuItem
             // 
             this.kartArkaYüzüToolStripMenuItem.Name = "kartArkaYüzüToolStripMenuItem";
-            this.kartArkaYüzüToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
+            this.kartArkaYüzüToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.kartArkaYüzüToolStripMenuItem.Text = "Kart Arka Yüzü";
             // 
             // masaMetinRengiToolStripMenuItem
             // 
             this.masaMetinRengiToolStripMenuItem.Name = "masaMetinRengiToolStripMenuItem";
-            this.masaMetinRengiToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
+            this.masaMetinRengiToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.masaMetinRengiToolStripMenuItem.Text = "Masa Metin Rengi";
             // 
             // kazananElRengiToolStripMenuItem
             // 
             this.kazananElRengiToolStripMenuItem.Name = "kazananElRengiToolStripMenuItem";
-            this.kazananElRengiToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
+            this.kazananElRengiToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.kazananElRengiToolStripMenuItem.Text = "Kazanan El Rengi";
             // 
             // toolStripSeparator5
             // 
             this.toolStripSeparator5.Name = "toolStripSeparator5";
-            this.toolStripSeparator5.Size = new System.Drawing.Size(175, 6);
+            this.toolStripSeparator5.Size = new System.Drawing.Size(177, 6);
             // 
             // sonHamleToolStripMenuItem
             // 
             this.sonHamleToolStripMenuItem.Name = "sonHamleToolStripMenuItem";
-            this.sonHamleToolStripMenuItem.Size = new System.Drawing.Size(178, 22);
+            this.sonHamleToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.sonHamleToolStripMenuItem.Text = "Son Hamleyi Göster";
             // 
             // değerlendirmeToolStripMenuItem
