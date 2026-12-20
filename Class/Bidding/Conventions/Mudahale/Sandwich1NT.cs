@@ -28,6 +28,13 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                 if (Math.Max(u1, u2) >= 5 && Math.Min(u1, u2) >= 4) return "1NT";
                 return null;
             }
+            // 1NT diyenin ikinci teklifi: ortak iki renkten birini seçti; seçtiren taraf yükseltmez (ortağın hiç puanı olmayabilir)
+            if (z.Hepsi.Count == 4 && z.Hepsi[0].StartsWith("L:") && z.Hepsi[1].StartsWith("R:") && z.Hepsi[2] == "B:1NT" && z.Hepsi[3].StartsWith("O:"))
+            {
+                string o = YK.Cagri(z.Hepsi[3]), renk = YK.KozOf(o);
+                string x = YK.KozOf(YK.Cagri(z.Hepsi[0])), y = YK.KozOf(YK.Cagri(z.Hepsi[1]));
+                if (YK.Sev(o) == 2 && x != null && y != null && renk != null && Bos(x, y).Contains(renk)) return "Pas";
+            }
             // İlerletici (ortak 1NT dedi)
             if (z.Hepsi.Count == 3 && z.Hepsi[0].StartsWith("R:") && z.Hepsi[1].StartsWith("L:") && z.Es(z.Hepsi[0], z.Hepsi[1], "O:1NT"))
             {

@@ -150,6 +150,19 @@ namespace BricKartOyunu.Tests
             M("YA89 aynı dizi, 3 maça -> 4♠", TestHelpers.ElOlustur("K42", "AT4", "AKJ9", "J65"), "4♠", "1NT", "2♣", "3♠", "Pas");
             M("YA90 Bord 32: 7'li sağlam kupa 17 HP -> 4♥", TestHelpers.ElOlustur("A8", "AKQJT85", "94", "K9"), "4♥", "1♥", "Pas", "1♠", "2♣");
             M("YA91 Bord 46: 1NT transferi sonrası 5 kupa, tekil sinek -> 3NT (açıcı seçer)", TestHelpers.ElOlustur("J62", "KQT76", "KJ75", "4"), "3NT", "1NT", "Pas", "2♦", "Pas", "2♥", "Pas");
+            {   // YA92: Sandwich 1NT diyen, ortağın seçtiği rengi yükseltmez
+                var an92 = OrtaklikAnlasmasi.Varsayilan(); an92.Sandwich1NT = true;
+                var du92 = TestHelpers.DurumOlustur(TestHelpers.ElOlustur("", "KQ5432", "A983", "KT5"), Player.Guney, "1♣", "Pas", "1♠", "1NT", "Pas", "2♦", "Pas");
+                du92.Anlasma = an92;
+                string r92 = new IhaleMotoru(an92).TeklifVer(du92);
+                bool g92 = r92 == "Pas";
+                if (g92) _gecen++; else _kalan++;
+                _yaz((g92 ? "✅ " : "❌ ") + "YA92 Sandwich 1NT - ortağın 2♦ seçimi -> Pas → " + (r92 ?? "(null)") + (g92 ? "" : "   [beklenen: Pas]"));
+            }
+            M("YA93 Bord 3: 7'li maça, rakip 1NT-2♦ araya girdi -> 2♠", TestHelpers.ElOlustur("AKT9652", "98", "KT7", "J"), "2♠", "1♣", "Pas", "1♠", "1NT", "Pas", "2♦");
+            M("YA94 Bord 1: 1♠ araya girdim, ortak 2♠ -> Pas (12 HP ile 4♠ yok)", TestHelpers.ElOlustur("AKQ76", "T862", "Q", "J95"), "Pas", "1♣", "1♠", "Pas", "2♠", "Pas");
+            M("YA96 Bord 9: 6-6 minör, 1♦-(Dbl)-1♥ sonrası 3♣ (2♦ değil)", TestHelpers.ElOlustur("2", "", "AKT832", "AKT763"), "3♣", "1♦", "Dbl", "1♥", "Pas");
+            M("YA97 Bord 9: 3♣ sıçramasına sinek uyumu ve 7 HP ile 5♣", TestHelpers.ElOlustur("A65", "JT84", "J94", "J92"), "5♣", "1♦", "Dbl", "1♥", "Pas", "3♣", "Pas");
             var kozDurum = TestHelpers.DurumOlustur(TestHelpers.ElOlustur("A8765", "KQT87", "QJ2", ""), Player.Guney, "1♠", "Pas", "2♣", "Pas", "2♥", "Pas", "3♠", "Pas", "4♣", "Pas");
             string koz = kozDurum.AnlasilanKoz();
             bool kozTamam = koz == "Maça";

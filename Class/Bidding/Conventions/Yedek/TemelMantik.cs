@@ -78,6 +78,79 @@ namespace BricKartOyunu.Class.Bidding.Conventions
         }
 
         /// <summary>
+        /// Ortak 1 seviyesinde açtı, 1 seviyesinde majör söyledim, sonra yalnız rakipler konuştu (ortak pas): 6+ kartlık majör 2 seviyesinde tekrar edilir.
+        /// </summary>
+        private string UzunMajorTekrari(IhaleDurumu d, List<Card> el, int hp, List<IhaleHamlesi> g, List<IhaleHamlesi> gercek)
+        {
+            if (gercek.Count < 3 || hp < 6 || g.Any(h => !h.PasMi && !h.GercekTeklifMi)) return null;
+            if (gercek[0].Oyuncu != d.Partner || gercek[0].Seviye != 1) return null;
+            var benim = gercek[1];
+            if (benim.Oyuncu != d.AktifOyuncu || benim.Seviye != 1 || !Major(benim.Koz)) return null;
+            if (gercek.Skip(2).Any(h => !d.Rakipler.Contains(h.Oyuncu) || h.Koz == benim.Koz)) return null;
+            if (ElDegerlendirici.RenkUzunlugu(el, benim.Koz) < 6) return null;
+            return Cheapest(d, benim.Koz) == 2 ? Seviye(d, benim.Koz, 2) : null;
+        }
+
+        /// <summary>
+        /// 1x açışına 1M ile araya girdim, ortak 2M ile basit destek verdi: tam 5'li koz, en çok 13 HP, 7+ kaybeden ve işe yarar kısalık yoksa Pas (oyuna atlanmaz).
+        /// </summary>
+        private string MudahaleYukseltmesiSonrasi(IhaleDurumu d, List<Card> el, List<IhaleHamlesi> gercek)
+        {
+            if (gercek.Count != 3 || !d.Rakipler.Contains(gercek[0].Oyuncu) || gercek[0].Seviye != 1) return null;
+            var benim = gercek[1]; var ortak = gercek[2];
+            if (benim.Oyuncu != d.AktifOyuncu || benim.Seviye != 1 || !Major(benim.Koz)) return null;
+            if (ortak.Oyuncu != d.Partner || ortak.Seviye != 2 || ortak.Koz != benim.Koz) return null;
+            if (ElDegerlendirici.RenkUzunlugu(el, benim.Koz) > 5 || ElDegerlendirici.HCP(el) > 13) return null;
+            int kaybeden = 0;
+            foreach (var r in Renkler)
+            {
+                var v = el.Where(c => c.Suit == r).Select(c => c.Value).ToList(); int n = v.Count;
+                if (n == 0 || (n == 1 && v[0] != 11 && v[0] != 12)) return null;   // şikan / küçük tekil: el oyuna değer
+                kaybeden += Math.Min(n, 3) - (v.Contains(14) ? 1 : 0) - (n >= 2 && v.Contains(13) ? 1 : 0) - (n >= 3 && v.Contains(12) ? 1 : 0);
+            }
+            return kaybeden >= 7 ? "Pas" : null;
+        }
+
+        /// <summary>
+        /// Açıcıyım, ortak 1 seviyesinde yeni renk söyledi: açtığım renk ve üçüncü bir renk uzun (6-5 / 6-6, 12+ HP; 5-5 sıçramaz), ortağa uyum yok -> ikinci rengi sıçrayarak göster (oyun zorlayıcı).
+        /// </summary>
+        private string IkiRenkliSicrama(IhaleDurumu d, List<Card> el, int hp, List<IhaleHamlesi> gercek)
+        {
+            if (gercek.Count != 2 || hp < 12) return null;
+            var acis = gercek[0]; var cevap = gercek[1];
+            if (acis.Oyuncu != d.AktifOyuncu || acis.Seviye != 1 || acis.Koz == "NT" || acis.Koz == "Sinek") return null;
+            if (cevap.Oyuncu != d.Partner || cevap.Seviye != 1 || cevap.Koz == "NT" || cevap.Koz == acis.Koz) return null;
+            if (ElDegerlendirici.RenkUzunlugu(el, cevap.Koz) > 2) return null;
+            int u1 = ElDegerlendirici.RenkUzunlugu(el, acis.Koz);
+            foreach (var r in Renkler)
+            {
+                if (r == acis.Koz || r == cevap.Koz) continue;
+                int u2 = ElDegerlendirici.RenkUzunlugu(el, r);
+                if (u1 >= 5 && u2 >= 5 && u1 + u2 >= 11 && Cheapest(d, r) == 2) return Seviye(d, r, 3);
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// 1X - 1M - 3Y (sıçramalı ikinci renk, zorlayıcı): Pas yok. 6+ HP ve minörde 3+ uyum -> 5m; 6+ majör -> 4M; yoksa 3NT. Zayıf el tercih bildirir.
+        /// </summary>
+        private string IkiRenkliSicramayaCevap(IhaleDurumu d, List<Card> el, int hp, List<IhaleHamlesi> gercek)
+        {
+            if (gercek.Count != 3) return null;
+            var acis = gercek[0]; var benim = gercek[1]; var sicrama = gercek[2];
+            if (acis.Oyuncu != d.Partner || acis.Seviye != 1 || acis.Koz == "NT" || acis.Koz == "Sinek") return null;
+            if (benim.Oyuncu != d.AktifOyuncu || benim.Seviye != 1 || benim.Koz == "NT" || benim.Koz == acis.Koz) return null;
+            if (sicrama.Oyuncu != d.Partner || sicrama.Seviye != 3 || sicrama.Koz == "NT" || sicrama.Koz == acis.Koz || sicrama.Koz == benim.Koz) return null;
+            int uy = ElDegerlendirici.RenkUzunlugu(el, sicrama.Koz), ux = ElDegerlendirici.RenkUzunlugu(el, acis.Koz);
+            string uyum = uy >= 3 && uy >= ux ? sicrama.Koz : ux >= 3 ? acis.Koz : null;
+            if (Major(benim.Koz) && ElDegerlendirici.RenkUzunlugu(el, benim.Koz) >= 6 && Cheapest(d, benim.Koz) <= 4) return Seviye(d, benim.Koz, 4);
+            if (hp < 6) return uyum != null && Cheapest(d, uyum) <= 4 ? EnUcuz(d, uyum) : null;
+            if (uyum == null) return Cheapest(d, "NT") <= 3 ? Seviye(d, "NT", 3) : null;
+            int oyun = Major(uyum) ? 4 : 5;
+            return Cheapest(d, uyum) <= oyun ? Seviye(d, uyum, oyun) : null;
+        }
+
+        /// <summary>
         /// Pas geçmiş el, ortak 1♠ açtı, bende tam 3 maça + 5'li kupa: 4♠'e sıçramak yerine 2♥ ile kupa uyumu aranır
         /// (Bord 8: 9 kartlık kupa uyumu dururken 4-1 dağılan maçada 4♠). Açıcı ve cevapçının devam teklifleri de burada.
         /// Dönüş null: bu dizi değil.
@@ -131,7 +204,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             string pgk = PasliElKupa(d, el, hp, g, gercek);
             if (pgk != null) return pgk;
 
-            string nt3 = NTMudahaleSonrasiUcMajor(d, el, g, gercek) ?? SaglamUzunMajor(d, el, hp, gercek);
+            string nt3 = NTMudahaleSonrasiUcMajor(d, el, g, gercek) ?? SaglamUzunMajor(d, el, hp, gercek) ?? UzunMajorTekrari(d, el, hp, g, gercek) ?? MudahaleYukseltmesiSonrasi(d, el, gercek) ?? IkiRenkliSicrama(d, el, hp, gercek) ?? IkiRenkliSicramayaCevap(d, el, hp, gercek);
             if (nt3 != null) return nt3;
 
             // 2a. Ortak 3 seviyesindeki rakip engel açılışına takeout kontra yaptı, sağdaki rakip pas: pas yok (ceza pası hariç)
