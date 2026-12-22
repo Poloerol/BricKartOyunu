@@ -142,12 +142,40 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             if (benim.Oyuncu != d.AktifOyuncu || benim.Seviye != 1 || benim.Koz == "NT" || benim.Koz == acis.Koz) return null;
             if (sicrama.Oyuncu != d.Partner || sicrama.Seviye != 3 || sicrama.Koz == "NT" || sicrama.Koz == acis.Koz || sicrama.Koz == benim.Koz) return null;
             int uy = ElDegerlendirici.RenkUzunlugu(el, sicrama.Koz), ux = ElDegerlendirici.RenkUzunlugu(el, acis.Koz);
-            string uyum = uy >= 3 && uy >= ux ? sicrama.Koz : ux >= 3 ? acis.Koz : null;
+            string uyum = uy >= 3 && uy > ux ? sicrama.Koz : ux >= 3 ? acis.Koz : null;   // eşitlikte açılan renk (ikincisinden kısa olmaz)
             if (Major(benim.Koz) && ElDegerlendirici.RenkUzunlugu(el, benim.Koz) >= 6 && Cheapest(d, benim.Koz) <= 4) return Seviye(d, benim.Koz, 4);
             if (hp < 6) return uyum != null && Cheapest(d, uyum) <= 4 ? EnUcuz(d, uyum) : null;
             if (uyum == null) return Cheapest(d, "NT") <= 3 ? Seviye(d, "NT", 3) : null;
             int oyun = Major(uyum) ? 4 : 5;
             return Cheapest(d, uyum) <= oyun ? Seviye(d, uyum, oyun) : null;
+        }
+
+        /// <summary>
+        /// Ortak 1M açtı, rakipler sustu: tam 3'lü destek, 9-11 HP, düz dağılım (tekil/şikan yok) -> 3M davet (ortak minimumda pas, 15+ HP ile oyun). Yalnız limit majör raise anlaşması açıkken (MajorRaiseLimit).
+        /// </summary>
+        private string UcluDestekDaveti(IhaleDurumu d, List<Card> el, int hp, List<IhaleHamlesi> g, List<IhaleHamlesi> gercek)
+        {
+            if (d.Anlasma == null || d.Anlasma.MajorRaiseLimit != 1 || gercek.Count != 1 || hp < 9 || hp > 11) return null;
+            if (g.Any(h => !h.PasMi && !h.GercekTeklifMi) || g.Any(h => d.Rakipler.Contains(h.Oyuncu) && !h.PasMi)) return null;
+            var acis = gercek[0];
+            if (acis.Oyuncu != d.Partner || acis.Seviye != 1 || !Major(acis.Koz)) return null;
+            if (ElDegerlendirici.RenkUzunlugu(el, acis.Koz) != 3) return null;
+            foreach (var r in Renkler) if (ElDegerlendirici.RenkUzunlugu(el, r) <= 1) return null;
+            return Cheapest(d, acis.Koz) == 2 ? Seviye(d, acis.Koz, 3) : null;
+        }
+
+        /// <summary>
+        /// 1M açtım, ortak 3M ile davet etti (rakipler sustu): 13+ HP (ya da dağılımla 15+ toplam puan) -> 4M, aksi halde Pas.
+        /// </summary>
+        private string AciciDavetCevabi(IhaleDurumu d, List<Card> el, int hp, List<IhaleHamlesi> g, List<IhaleHamlesi> gercek)
+        {
+            if (d.Anlasma == null || d.Anlasma.MajorRaiseLimit != 1 || gercek.Count != 2 || g.Any(h => !h.PasMi && !h.GercekTeklifMi) || g.Any(h => d.Rakipler.Contains(h.Oyuncu) && !h.PasMi)) return null;
+            var benim = gercek[0]; var ortak = gercek[1];
+            if (benim.Oyuncu != d.AktifOyuncu || benim.Seviye != 1 || !Major(benim.Koz)) return null;
+            if (ortak.Oyuncu != d.Partner || ortak.Seviye != 3 || ortak.Koz != benim.Koz) return null;
+            if (ElDegerlendirici.RenkUzunlugu(el, benim.Koz) < 5) return null;
+            bool kabul = hp >= 13 || ElDegerlendirici.ToplamPuan(el, benim.Koz) >= 15;
+            return kabul ? Seviye(d, benim.Koz, 4) : "Pas";
         }
 
         /// <summary>
@@ -204,7 +232,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             string pgk = PasliElKupa(d, el, hp, g, gercek);
             if (pgk != null) return pgk;
 
-            string nt3 = NTMudahaleSonrasiUcMajor(d, el, g, gercek) ?? SaglamUzunMajor(d, el, hp, gercek) ?? UzunMajorTekrari(d, el, hp, g, gercek) ?? MudahaleYukseltmesiSonrasi(d, el, gercek) ?? IkiRenkliSicrama(d, el, hp, gercek) ?? IkiRenkliSicramayaCevap(d, el, hp, gercek);
+            string nt3 = NTMudahaleSonrasiUcMajor(d, el, g, gercek) ?? SaglamUzunMajor(d, el, hp, gercek) ?? UzunMajorTekrari(d, el, hp, g, gercek) ?? MudahaleYukseltmesiSonrasi(d, el, gercek) ?? IkiRenkliSicrama(d, el, hp, gercek) ?? IkiRenkliSicramayaCevap(d, el, hp, gercek) ?? UcluDestekDaveti(d, el, hp, g, gercek) ?? AciciDavetCevabi(d, el, hp, g, gercek);
             if (nt3 != null) return nt3;
 
             // 2a. Ortak 3 seviyesindeki rakip engel açılışına takeout kontra yaptı, sağdaki rakip pas: pas yok (ceza pası hariç)
@@ -820,6 +848,11 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                 if (ad != null) return ad;
 
                 int T = HedefFit(fit, est, dengeli && NTOlur(el, rakipRenkleri), dar, fitToplam);
+                // Ortağın 2 seviyesindeki araya girişine tam 3'lü majör desteği, düz el: 4M yerine 3M (davet)
+                if (T == 4 && Major(fit) && sonOrtak && son.Koz == fit && son.Seviye == 2 && Cheapest(d, fit) == 3 &&
+                    ElDegerlendirici.RenkUzunlugu(el, fit) == 3 && hp <= 13 && Renkler.All(r => ElDegerlendirici.RenkUzunlugu(el, r) >= 2) &&
+                    gercek.Count > 0 && d.Rakipler.Contains(gercek[0].Oyuncu))
+                    return Seviye(d, fit, 3);
                 // Ortak NT dedi (ör. 1♦-1♥-2NT), minör slam hedefi + dengeli el (NT durdurucuları tam): 6NT (aynı löve, 6m yerine daha çok puan; ikili turnuvada fark sıralamayı değiştirir). Tüm minör slamlarda +28 IMP kötü, yalnız ortak NT dedikten sonra nötr.
                 if (!Major(fit) && T >= 6 && dengeli && NTOlur(el, rakipRenkleri) && Cheapest(d, "NT") <= 6 &&
                     sonOrtak && gercek.Count > 0 && gercek[gercek.Count - 1].Koz == "NT")

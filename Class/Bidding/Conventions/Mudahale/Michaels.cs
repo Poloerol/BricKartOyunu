@@ -216,17 +216,61 @@ namespace BricKartOyunu.Class.Bidding.Conventions
     ///   Ortağın tercihi (2M, ya da 1♠ açılışında 3M) 0-9 HP'lik zayıf bir tercihtir:
     ///     17+ HP → 4M | 15-16 HP → 3M davet (1♠ açılışında 4M) | aksi halde PAS.
     ///   Ortağın daveti (tercihten bir seviye yukarısı, 10+ HP ve 4+ uyum): 13+ HP → 4M, aksi halde PAS.
-    /// Öncelik: 18
+    /// Öncelik: 14
     /// </summary>
     public class MichaelsDevam : IKonvansiyon, IBilincliPas
     {
         public string Ad => "Michaels Devam";
         public string Aciklama => "Michaels yapanın ortağın tercih/davetinden sonraki devamı";
         public bool AktifMi { get; set; } = true;
-        public int Oncelik => 18;
+        public int Oncelik => 14;   // Blackwood (15) önünde: slam dizisinde 4NT koz rengini karıştırmasın
 
         public bool UygunMu(IhaleDurumu durum) { return Bul(durum) != null; }
         public string TeklifVer(IhaleDurumu durum) { return Bul(durum) ?? "Pas"; }
+
+        private static string IkinciMinor(System.Collections.Generic.List<Card> el, char cue)
+        {
+            if (cue != '♥' && cue != '♠') return null;
+            if (ElDegerlendirici.RenkUzunlugu(el, "Sinek") >= 5) return "♣";
+            return ElDegerlendirici.RenkUzunlugu(el, "Karo") >= 5 ? "♦" : null;
+        }
+
+        private static int Kaybeden(System.Collections.Generic.List<Card> el)
+        {
+            int k = 0;
+            foreach (var r in new[] { "Maça", "Kupa", "Karo", "Sinek" })
+            {
+                var v = el.Where(c => c.Suit == r).Select(c => c.Value).ToList(); int n = v.Count;
+                k += System.Math.Min(n, 3) - (v.Contains(14) ? 1 : 0) - (n >= 2 && v.Contains(13) ? 1 : 0) - (n >= 3 && v.Contains(12) ? 1 : 0);
+            }
+            return k;
+        }
+
+        /// <summary>
+        /// Güçlü Michaels slam araştırması: (1M)-2M-2Y-3m (ikinci renk, zorlayıcı). Ortak: 4+ uyum ve minörde A/K varsa 4m, yoksa 4Y.
+        /// Michaels yapan 4m'ye 4+ anahtar kartla (4 as + koz ruası) 6Y, yoksa 4Y der.
+        /// </summary>
+        private static string SlamDizisi(IhaleDurumu d, System.Collections.Generic.List<IhaleHamlesi> g)
+        {
+            if (g.Count < 4 || g.Count > 6 || !d.Rakipler.Contains(g[0].Oyuncu)) return null;
+            if (g.Skip(1).Any(h => d.Rakipler.Contains(h.Oyuncu))) return null;
+            string acilis = g[0].Teklif, cue = g[1].Teklif, tercih = g[2].Teklif, ikinci = g[3].Teklif;
+            if (acilis.Length != 2 || acilis[0] != '1' || cue.Length != 2 || cue[0] != '2' || cue[1] != acilis[1] || (cue[1] != '♥' && cue[1] != '♠')) return null;
+            if (tercih.Length != 2 || tercih[0] != '2' || (tercih[1] != '♠') || ikinci.Length != 2 || ikinci[0] != '3' || (ikinci[1] != '♣' && ikinci[1] != '♦')) return null;
+            var el = d.AktifOyuncuEli;
+            string koz = "Maça", minor = ikinci[1] == '♣' ? "Sinek" : "Karo";
+            if (g.Count == 4 && d.AktifOyuncu == g[2].Oyuncu)
+                return ElDegerlendirici.RenkUzunlugu(el, koz) >= 4 && el.Any(c => c.Suit == minor && c.Value >= 13) ? "4" + ikinci[1] : "4♠";
+            if (g.Count == 5 && d.AktifOyuncu == g[1].Oyuncu)
+            {
+                if (g[4].Teklif != "4" + ikinci[1]) return "Pas";
+                // 4NT yerine doğrudan: ortak minörde A/K gösterdi
+                int anahtar = el.Count(c => c.Value == 14) + el.Count(c => c.Suit == koz && c.Value == 13);
+                return anahtar >= 4 ? "6♠" : "4♠";
+            }
+            if (g.Count == 6 && d.AktifOyuncu == g[2].Oyuncu) return "Pas";
+            return null;
+        }
 
         private static int Sira(char c) { return "♣♦♥♠".IndexOf(c); }
 
@@ -237,6 +281,8 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             var g = d.Gecmis.Where(h => h.GercekTeklifMi).ToList();
             var benim = g.Where(h => h.Oyuncu == d.AktifOyuncu).ToList();
             var ortak = g.Where(h => h.Oyuncu == IhaleDurumu.PartnerBul(d.AktifOyuncu)).ToList();
+            string slam = SlamDizisi(d, g);
+            if (slam != null) return slam;
             if (benim.Count != 1 || ortak.Count != 1) return null;
             if (g.Count != 3 || !d.Rakipler.Contains(g[0].Oyuncu)) return null;
             if (!ReferenceEquals(g[1], benim[0]) || !ReferenceEquals(g[2], ortak[0])) return null;
@@ -258,6 +304,8 @@ namespace BricKartOyunu.Class.Bidding.Conventions
 
             if (seviye == min)                                   // tercih
             {
+                string y = IkinciMinor(d.AktifOyuncuEli, cue[1]);
+                if (min == 2 && y != null && hp >= 19 && Kaybeden(d.AktifOyuncuEli) <= 4) return "3" + y;
                 if (hp >= 17) return oyun;
                 if (hp >= 15) return min == 2 ? "3" + M : oyun;
                 return "Pas";

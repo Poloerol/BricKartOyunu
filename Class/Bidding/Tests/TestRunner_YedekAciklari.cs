@@ -162,7 +162,26 @@ namespace BricKartOyunu.Tests
             M("YA93 Bord 3: 7'li maça, rakip 1NT-2♦ araya girdi -> 2♠", TestHelpers.ElOlustur("AKT9652", "98", "KT7", "J"), "2♠", "1♣", "Pas", "1♠", "1NT", "Pas", "2♦");
             M("YA94 Bord 1: 1♠ araya girdim, ortak 2♠ -> Pas (12 HP ile 4♠ yok)", TestHelpers.ElOlustur("AKQ76", "T862", "Q", "J95"), "Pas", "1♣", "1♠", "Pas", "2♠", "Pas");
             M("YA96 Bord 9: 6-6 minör, 1♦-(Dbl)-1♥ sonrası 3♣ (2♦ değil)", TestHelpers.ElOlustur("2", "", "AKT832", "AKT763"), "3♣", "1♦", "Dbl", "1♥", "Pas");
-            M("YA97 Bord 9: 3♣ sıçramasına sinek uyumu ve 7 HP ile 5♣", TestHelpers.ElOlustur("A65", "JT84", "J94", "J92"), "5♣", "1♦", "Dbl", "1♥", "Pas", "3♣", "Pas");
+            M("YA97 Bord 9: 3♣ sıçraması, iki minörde eşit uyum ve 7 HP -> açılan renk 5♦", TestHelpers.ElOlustur("A65", "JT84", "J94", "J92"), "5♦", "1♦", "Dbl", "1♥", "Pas", "3♣", "Pas");
+            M("YA98 Michaels 20 HP 3 kaybeden: (1♥)-2♥-2♠ sonrası 3♣ (4♠ değil)", TestHelpers.ElOlustur("AKQ73", "A", "A", "QJT974"), "3♣", "1♥", "2♥", "Pas", "2♠", "Pas");
+            M("YA99 3♣'ye 4 maça + ♣K ile 4♣", TestHelpers.ElOlustur("9852", "8732", "T92", "K3"), "4♣", "1♥", "2♥", "Pas", "2♠", "Pas", "3♣", "Pas");
+            M("YA100 4♣ sonrası 4 anahtar kartla 6♠", TestHelpers.ElOlustur("AKQ73", "A", "A", "QJT974"), "6♠", "1♥", "2♥", "Pas", "2♠", "Pas", "3♣", "Pas", "4♣", "Pas");
+            M("YA104 Bord 15: ortağın 2♥ müdahalesine 12 HP düz el, 3'lü kupa -> 3♥ davet (4♥ değil)", TestHelpers.ElOlustur("AQ94", "Q98", "J10", "K743"), "3♥", "Pas", "1♠", "2♥", "Pas");
+            {   // YA101-103: limit majör raise açıkken 1M-3M daveti (Bord 12)
+                var an101 = OrtaklikAnlasmasi.IkiBirTemel();
+                Func<string, List<Card>, string[], string, bool> dene = (ad, el, gec, bek) =>
+                {
+                    var du = TestHelpers.DurumOlustur(el, Player.Guney, gec); du.Anlasma = an101;
+                    string r = new IhaleMotoru(an101).TeklifVer(du);
+                    bool ok = r == bek;
+                    if (ok) _gecen++; else _kalan++;
+                    _yaz((ok ? "✅ " : "❌ ") + ad + " → " + (r ?? "(null)") + (ok ? "" : "   [beklenen: " + bek + "]"));
+                    return ok;
+                };
+                dene("YA101 Bord 12: ortak 1♠, 11 HP düz el, 3'lü maça -> 3♠ davet (4♠ değil)", TestHelpers.ElOlustur("J104", "K752", "J9", "AQ102"), new[] { "Pas", "1♠", "Pas" }, "3♠");
+                dene("YA102 1♠-3♠ daveti, 16 HP açıcı -> 4♠", TestHelpers.ElOlustur("AK853", "Q4", "KQ52", "Q4"), new[] { "1♠", "Pas", "3♠", "Pas" }, "4♠");
+                dene("YA103 1♠-3♠ daveti, 10 HP açıcı -> Pas", TestHelpers.ElOlustur("AQ853", "Q4", "Q652", "94"), new[] { "1♠", "Pas", "3♠", "Pas" }, "Pas");
+            }
             var kozDurum = TestHelpers.DurumOlustur(TestHelpers.ElOlustur("A8765", "KQT87", "QJ2", ""), Player.Guney, "1♠", "Pas", "2♣", "Pas", "2♥", "Pas", "3♠", "Pas", "4♣", "Pas");
             string koz = kozDurum.AnlasilanKoz();
             bool kozTamam = koz == "Maça";
