@@ -105,6 +105,9 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                 }
             }
 
+            // ─── SENARYO D: 1NT-(2♣)-Pas-2♦ röle-Pas-(2♥) sonrası ortağın majöründe tekli/şikanım, diğer majörde 5+ kartım: düzelt ───
+            if (DuzeltmeTeklifi(durum) != null) return true;
+
             // ─── SENARYO C: Ben 2♣ (tek renkli) dedim, rakip röle seviyesine (2♦) girdi,
             //     partnerim kontra ile röle yaptı → uzun rengimi söylerim ───
             if (gercekTeklifler.Count >= 3
@@ -128,6 +131,21 @@ namespace BricKartOyunu.Class.Bidding.Conventions
         // TEKLİF VER
         // ═══════════════════════════════════════════════════════════════════
 
+        /// <summary>
+        /// Ortağım 2♣ (tek renkli) dedi, ben 2♦ ile röle yaptım, ortak 2♥ ile kupa rengini gösterdi: kupada tekli/şikanım ve maçada 5+ kartım varsa 2♠ (düzeltme).
+        /// </summary>
+        private static string DuzeltmeTeklifi(IhaleDurumu durum)
+        {
+            var el = durum.AktifOyuncuEli;
+            if (el == null || el.Count != 13) return null;
+            var g = durum.Gecmis.Where(h => h.GercekTeklifMi).ToList();
+            if (g.Count != 4 || g[0].Teklif != "1NT" || !durum.Rakipler.Contains(g[0].Oyuncu)) return null;
+            if (g[1].Oyuncu != durum.Partner || g[1].Teklif != "2♣" || g[2].Oyuncu != durum.AktifOyuncu || g[2].Teklif != "2♦") return null;
+            if (g[3].Oyuncu != durum.Partner || g[3].Teklif != "2♥") return null;
+            if (ElDegerlendirici.RenkUzunlugu(el, "Kupa") > 1 || ElDegerlendirici.RenkUzunlugu(el, "Maça") < 5) return null;
+            return "2♠";
+        }
+
         public string TeklifVer(IhaleDurumu durum)
         {
             var el = durum.AktifOyuncuEli;
@@ -139,6 +157,9 @@ namespace BricKartOyunu.Class.Bidding.Conventions
 
             int n = gercekTeklifler.Count;
             var sonTeklif = gercekTeklifler[n - 1];
+
+            string duz = DuzeltmeTeklifi(durum);
+            if (duz != null) return duz;
 
             // Rakip 1NT açtı, biz müdahale ediyoruz
             if (sonTeklif.Teklif == "1NT"
