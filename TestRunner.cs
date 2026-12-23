@@ -12180,7 +12180,7 @@ new IhaleHamlesi { Oyuncu = Player.Guney, Teklif = "2♣", Sira = 4 },
             Yaz("════════════════════════════════════════");
             Yaz("TEST 38.1 — Kickback: ♥ koz, 4♠ sorusu, 1 kilit → 5♣");
             Yaz("Senaryo: 1♥ - 3♥ - Pas - 4♠ (Kickback) - Pas");
-            Yaz("Beklenen: 5♣ (1/4 → 2. kademe)");
+            Yaz("Beklenen: 4NT (1/4 → 1. kademe)");
             Yaz("────────────────────────────────────────");
 
             // ♥ koz, 1 kilit kart (♦A)
@@ -12224,7 +12224,7 @@ new IhaleHamlesi { Oyuncu = Player.Guney, Teklif = "2♣", Sira = 4 },
             var motor = new IhaleMotoru(durum.Anlasma);
             string sonuc = motor.TeklifVer(durum);
             Yaz($"Motor → {sonuc}");
-            Yaz(sonuc == "5♣" ? "✅ DOĞRU" : $"❌ YANLIŞ (beklenen 5♣)");
+            Yaz(sonuc == "4NT" ? "✅ DOĞRU" : $"❌ YANLIŞ (beklenen 4NT)");
             Yaz("════════════════════════════════════════");
         }
 
@@ -12233,7 +12233,7 @@ new IhaleHamlesi { Oyuncu = Player.Guney, Teklif = "2♣", Sira = 4 },
             Yaz("════════════════════════════════════════");
             Yaz("TEST 38.2 — Kickback: ♥ koz, 0 kilit → 4NT");
             Yaz("Senaryo: 1♥ - 3♥ - Pas - 4♠ (Kickback) - Pas");
-            Yaz("Beklenen: 4NT (0/3 → 1. kademe)");
+            Yaz("Beklenen: 5♣ (0/3 → 2. kademe)");
             Yaz("────────────────────────────────────────");
 
             // ♥ koz, 0 kilit kart (♥K yok, As yok)
@@ -12275,7 +12275,7 @@ new IhaleHamlesi { Oyuncu = Player.Guney, Teklif = "2♣", Sira = 4 },
             var motor = new IhaleMotoru(durum.Anlasma);
             string sonuc = motor.TeklifVer(durum);
             Yaz($"Motor → {sonuc}");
-            Yaz(sonuc == "4NT" ? "✅ DOĞRU" : $"❌ YANLIŞ (beklenen 4NT)");
+            Yaz(sonuc == "5♣" ? "✅ DOĞRU" : $"❌ YANLIŞ (beklenen 5♣)");
             Yaz("════════════════════════════════════════");
         }
 
@@ -12384,9 +12384,9 @@ new IhaleHamlesi { Oyuncu = Player.Guney, Teklif = "2♣", Sira = 4 },
         public static void Test_Kickback_Karo_Koz()
         {
             Yaz("════════════════════════════════════════");
-            Yaz("TEST 38.5 — Kickback: ♦ koz, 4♥ sorusu, 0 kilit → 4♠");
+            Yaz("TEST 38.5 — Kickback: ♦ koz, 4♥ sorusu, 0 kilit → 4NT");
             Yaz("Senaryo: 1♦ - 3♦ - Pas - 4♥ (Kickback) - Pas");
-            Yaz("Beklenen: 4♠ (0/3 → 1. kademe)");
+            Yaz("Beklenen: 4NT (0/3 → 2. kademe)");
             Yaz("────────────────────────────────────────");
 
             // ♦ koz, 0 kilit (♦K yok, As yok)
@@ -12428,16 +12428,16 @@ new IhaleHamlesi { Oyuncu = Player.Guney, Teklif = "2♣", Sira = 4 },
             var motor = new IhaleMotoru(durum.Anlasma);
             string sonuc = motor.TeklifVer(durum);
             Yaz($"Motor → {sonuc}");
-            Yaz(sonuc == "4♠" ? "✅ DOĞRU" : $"❌ YANLIŞ (beklenen 4♠)");
+            Yaz(sonuc == "4NT" ? "✅ DOĞRU" : $"❌ YANLIŞ (beklenen 4NT)");
             Yaz("════════════════════════════════════════");
         }
 
         public static void Test_Kickback_Sinek_Koz()
         {
             Yaz("════════════════════════════════════════");
-            Yaz("TEST 38.6 — Kickback: ♣ koz, 4♦ sorusu, 3 kilit → 4♥");
+            Yaz("TEST 38.6 — Kickback: ♣ koz, 4♦ sorusu, 3 kilit → 4♠");
             Yaz("Senaryo: 1♣ - 3♣ - Pas - 4♦ (Kickback) - Pas");
-            Yaz("Beklenen: 4♥ (0/3 → 1. kademe)");
+            Yaz("Beklenen: 4♠ (0/3 → 2. kademe)");
             Yaz("────────────────────────────────────────");
 
             // ♣ koz, 3 kilit (♣K + ♥A + ♦A)
@@ -12479,7 +12479,7 @@ new IhaleHamlesi { Oyuncu = Player.Guney, Teklif = "2♣", Sira = 4 },
             var motor = new IhaleMotoru(durum.Anlasma);
             string sonuc = motor.TeklifVer(durum);
             Yaz($"Motor → {sonuc}");
-            Yaz(sonuc == "4♥" ? "✅ DOĞRU" : $"❌ YANLIŞ (beklenen 4♥)");
+            Yaz(sonuc == "4♠" ? "✅ DOĞRU" : $"❌ YANLIŞ (beklenen 4♠)");
             Yaz("════════════════════════════════════════");
         }
 
@@ -12534,9 +12534,9 @@ new IhaleHamlesi { Oyuncu = Player.Guney, Teklif = "2♣", Sira = 4 },
         public static void Test_Kickback_0314_Kupa()
         {
             Yaz("════════════════════════════════════════");
-            Yaz("TEST 38.8 — Kickback 0314: ♥ koz, 4♠, 1 kilit → 4NT");
+            Yaz("TEST 38.8 — Kickback 0314: ♥ koz, 4♠, 1 kilit → 5♣");
             Yaz("Senaryo: 1♥ - 3♥ - Pas - 4♠ - Pas (0314)");
-            Yaz("Beklenen: 4NT (1/4 → 1. kademe, 0314)");
+            Yaz("Beklenen: 5♣ (1/4 → 2. kademe, 0314)");
             Yaz("────────────────────────────────────────");
 
             // ♥ koz, 1 kilit (♦A)
@@ -12585,7 +12585,7 @@ new IhaleHamlesi { Oyuncu = Player.Guney, Teklif = "2♣", Sira = 4 },
             var motor = new IhaleMotoru(durum.Anlasma);
             string sonuc = motor.TeklifVer(durum);
             Yaz($"Motor → {sonuc}");
-            Yaz(sonuc == "4NT" ? "✅ DOĞRU" : $"❌ YANLIŞ (beklenen 4NT)");
+            Yaz(sonuc == "5♣" ? "✅ DOĞRU" : $"❌ YANLIŞ (beklenen 5♣)");
             Yaz("════════════════════════════════════════");
         }
 
@@ -12829,7 +12829,7 @@ new IhaleHamlesi { Oyuncu = Player.Guney, Teklif = "2♣", Sira = 4 },
             Yaz("════════════════════════════════════════");
             Yaz("TEST 39.5 — Koz Q Sorusu: Kickback sonrası");
             Yaz("Senaryo: 1♥ - 3♥ - 4♠ (Kickback) - 5♦ - Pas - ?");
-            Yaz("Beklenen: 5NT (Koz Q sorusu)");
+            Yaz("Beklenen: 6♥ (5 kilit kart bizde, koz Q iki elde de yok)");
             Yaz("────────────────────────────────────────");
 
             var el = new List<Card>
@@ -12872,7 +12872,7 @@ new IhaleHamlesi { Oyuncu = Player.Guney, Teklif = "2♣", Sira = 4 },
             var motor = new IhaleMotoru(durum.Anlasma);
             string sonuc = motor.TeklifVer(durum);
             Yaz($"Motor → {sonuc}");
-            Yaz(sonuc == "5NT" ? "✅ DOĞRU" : $"❌ YANLIŞ (beklenen 5NT)");
+            Yaz(sonuc == "6♥" ? "✅ DOĞRU" : $"❌ YANLIŞ (beklenen 6♥)");
             Yaz("════════════════════════════════════════");
         }
 

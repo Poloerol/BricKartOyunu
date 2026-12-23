@@ -460,9 +460,11 @@ namespace BricKartOyunu.Class.Bidding
                 case "Kickback":
                     // Koz kararlaştırılmış olmalı: açılış rengine ben de destek verdim,
                     // ortak ise kozun ÜSTÜNDE 4. seviye bir renk dedi
-                    return ortakSonra && ilk != null && benSon != null && benSon.Koz == ilk.Koz &&
+                    // ya da koz sonradan anlaşıldı (1♣-2♥-3♥-4♠)
+                    return ortakSonra && (Conventions.Kickback.PartnerSordu(d) ||
+                           (ilk != null && benSon != null && benSon.Koz == ilk.Koz &&
                            Sev(ortSon.Teklif) == 4 && ortSon.Koz != "NT" &&
-                           KozSiraAl(ortSon.Koz) > KozSiraAl(ilk.Koz);
+                           KozSiraAl(ortSon.Koz) > KozSiraAl(ilk.Koz)));
 
                 // Lebensohl: 2NT rölesinden sonra ortağın 3♣'ine sign-off / düzeltme
                 case "Lebensohl":
@@ -480,6 +482,9 @@ namespace BricKartOyunu.Class.Bidding
                     return ortakSonra && (ortSon.Teklif == "4NT" || ortSon.Teklif == "5NT");
 
                 case "Koz Q Sorusu":
+                    string kbKoz, kbCevap;
+                    if (Conventions.Kickback.CevapGeldi(d, out kbKoz, out kbCevap)) return true;
+                    return ortakSonra && ortSon.Teklif == "5NT";
                 case "Grand Slam Force":
                 case "Pick-a-Slam":
                     // yalnızca ortağın 5NT sorusuna CEVAP muaf; kendi sorularım güç eşiğinden geçer

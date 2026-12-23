@@ -20,6 +20,10 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             if (durum.AktifOyuncuEli.Count != 13) return false;
             if (durum.IhaleBittiMi()) return false;
 
+            // Kickback sorumun cevabı geldi → 4NT cevabındaki gibi karar ver
+            string kbKoz, kbCevap;
+            if (Kickback.CevapGeldi(durum, out kbKoz, out kbCevap)) return true;
+
             // Ben 5NT (papaz sorusu) sordum, ortak 6. seviyede cevap verdi → papaz sayısına göre 6M / 7M
             if (durum.KendiTeklifleri.Contains("5NT") && durum.SonGercekTeklifSahibi == durum.Partner &&
                 KozYardimcisi.TekliftenSeviyeCikar(durum.SonGercekTeklif) == 6)
@@ -86,6 +90,10 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             string koz = durum.AnlasilanKoz();
             if (string.IsNullOrEmpty(koz)) koz = "Maça";
 
+            string kbKoz, kbCevap;
+            if (Kickback.CevapGeldi(durum, out kbKoz, out kbCevap))
+                return SoranKarar(durum, el, kbKoz, durum.SonGercekTeklif, kbCevap);
+
             // Papaz sorusunu ben sordum, cevap geldi: yan renklerde toplam 3+ papaz → büyük slam (7M), değilse 6M
             if (durum.KendiTeklifleri.Contains("5NT") && durum.SonGercekTeklifSahibi == durum.Partner &&
                 KozYardimcisi.TekliftenSeviyeCikar(durum.SonGercekTeklif) == 6 && PapazCevabi(durum.SonGercekTeklif) >= 0)
@@ -122,7 +130,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
 
             // 4NT'ye cevap geldi: kilit kart toplamına göre karar ver (körü körüne 5NT sorma)
             if (durum.KendiTeklifleri.Contains("4NT") && !durum.KendiTeklifleri.Contains("5NT"))
-                return SoranKarar(durum, el, koz);
+                return SoranKarar(durum, el, koz, PartnerYaniti(durum, "4NT"), PartnerYaniti(durum, "4NT"));
 
             // 5NT soruyoruz
             return "5NT";
@@ -145,10 +153,11 @@ namespace BricKartOyunu.Class.Bidding.Conventions
         /// 4NT (Blackwood/RKCB) cevabından sonra soran taraf: toplam as/kilit kart sayısına göre
         /// kapat (5M), 6M, ya da papaz sor (5NT). Belirsiz durumda eski davranış (5NT).
         /// </summary>
-        private static string SoranKarar(IhaleDurumu durum, List<Card> el, string koz)
+        /// <param name="gelen">Ortağın gerçekte söylediği cevap.</param>
+        /// <param name="yanit">Cevabın RKCB (4NT) karşılığı; Kickback'te gelen tekliften farklıdır.</param>
+        private static string SoranKarar(IhaleDurumu durum, List<Card> el, string koz, string gelen, string yanit)
         {
             if (string.IsNullOrEmpty(koz) || koz == "NT") return "5NT";
-            string yanit = PartnerYaniti(durum, "4NT");
             if (string.IsNullOrEmpty(yanit)) return "5NT";
 
             bool rkcb = durum.Anlasma == null || durum.Anlasma.RKCB;
@@ -198,19 +207,19 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             string sembol = KozYardimcisi.KozSembolu(koz);
             int eksik = enFazla - toplam;   // eksik as / kilit kart
             if (eksik >= 2)   // kapat: cevap zaten 5M ise Pas
-                return yanit == "5" + sembol ? "Pas" : KozYardimcisi.YasalaYukselt("5" + sembol, yanit);
+                return gelen == "5" + sembol ? "Pas" : KozYardimcisi.YasalaYukselt("5" + sembol, gelen);
             if (eksik == 1)
             {
                 // Tek kilit kart eksik: küçük slam için toplam güç yeterli mi? (ortak aralığı tahmini)
                 var ar = IhaleKoruma.PartnerAraligi(durum);
                 double est = ElDegerlendirici.HCP(el) + ar.Min + 0.25 * (ar.Max - ar.Min);
                 if (est < SlamEsik)
-                    return yanit == "5" + sembol ? "Pas" : KozYardimcisi.YasalaYukselt("5" + sembol, yanit);
-                return KozYardimcisi.YasalaYukselt("6" + sembol, yanit);   // küçük slam
+                    return gelen == "5" + sembol ? "Pas" : KozYardimcisi.YasalaYukselt("5" + sembol, gelen);
+                return KozYardimcisi.YasalaYukselt("6" + sembol, gelen);   // küçük slam
             }
             // Hepsi bizde
             bool kizBilinen = ElDegerlendirici.KizVar(el, koz) || kizGosterdi;
-            if (rkcb && !kizBilinen) return KozYardimcisi.YasalaYukselt("6" + sembol, yanit);
+            if (rkcb && !kizBilinen) return KozYardimcisi.YasalaYukselt("6" + sembol, gelen);
             return "5NT";   // papaz sor → 7M kararı
         }
     }

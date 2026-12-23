@@ -48,6 +48,8 @@ namespace BricKartOyunu.Class.Bidding.Conventions
 
             // Kendi 4NT'm ve ortağın cevabı varsa karar KozQSorusu.SoranKarar'ındır (eksik kilit kart varken 5NT sorulmaz)
             if (durum.KendiTeklifleri.Contains("4NT")) return false;
+            string kbKoz, kbCevap;
+            if (Kickback.CevapGeldi(durum, out kbKoz, out kbCevap)) return false;
 
             return true;
         }

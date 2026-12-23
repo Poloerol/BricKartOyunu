@@ -15,8 +15,8 @@ namespace BricKartOyunu.Class.Bidding.Conventions
     /// Kilit kart = 4 As + koz Papazı
     /// Cevap şeması (1430):
     ///   Kickback sorusunun bir üstünden başlar:
-    ///   1. kademe = 0/3 kilit kart
-    ///   2. kademe = 1/4 kilit kart
+    ///   1. kademe = 1/4 kilit kart
+    ///   2. kademe = 0/3 kilit kart
     ///   3. kademe = 2 kilit kart, koz Q yok
     ///   4. kademe = 2 kilit kart + koz Q
     /// 
@@ -125,6 +125,45 @@ namespace BricKartOyunu.Class.Bidding.Conventions
         }
 
         /// <summary>
+        /// Ortak, benim 3 seviyesindeki koz teklifimin hemen üstüne Kickback mi sordu (koz ortaklıkça en az 2 kez söylendi)?
+        /// Daha geniş tutulursa doğal / cue amaçlı 4♠'lar da soru sayılıyor.
+        /// </summary>
+        public static bool PartnerSordu(IhaleDurumu d)
+        {
+            var g = d.Gecmis?.Where(h => h.GercekTeklifMi).ToList();
+            if (g == null || g.Count < 2) return false;
+            var onceki = g[g.Count - 2];
+            if (onceki.Oyuncu != d.AktifOyuncu || onceki.Seviye != 3) return false;
+            return new[] { "Kupa", "Karo", "Sinek" }.Any(k =>
+                onceki.Koz == k && PartnerKickbackYaptiMi(d, KickbackTeklifi(k)) && OrtaklikKozuSoyledi(d, k));
+        }
+
+        /// <summary>
+        /// Kickback'i ben sordum ve ortağın cevabı henüz yeni geldi mi? Koz ve cevabın RKCB karşılığını (5♣..5♠) verir.
+        /// </summary>
+        public static bool CevapGeldi(IhaleDurumu d, out string koz, out string rkcbKarsiligi)
+        {
+            koz = null; rkcbKarsiligi = null;
+            if (d.Gecmis == null) return false;
+            var bizim = d.Gecmis
+                .Where(h => h.GercekTeklifMi && (h.Oyuncu == d.AktifOyuncu || h.Oyuncu == d.Partner))
+                .ToList();
+            int n = bizim.Count;
+            if (n < 4 || bizim[n - 1].Oyuncu != d.Partner || bizim[n - 2].Oyuncu != d.AktifOyuncu) return false;
+            foreach (var aday in new[] { "Kupa", "Karo", "Sinek" })
+            {
+                if (bizim[n - 2].Teklif != KickbackTeklifi(aday)) continue;
+                if (bizim.Take(n - 2).Count(h => h.Koz == aday) < 2) continue;
+                int i = System.Array.IndexOf(KademeleriAl(aday), bizim[n - 1].Teklif);
+                if (i < 0) return false;
+                koz = aday;
+                rkcbKarsiligi = new[] { "5♣", "5♦", "5♥", "5♠" }[i];
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
         /// Kickback sorusundan ÖNCE ortaklık (ben + partner) bu rengi
         /// en az 2 kez söylemiş mi? (Ör. 1♥ - 3♥ - 4♠ → ♥ iki kez söylendi.)
         /// </summary>
@@ -202,14 +241,14 @@ namespace BricKartOyunu.Class.Bidding.Conventions
 
             int kademeIndeks;
 
-            if (rkcb1430)
+            if (rkcb1430)   // RKCB ile aynı sıra: 1. kademe 1/4, 2. kademe 0/3
             {
                 switch (kilitKart)
                 {
-                    case 0:
-                    case 3: kademeIndeks = 0; break;
                     case 1:
-                    case 4: kademeIndeks = 1; break;
+                    case 4: kademeIndeks = 0; break;
+                    case 0:
+                    case 3: kademeIndeks = 1; break;
                     case 2: kademeIndeks = kozQVar ? 3 : 2; break;
                     default: kademeIndeks = 0; break;
                 }
@@ -218,10 +257,10 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             {
                 switch (kilitKart)
                 {
-                    case 1:
-                    case 4: kademeIndeks = 0; break;
                     case 0:
-                    case 3: kademeIndeks = 1; break;
+                    case 3: kademeIndeks = 0; break;
+                    case 1:
+                    case 4: kademeIndeks = 1; break;
                     case 2: kademeIndeks = kozQVar ? 3 : 2; break;
                     default: kademeIndeks = 0; break;
                 }
