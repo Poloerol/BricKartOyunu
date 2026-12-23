@@ -546,6 +546,15 @@ namespace BricKartOyunu.Class.Bidding
                 if (benim4 && ortSon5 != null && Gercek(ortSon5.Teklif) && Sev(ortSon5.Teklif) == 5) return true;
             }
 
+            // Kontradan sonra ortak 6+ rengimi söyledi, 6-6 + şikan: TemelMantik'in 6'sı (dağılım eli; HCP tahmini veto etmesin).
+            if (ad.StartsWith("Temel Mant") && teklif.Length == 2 && teklif[0] == '6' && teklif != "6NT" &&
+                (d.Gecmis ?? new List<IhaleHamlesi>()).Any(h => h.Oyuncu == d.AktifOyuncu && h.Teklif == "Dbl"))
+            {
+                var uz = new[] { "Maça", "Kupa", "Karo", "Sinek" }.Select(r => ElDegerlendirici.RenkUzunlugu(d.AktifOyuncuEli, r)).ToArray();
+                if (uz.Count(u => u >= 6) >= 2 && uz.Contains(0) &&
+                    ElDegerlendirici.RenkUzunlugu(d.AktifOyuncuEli, KozYardimcisi.TekliftenKozCikar(teklif)) >= 6) return true;
+            }
+
             // 1NT açıcısı olarak ortağın minör transferini tamamlama (2♠→3♣, 2NT→3♦): rakip kontrası dahil
             // her durumda yapılır; ortağın güç aralığı tahmini bu zorunlu cevabı veto etmesin.
             if (ad.StartsWith("Temel Mant") && (teklif == "3♣" || teklif == "3♦" || teklif == "3♥"))

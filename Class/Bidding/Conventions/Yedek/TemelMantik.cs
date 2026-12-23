@@ -189,6 +189,21 @@ namespace BricKartOyunu.Class.Bidding.Conventions
         }
 
         /// <summary>
+        /// Kontra attım, ortak 6+ kartlı rengimi söyledi; ikinci bir 6+ rengim ve şikanım var, 15+ HP: o renkte 6.
+        /// </summary>
+        private string KontraSonrasiIkiAltiliSlem(IhaleDurumu d, List<Card> el, int hp, List<IhaleHamlesi> g, List<IhaleHamlesi> gercek)
+        {
+            if (hp < 15 || gercek.Count < 3) return null;
+            var son = gercek[gercek.Count - 1];
+            if (son.Oyuncu != d.Partner || son.Koz == "NT" || son.Seviye > 5) return null;
+            if (!g.Any(h => h.Oyuncu == d.AktifOyuncu && h.Teklif == "Dbl")) return null;
+            if (ElDegerlendirici.RenkUzunlugu(el, son.Koz) < 6) return null;
+            if (!Renkler.Any(r => r != son.Koz && ElDegerlendirici.RenkUzunlugu(el, r) >= 6)) return null;
+            if (!Renkler.Any(r => ElDegerlendirici.RenkUzunlugu(el, r) == 0)) return null;
+            return Cheapest(d, son.Koz) <= 6 ? Seviye(d, son.Koz, 6) : null;
+        }
+
+        /// <summary>
         /// 1x-1M-1NT sonrası: güçlü 6+ majör (ilk üç onörden ikisi), tekli/şikan, 8-10 HP: 3M davet; açıcı 2+ destek ve 13+ HP ile 4M.
         /// </summary>
         private string AltiliMajorDaveti(IhaleDurumu d, List<Card> el, int hp, List<IhaleHamlesi> gercek)
@@ -278,7 +293,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             string pgk = PasliElKupa(d, el, hp, g, gercek);
             if (pgk != null) return pgk;
 
-            string nt3 = NTMudahaleSonrasiUcMajor(d, el, g, gercek) ?? SaglamUzunMajor(d, el, hp, gercek) ?? UzunMajorTekrari(d, el, hp, g, gercek) ?? MudahaleYukseltmesiSonrasi(d, el, gercek) ?? IkiRenkliSicrama(d, el, hp, gercek) ?? IkiRenkliSicramayaCevap(d, el, hp, gercek) ?? UcluDestekDaveti(d, el, hp, g, gercek) ?? AciciDavetCevabi(d, el, hp, g, gercek) ?? KontraSonrasiTekliNT(d, el, hp, g, gercek) ?? AltiliMajorDaveti(d, el, hp, gercek);
+            string nt3 = NTMudahaleSonrasiUcMajor(d, el, g, gercek) ?? SaglamUzunMajor(d, el, hp, gercek) ?? UzunMajorTekrari(d, el, hp, g, gercek) ?? MudahaleYukseltmesiSonrasi(d, el, gercek) ?? IkiRenkliSicrama(d, el, hp, gercek) ?? IkiRenkliSicramayaCevap(d, el, hp, gercek) ?? UcluDestekDaveti(d, el, hp, g, gercek) ?? AciciDavetCevabi(d, el, hp, g, gercek) ?? KontraSonrasiTekliNT(d, el, hp, g, gercek) ?? AltiliMajorDaveti(d, el, hp, gercek) ?? KontraSonrasiIkiAltiliSlem(d, el, hp, g, gercek);
             if (nt3 != null) return nt3;
 
             // 2a. Ortak 3 seviyesindeki rakip engel açılışına takeout kontra yaptı, sağdaki rakip pas: pas yok (ceza pası hariç)
