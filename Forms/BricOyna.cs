@@ -365,12 +365,12 @@ namespace BricKartOyunu
         {
             if (!PratikModu || !PratikDuyur) return;
             var p = PratikDagitimlari[_pratikIndeks];
-            MessageBox.Show(this,
-                "Pratik " + (_pratikIndeks + 1) + "/" + PratikDagitimlari.Count + "\n\n" +
-                "Konvansiyon: " + p.Konvansiyon + "\n" +
-                "Dağıtım no: " + p.Seed + "\n" +
-                "Dağıtıcı: " + PlayerIsmiTurkce(_dealer),
-                "Konvansiyon Pratiği", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            PratikDuyuruPenceresi(
+                "Pratik " + (_pratikIndeks + 1) + "/" + PratikDagitimlari.Count,
+                "",
+                "Konvansiyon: " + p.Konvansiyon,
+                "Dağıtım no: " + p.Seed,
+                "Dağıtıcı: " + PlayerIsmiTurkce(_dealer));
         }
 
         /// <summary>

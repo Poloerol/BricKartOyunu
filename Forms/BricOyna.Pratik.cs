@@ -84,6 +84,44 @@ namespace BricKartOyunu
             f.Show(this);
         }
 
+        /// <summary>Her bord başındaki pratik duyurusu: MessageBox yerine, konvansiyon adındaki ♣♦♥♠ simgeleri renkli.</summary>
+        private void PratikDuyuruPenceresi(params string[] satirlar)
+        {
+            using (var f = new Form
+            {
+                Text = "Konvansiyon Pratiği",
+                StartPosition = FormStartPosition.CenterParent,
+                FormBorderStyle = FormBorderStyle.FixedDialog,
+                MinimizeBox = false,
+                MaximizeBox = false,
+                ShowIcon = false,
+                ShowInTaskbar = false,
+                BackColor = Color.White,
+                Font = SystemFonts.MessageBoxFont
+            })
+            {
+                int satirY = f.Font.Height + 2, y = 26, genislik = 170;
+                foreach (var satir in satirlar)
+                {
+                    int w = TextRenderer.MeasureText(satir, f.Font).Width + 12;
+                    genislik = Math.Max(genislik, w);
+                    f.Controls.Add(new Forms.SembolRenk.Etiket { Text = satir, Location = new Point(70, y), Size = new Size(w, satirY) });
+                    y += satirY;
+                }
+                int en = 70 + genislik + 30, altY = Math.Max(y + 26, 90);
+                f.ClientSize = new Size(en, altY + 42);
+                f.Controls.Add(new PictureBox { Image = SystemIcons.Information.ToBitmap(), Location = new Point(24, 30), Size = new Size(32, 32) });
+                var alt = new Panel { BackColor = SystemColors.Control, Location = new Point(0, altY), Size = new Size(en, 42) };
+                var tamam = new Button { Text = "Tamam", Location = new Point(en - 97, 9), Size = new Size(81, 24), DialogResult = DialogResult.OK, UseVisualStyleBackColor = true };
+                alt.Controls.Add(tamam);
+                f.Controls.Add(alt);
+                f.AcceptButton = tamam;
+                f.CancelButton = tamam;
+                System.Media.SystemSounds.Asterisk.Play();
+                f.ShowDialog(this);
+            }
+        }
+
         /// <summary>Pratik listesinde seçilen bordu yeniden dağıtır (geriye dönüp eski bordu oynamak için).</summary>
         private void PratikBordunaGit(int indeks)
         {
