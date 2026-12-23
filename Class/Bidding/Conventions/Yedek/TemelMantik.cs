@@ -400,6 +400,9 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             string rk2 = OrtakRekabetKontrasinaCevap(d, el, hp, g, gercek);
             if (rk2 != null) return rk2;
 
+            // 2♣ Güçlü kapalıyken de ortağın 2♣ açışına yapay bekleme (2♦); 2♣ Cevap Sistemi açıksa onun kuralları geçerli
+            if (gercek.Count == 1 && gercek[0].Oyuncu == d.Partner && gercek[0].Teklif == "2♣" && !(d.Anlasma != null && d.Anlasma.TwoClub_AnswerSistemi)) return "2♦";
+
             // 2c. Ben 2♣ (güçlü, oyun zorlayıcı) açtım, ortak cevap verdi, rakip susuyor: pas yok, doğal devam
             string c2 = Ikili2CAciciDevam(d, el, hp, dengeli, gercek);
             if (c2 != null) return c2;
@@ -414,7 +417,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
         private string Acilis(IhaleDurumu d, List<Card> el, int hp, bool dengeli, int onceki, int agr)
         {
             if (NTA.Acilis2NT(el, d.Anlasma)) return "2NT";
-            if (hp >= 22) return "2♣";
+            if (hp >= NTA.Hi2(d.Anlasma) + 1) return "2♣";   // 2NT aralığının üstü (20-22 ise 23+)
             if (NTA.Acilis1NT(el, d.Anlasma)) return "1NT";
             if (ElDegerlendirici.AcilisGucuVarMi(el, agr)) return EnUzunRengiAc(el);   // 12+ HCP veya 11 HCP + 20 kuralı
             // 3. / 4. el: 11 HCP + güçlü 5'li renk (Rule of 20 benzeri)

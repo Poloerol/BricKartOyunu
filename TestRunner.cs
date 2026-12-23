@@ -2062,7 +2062,7 @@ namespace BricKartOyunu
         public static void Test_Puppet_5liKupa_Kontrol()
         {
             Yaz("════════════════════════════════════════");
-            Yaz("TEST 9.8 — Puppet 5'li ♥ sonrası 4♣ (♣ kontrol)");
+            Yaz("TEST 9.8 — Puppet 5'li ♥ sonrası 4NT (kilit kart sorusu)");
             Yaz("════════════════════════════════════════");
 
             // 2NT (Kuzey) - 3♣ (Güney) - 3♥ (Kuzey 5'li ♥) - ? (Güney)
@@ -2107,13 +2107,13 @@ namespace BricKartOyunu
             };
 
             Yaz($"Kupa: {ElDegerlendirici.RenkUzunlugu(guneyEli, "Kupa")}");
-            Yaz("Beklenen: 4♣ (♣ A kontrol)");
+            Yaz("Beklenen: 4NT (12+ HP, kilit kart sorusu)");
             Yaz("────────────────────────────────────────");
 
             var motor = new IhaleMotoru(durum.Anlasma);
             string sonuc = motor.TeklifVer(durum);
             Yaz($"Motor → {sonuc}");
-            Yaz(sonuc == "4♣" ? "✅ DOĞRU" : $"❌ YANLIŞ (beklenen 4♣)");
+            Yaz(sonuc == "4NT" ? "✅ DOĞRU" : $"❌ YANLIŞ (beklenen 4NT)");
             Yaz("════════════════════════════════════════");
         }
 

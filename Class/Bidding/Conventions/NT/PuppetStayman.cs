@@ -26,7 +26,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
     /// 
     /// Öncelik: 27
     /// </summary>
-    public class PuppetStayman : IKonvansiyon
+    public class PuppetStayman : IKonvansiyon, IBilincliPas
     {
         public string Ad => "Puppet Stayman";
         public string Aciklama => "2NT açışına Puppet Stayman";
@@ -77,6 +77,11 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             {
                 return true;
             }
+
+            // 3♥/3♠ (5'li majör) sonrası 4NT kilit kart sorusu: açıcının cevabı ve soranın kararı
+            string slemKoz;
+            if (KilitKartSorusuGeldi(durum, out slemKoz) || KilitKartCevabiGeldi(durum, out slemKoz))
+                return true;
 
             // DURUM 8: ben 3♣ sordum, partner 3NT dedi (majör yok): toplam güç yüksekse slam denemesi
             if (durum.SonGercekTeklif == "3NT" && durum.SonGercekTeklifSahibi == durum.Partner && durum.KendiTeklifleri.Contains("3♣") &&
@@ -161,6 +166,10 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             var el = durum.AktifOyuncuEli;
             int maca = ElDegerlendirici.RenkUzunlugu(el, "Maça");
             int kupa = ElDegerlendirici.RenkUzunlugu(el, "Kupa");
+
+            string slemKoz;
+            if (KilitKartSorusuGeldi(durum, out slemKoz)) return KilitKartCevabi(durum, el, slemKoz);
+            if (KilitKartCevabiGeldi(durum, out slemKoz)) return SlemKarari(durum, el, slemKoz);
 
             // ─────────────────────────────────────────────────────
             // DURUM 1: Ben 3♣ soruyorum (partner 2NT açtı)
@@ -251,27 +260,11 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                 // Fit VAR (3+ kart) → kontrol göster
                 if (fit >= 3)
                 {
-                    // Slam ilgisi yoksa (2NT 20-21 + <12 HP) → doğrudan oyun
-                    if (NTA.HcpStd(durum, el) < 12)
-                        return okunan == "Kupa" ? "4♥" : "4♠";
-
-                    // Önce ♣ kontrolü var mı?
-                    if (PapazVeyaAsVarMi(el, "Sinek"))
-                        return "4♣";
-
-                    // Sonra ♦ kontrolü var mı?
-                    if (PapazVeyaAsVarMi(el, "Karo"))
-                        return "4♦";
-
-                    // Okunan ♠ ise ♥ kontrolüne bak
-                    if (okunan == "Maça" && PapazVeyaAsVarMi(el, "Kupa"))
-                        return "4♥";
-
-                    // Okunan ♥ ise ♠ kontrolüne bak
-                    if (okunan == "Kupa" && PapazVeyaAsVarMi(el, "Maça"))
-                        return "4♠";
-
-                    // Hiç kontrol yok → sign-off
+                    // Slam ilgisi: 12+ HP, ya da 11 HP + 4'lü destek + kısa renk (dubl/tekli/şikan) → 4NT kilit kart sorusu
+                    int hp4 = NTA.HcpStd(durum, el);
+                    bool kisa = new[] { "Maça", "Kupa", "Karo", "Sinek" }.Any(r => ElDegerlendirici.RenkUzunlugu(el, r) <= 2);
+                    if (hp4 >= 12 || (hp4 == 11 && fit >= 4 && kisa))
+                        return "4NT";
                     return okunan == "Kupa" ? "4♥" : "4♠";
                 }
 
@@ -390,12 +383,58 @@ namespace BricKartOyunu.Class.Bidding.Conventions
 
             return "Pas";
         }
-        /// <summary>
-        /// Belirtilen renkte Papaz veya As var mı?
-        /// </summary>
-        private bool PapazVeyaAsVarMi(List<Card> el, string renk)
+        /// <summary>Ben 2NT açtım, 3♣'e 3♥/3♠ dedim, ortak 4NT sordu mu?</summary>
+        private static bool KilitKartSorusuGeldi(IhaleDurumu d, out string koz)
         {
-            return el.Any(c => c.Suit == renk && (c.Value == 14 || c.Value == 13));
+            koz = null;
+            if (d.SonGercekTeklif != "4NT" || d.SonGercekTeklifSahibi != d.Partner) return false;
+            var ben = d.KendiTeklifleri.Where(t => t != "Pas").ToList();
+            if (ben.Count != 2 || ben[0] != "2NT" || !d.PartnerTeklifleri.Contains("3♣")) return false;
+            koz = ben[1] == "3♥" ? "Kupa" : ben[1] == "3♠" ? "Maça" : null;
+            return koz != null;
+        }
+
+        /// <summary>Ortak 2NT açıp 3♣'üme 3♥/3♠ dedi, ben 4NT sordum, cevap geldi mi?</summary>
+        public static bool KilitKartCevabiGeldi(IhaleDurumu d, out string koz)
+        {
+            koz = null;
+            if (d.SonGercekTeklifSahibi != d.Partner) return false;
+            var ben = d.KendiTeklifleri.Where(t => t != "Pas").ToList();
+            var ortak = d.PartnerTeklifleri.Where(t => t != "Pas").ToList();
+            if (ben.Count != 2 || ben[0] != "3♣" || ben[1] != "4NT") return false;
+            if (ortak.Count != 3 || ortak[0] != "2NT") return false;
+            if (ortak[2] != "5♣" && ortak[2] != "5♦" && ortak[2] != "5♥" && ortak[2] != "5♠") return false;
+            koz = ortak[1] == "3♥" ? "Kupa" : ortak[1] == "3♠" ? "Maça" : null;
+            return koz != null;
+        }
+
+        private static string KilitKartCevabi(IhaleDurumu d, List<Card> el, string koz)
+        {
+            int kk = ElDegerlendirici.KilitKartSayisi(el, koz);
+            if (kk == 2 || kk == 5) return ElDegerlendirici.KizVar(el, koz) ? "5♠" : "5♥";
+            bool b1430 = d.Anlasma == null || d.Anlasma.RKCB1430;
+            bool birDort = kk == 1 || kk == 4;
+            return birDort == b1430 ? "5♣" : "5♦";
+        }
+
+        /// <summary>İki veya daha çok kilit kart eksikse 5'te kal, aksi halde 6 (büyük slam bu dizide aranmaz).</summary>
+        private static string SlemKarari(IhaleDurumu d, List<Card> el, string koz)
+        {
+            string cevap = d.SonGercekTeklif;
+            bool b1430 = d.Anlasma == null || d.Anlasma.RKCB1430;
+            int benim = ElDegerlendirici.KilitKartSayisi(el, koz);
+            int[] secenek = cevap == "5♣" ? (b1430 ? new[] { 1, 4 } : new[] { 0, 3 })
+                          : cevap == "5♦" ? (b1430 ? new[] { 0, 3 } : new[] { 1, 4 })
+                          : new[] { 2, 5 };
+            // 2NT açan güçlü el: toplam 5'i aşmayan en büyük seçenek
+            int ortak = secenek.Where(s => s + benim <= 5).DefaultIfEmpty(secenek.Min()).Max();
+            string sembol = koz == "Kupa" ? "♥" : "♠";
+            if (5 - benim - ortak >= 2)
+            {
+                if (cevap == "5" + sembol) return "Pas";
+                return cevap == "5♠" ? "6" + sembol : "5" + sembol;
+            }
+            return "6" + sembol;
         }
     }
 }

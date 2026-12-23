@@ -8,8 +8,8 @@ namespace BricKartOyunu.Class.Bidding.Conventions
     /// 2♣ Yapay Güçlü Açılış Konvansiyonu.
     /// 
     /// Kural:
-    /// - 22+ HP VEYA
-    /// - 19+ HP + 9 hızlı löve
+    /// - 2NT aralığının üstü (20-21 → 22+, 20-22 → 23+) VEYA
+    /// - 18-21 HP + 6+ kartlık sağlam majör (A/K/Q'dan ikisi) + en çok 4 kayıp
     /// 
     /// Amaç: Çok güçlü elleri tek seferde göstermek.
     /// 
@@ -37,78 +37,27 @@ namespace BricKartOyunu.Class.Bidding.Conventions
 
             var el = durum.AktifOyuncuEli;
 
-            // 22+ HP → 2♣
+            // 2NT aralığının üstü (20-21 → 22+, 20-22 → 23+) → 2♣
             int hp = ElDegerlendirici.HCP(el);
             if (NTA.Acilis2NT(el, durum.Anlasma)) return false;   // 2NT aralığındaki dengeli el 2NT açar
-            if (hp >= 22) return true;
+            if (hp >= NTA.Hi2(durum.Anlasma) + 1) return true;
 
-            // 19+ HP + 9 hızlı löve → 2♣
-            if (hp >= 19)
-            {
-                int tricks = HizliLoveSayisi(el);
-                if (tricks >= 9) return true;
-            }
-
-            return false;
+            // 18-21 HP + 6+ kartlık sağlam majör + en çok 4 kayıp → 2♣
+            return GucluMajorIstisnasi(el, hp);
         }
 
-        // ═══════════════════════════════════════════════════════════════════
-        // HIZLI LÖVE SAYISI
-        // ═══════════════════════════════════════════════════════════════════
-
-        /// <summary>
-        /// Hızlı löve sayısını hesaplar.
-        /// 
-        /// Kural:
-        /// - Her renkte A = 1 löve
-        /// - Her renkte K = 1 löve (A yoksa)
-        /// - Her renkte Q = 1 löve (A ve K yoksa, 3+ kart)
-        /// - 6+ kart uzun renk = +2 löve
-        /// - 7+ kart uzun renk = +1 löve (ek)
-        /// 
-        /// Örnek:
-        ///   ♠ AKQ54 ♥AKQ3 ♦AK ♣T87 → 7 hızlı löve (A K Q × 2 + A K)
-        ///   ♠ AK ♥AQ8632 ♦A ♣Q1086 → 5 hızlı löve (A K + A Q + A)
-        /// </summary>
-        private int HizliLoveSayisi(List<Card> el)
+        /// <summary>18-21 HP ile 2♣: A/K/Q'dan en az ikisini taşıyan 6+ kartlık majör ve en çok 4 kayıp.</summary>
+        private static bool GucluMajorIstisnasi(List<Card> el, int hp)
         {
-            int tricks = 0;
-
-            // Her renkte A K Q kontrolü
-            foreach (var renk in KozYardimcisi.TumRenkler)
-            {
-                var renkKartlari = el
-                    .Where(c => c.Suit == renk)
-                    .OrderByDescending(c => c.Value)
-                    .ToList();
-
-                if (renkKartlari.Count == 0) continue;
-
-                // A = 1 löve
-                if (renkKartlari[0].Value == 14)
-                {
-                    tricks++;
-                }
-                // K = 1 löve (A yoksa)
-                else if (renkKartlari[0].Value == 13)
-                {
-                    tricks++;
-                }
-                // Q = 1 löve (A ve K yoksa, 3+ kart)
-                else if (renkKartlari.Count >= 3 && renkKartlari[0].Value == 12)
-                {
-                    tricks++;
-                }
-            }
-
-            // Uzun renk löve bonusu
-            var sayilar = ElDegerlendirici.RenkSayilari(el)
-                .Values.OrderByDescending(x => x).ToArray();
-
-            if (sayilar[0] >= 6) tricks += 2;
-            if (sayilar[0] >= 7) tricks += 1;
-
-            return tricks;
+            if (hp < 18) return false;
+            // 19-21 HP, 7+ kartlık majör ve üç büyük onör (A/K/Q/J) doğrudan 4M açar (BesliMajor); o kural korunur
+            if (hp >= 19 && hp <= 21 && new[] { "Kupa", "Maça" }.Any(r =>
+                ElDegerlendirici.RenkUzunlugu(el, r) >= 7 && el.Count(c => c.Suit == r && c.Value >= 11) >= 3)) return false;
+            bool saglam = new[] { "Kupa", "Maça" }.Any(r =>
+                ElDegerlendirici.RenkUzunlugu(el, r) >= 6 &&
+                el.Count(c => c.Suit == r && c.Value >= 12) >= 2 &&     // A/K/Q'dan ikisi
+                el.Count(c => c.Suit == r && c.Value >= 10) >= 3);      // A/K/Q/J/10'dan üçü
+            return saglam && ElDegerlendirici.KayipSayisi(el) <= 4;
         }
 
         // ═══════════════════════════════════════════════════════════════════

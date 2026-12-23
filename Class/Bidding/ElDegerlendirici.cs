@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace BricKartOyunu.Class.Bidding
@@ -135,6 +136,23 @@ namespace BricKartOyunu.Class.Bidding
         {
             if (el == null || string.IsNullOrEmpty(renk)) return 0;
             return el.Count(c => c.Suit == renk);
+        }
+
+        /// <summary>
+        /// Kayıp sayısı (Losing Trick Count): her renkte ilk üç karta bakılır; o uzunluk içinde eksik olan
+        /// As, Papaz, Kız birer kayıptır (şikan 0, tekli As değilse 1, ikili A-K eksiği kadar).
+        /// </summary>
+        public static int KayipSayisi(List<Card> el)
+        {
+            if (el == null) return 0;
+            int kayip = 0;
+            foreach (var renk in el.Select(c => c.Suit).Distinct())
+            {
+                int bakilan = Math.Min(3, el.Count(c => c.Suit == renk));
+                // 14 = As, 13 = Papaz, 12 = Kız: yalnız ilk "bakilan" kadarı sayılır
+                kayip += bakilan - el.Count(c => c.Suit == renk && c.Value > 14 - bakilan);
+            }
+            return kayip;
         }
 
         /// <summary>

@@ -73,6 +73,15 @@ namespace BricKartOyunu.Tests
             M("YA34 2♣-2♦, 25 HP 5-4-3-1 5♥ -> 2♥", TestHelpers.ElOlustur("6", "AKQ95", "AK3", "AKQ4"), "2♥", "2♣", "Pas", "2♦", "Pas");
             M("YA35 2♣-2♦, 17 HP 6♠ (AKQJ96) -> 3♠", TestHelpers.ElOlustur("AKQJ96", "3", "K42", "A76"), "3♠", "2♣", "Pas", "2♦", "Pas");
             M("YA36 2♣-2♦, 24 HP 5-3-3-2 5♠ dengeli -> 2NT", TestHelpers.ElOlustur("AKQ95", "AKJ", "Q43", "KQ"), "2NT", "2♣", "Pas", "2♦", "Pas");
+            // 2♣ istisnası: 18-21 HP + 6+ kartlık sağlam majör (A/K/Q'dan ikisi) + en çok 4 kayıp
+            M("YA115 19 HP, 6'lı sağlam maça, 4 kayıp -> 2♣", TestHelpers.ElOlustur("AKQJ96", "3", "KQ2", "A76"), "2♣");
+            M("YA116 18 HP, 6'lı sağlam kupa, 4 kayıp -> 2♣", TestHelpers.ElOlustur("A7", "AKQT96", "KQ3", "92"), "2♣");
+            M("YA117 17 HP (sınırın altı) -> 1♠", TestHelpers.ElOlustur("AKQJ96", "3", "K42", "A76"), "1♠");
+            M("YA118 20 HP ama 5 kayıp -> 1♠", TestHelpers.ElOlustur("AKJ965", "KJ3", "KJ4", "A"), "1♠");
+            M("YA119 20 HP, 6'lı majörde yalnız As (sağlam değil) -> 1♠", TestHelpers.ElOlustur("AJT965", "AKQ", "AQ2", "4"), "1♠");
+            M("YA120 19 HP, 5'li majör (6'dan kısa) -> 1♠", TestHelpers.ElOlustur("AKQJ9", "AKQ", "5432", "4"), "1♠");
+            M("YA121 18 HP, uzun renk minör -> 1♣", TestHelpers.ElOlustur("A7", "3", "KQ2", "AKQ9765"), "1♣");
+            M("YA122 2♣-2♦, 19 HP istisna eli -> 3♠", TestHelpers.ElOlustur("AKQJ96", "3", "KQ2", "A76"), "3♠", "2♣", "Pas", "2♦", "Pas");
             // 1♣/1♦ + sıçramalı yeni renk (18+ HP) sonrası açıcı: BB akış şeması "Rebid after jump shift"
             M("YA37 1♣-2♠, 19 HP oynanmamış 4'lü karo -> 3♦ (3NT değil)", TestHelpers.ElOlustur("KJ", "K", "QJ83", "AKQT43"), "3♦", "1♣", "Pas", "2♠", "Pas");
             M("YA38 1♣-2♠, 3 maça destek -> 3♠", TestHelpers.ElOlustur("KJ4", "K", "QJ8", "AKQT43"), "3♠", "1♣", "Pas", "2♠", "Pas");
@@ -177,6 +186,20 @@ namespace BricKartOyunu.Tests
             M("YA112 1♣-2♥-3♥-4♠ Kickback: koz açılış rengi değil, 3 kilit kart -> 5♣ (Pas değil)", TestHelpers.ElOlustur("53", "AK97", "A9", "Q9765"), "5♣", "Pas", "1♣", "Pas", "2♥", "Pas", "3♥", "Pas", "4♠", "Pas");
             M("YA113 soran 5♣'i okur: tek kilit kart eksik, güç yeterli -> 6♥", TestHelpers.ElOlustur("AQ", "T862", "KQJ6", "AK8"), "6♥", "1♣", "Pas", "2♥", "Pas", "3♥", "Pas", "4♠", "Pas", "5♣", "Pas");
             M("YA114 2NT açışına 4 HP ve 5'li karo -> 3NT (Pas değil)", TestHelpers.ElOlustur("43", "93", "K8643", "JT42"), "3NT", "Pas", "2NT", "Pas");
+            {   // YA123-124: 2NT 20-22 profili, 2♣ Güçlü kapalı
+                var an123 = OrtaklikAnlasmasi.Varsayilan(); an123.NT2Range = 6; an123.IkiliSinekGuclu = false;
+                Action<string, List<Card>, string[], string> dene = (ad, el, gec, bek) =>
+                {
+                    var sonuc = new IhaleMotoru(an123).TeklifVer(TestHelpers.DurumOlustur(el, Player.Guney, gec));
+                    if (sonuc == bek) _gecen++; else _kalan++;
+                    _yaz((sonuc == bek ? "✅ " : "❌ ") + ad + " → " + sonuc + (sonuc == bek ? "" : "   [beklenen: " + bek + "]"));
+                };
+                dene("YA123 22 HP dengesiz el 2♣ açmaz (23+) -> 1♦", TestHelpers.ElOlustur("AKT5", "K", "AKQ8", "KT93"), new[] { "Pas", "Pas", "Pas" }, "1♦");
+                dene("YA124 ortağın 2♣ açışına röle -> 2♦ (2NT değil)", TestHelpers.ElOlustur("J72", "A42", "J72", "A875"), new[] { "Pas", "Pas", "2♣", "Pas" }, "2♦");
+            }
+            M("YA125 Puppet 2NT-3♣-3♥, 11 HP + 4'lü kupa + dubl -> 4NT (4♥ değil)", TestHelpers.ElOlustur("84", "A643", "QT2", "KQ95"), "4NT", "Pas", "Pas", "2NT", "Pas", "3♣", "Pas", "3♥", "Pas");
+            M("YA126 2NT açan 4NT'ye kilit kartla cevap verir -> 5♣ (Pas değil)", TestHelpers.ElOlustur("AJ7", "KQJT95", "AK", "A7"), "5♣", "Pas", "Pas", "2NT", "Pas", "3♣", "Pas", "3♥", "Pas", "4NT", "Pas");
+            M("YA127 soran 5♣ cevabıyla 6♥", TestHelpers.ElOlustur("84", "A643", "QT2", "KQ95"), "6♥", "Pas", "Pas", "2NT", "Pas", "3♣", "Pas", "3♥", "Pas", "4NT", "Pas", "5♣", "Pas");
             {   // YA101-103: limit majör raise açıkken 1M-3M daveti (Bord 12)
                 var an101 = OrtaklikAnlasmasi.IkiBirTemel();
                 Func<string, List<Card>, string[], string, bool> dene = (ad, el, gec, bek) =>

@@ -441,8 +441,11 @@ namespace BricKartOyunu.Class.Bidding
                 case "Gerber":
                     return ortakSonra && (ortSon.Teklif == "4♣" || ortSon.Teklif == "5♣") && ilk != null && ilk.Koz == "NT";
 
-                // NT açıcısı olarak yapay sorulara cevap
+                // NT açıcısı olarak yapay sorulara cevap; soran tarafta kilit kart cevabı sonrası karar da muaf
                 case "Puppet Stayman":
+                    string psKoz;
+                    if (Conventions.PuppetStayman.KilitKartCevabiGeldi(d, out psKoz)) return true;
+                    return benAcilis && ortakSonra;
                 case "Stayman":
                 case "Jacoby Transfer":
                 case "Minor Transfer":
