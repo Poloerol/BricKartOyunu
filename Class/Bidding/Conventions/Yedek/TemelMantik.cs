@@ -763,7 +763,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                     }
                     return "Pas";
                 }
-                if (ilk.Seviye == 2) { if (hp >= 5 && cur <= 2) return Seviye(d, "NT", 3); return "Pas"; }
+                if (ilk.Seviye == 2) { if ((hp >= 5 || (hp == 4 && Renkler.Any(r => ElDegerlendirici.RenkUzunlugu(el, r) >= 5))) && cur <= 2) return Seviye(d, "NT", 3); return "Pas"; }   // 4 HP + 5'li renk de yeter
             }
 
             // ── Tahmini toplam güç ──
