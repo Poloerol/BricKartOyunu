@@ -1373,6 +1373,17 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                             return Seviye(d, mj, 1);
                     }
                 }
+                // Minör açtım, ortak 1 seviyede yeni renk dedi ve o renkte tekli/şikanım var (4-4-4-1): reverse ya da 4'lü açış rengini tekrarlamak yerine 1NT / 2♣
+                if (hp <= 16 && (!rakipRenkleri.Any() || hp >= 13) && (gercek.Count == 2 || gercek.Count == 3) && gercek[0].Oyuncu == d.AktifOyuncu && gercek[0].Seviye == 1 &&
+                    (gercek[0].Koz == "Sinek" || gercek[0].Koz == "Karo"))
+                {
+                    var ort = gercek[gercek.Count - 1];
+                    if (ort.Oyuncu == d.Partner && ort.Seviye == 1 && ort.Koz != "NT" && ElDegerlendirici.RenkUzunlugu(el, ort.Koz) <= 1 && Renkler.All(r => ElDegerlendirici.RenkUzunlugu(el, r) <= 4))
+                    {
+                        if (Cheapest(d, "NT") == 1 && NTOlur(el, rakipRenkleri)) return "1NT";
+                        if (gercek[0].Koz == "Karo" && ElDegerlendirici.RenkUzunlugu(el, "Sinek") >= 4 && Cheapest(d, "Sinek") == 2) return Seviye(d, "Sinek", 2);
+                    }
+                }
                 if (dengeli) return EnUcuzNT(d, hp);
                 return EnUcuz(d, UzunKoz(el, gercek, d));
             }

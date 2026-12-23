@@ -170,6 +170,8 @@ namespace BricKartOyunu.Tests
             M("YA105 Bord 8: kontra yaptım, ortak 3♥ dedi, kupada tekliyim, 6'lı karo 18 HP -> 3NT değil 4♦", TestHelpers.ElOlustur("A2", "10", "AJ9765", "AKQ2"), "4♦", "Pas", "1♦", "1♠", "Pas", "2♠", "Dbl", "Pas", "3♥", "Pas");
             U("YA106 Bord 10: 1NT-(2♣)-Pas-2♦-Pas-(2♥), kupada tekli, 5'li maça -> 2♠ düzeltme", new Cappelletti(), TestHelpers.ElOlustur("QJ983", "7", "743", "Q652"), "2♠", "1NT", "Pas", "Pas", "2♣", "Pas", "2♦", "Pas", "2♥", "Pas");
             U("YA107 aynı ama kupada 3 kart -> düzeltme yok (Pas)", new Cappelletti(), TestHelpers.ElOlustur("QJ98", "743", "7", "Q6532"), null, "1NT", "Pas", "Pas", "2♣", "Pas", "2♦", "Pas", "2♥", "Pas");
+            M("YA108 Bord 14: 1♦-(1♥)-1♠, tekli maça 4-4-4-1 14 HP -> 1NT (2♦ değil)", TestHelpers.ElOlustur("Q", "KT73", "K765", "AQ43"), "1NT", "1♦", "1♥", "1♠", "Pas");
+            M("YA109 aynı el, rakip susarken 1♦-1♠ -> 1NT (2♥ reverse değil)", TestHelpers.ElOlustur("Q", "KT73", "K765", "AQ43"), "1NT", "1♦", "Pas", "1♠", "Pas");
             {   // YA101-103: limit majör raise açıkken 1M-3M daveti (Bord 12)
                 var an101 = OrtaklikAnlasmasi.IkiBirTemel();
                 Func<string, List<Card>, string[], string, bool> dene = (ad, el, gec, bek) =>
