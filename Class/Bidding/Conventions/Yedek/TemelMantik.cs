@@ -850,6 +850,13 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             // Ters çevrilmiş minör (1m-2m): açıcı en az bir tur daha konuşmalı
             if (IMZorunlu(d, gercek)) return IMDevam(d, el, hp, dengeli, rakipRenkleri);
 
+            // 1m-2m-2NT (açıcı durduruculu): cevapçıda tekli/şikan yoksa ve 12+ HP ise 5m yerine 3NT
+            if (gercek.Count == 3 && gercek[0].Oyuncu == d.Partner && gercek[0].Seviye == 1 && (gercek[0].Koz == "Karo" || gercek[0].Koz == "Sinek") &&
+                gercek[1].Oyuncu == d.AktifOyuncu && gercek[1].Seviye == 2 && gercek[1].Koz == gercek[0].Koz &&
+                gercek[2].Oyuncu == d.Partner && gercek[2].Teklif == "2NT" && !gercek.Any(h => d.Rakipler.Contains(h.Oyuncu)) &&
+                hp >= 12 && Renkler.All(r => ElDegerlendirici.RenkUzunlugu(el, r) >= 2))
+                return "3NT";
+
             // Drury (1M–2♣) sonrası ortak 3 seviyesinde yan renk deneme teklifi yaptı: üst sınırda (11+ HP) kabul → 4M
             if (gercek.Count == 3 && gercek[0].Oyuncu == d.Partner && gercek[0].Seviye == 1 && Major(gercek[0].Koz) &&
                 gercek[1].Oyuncu == d.AktifOyuncu && gercek[1].Teklif == "2♣" &&

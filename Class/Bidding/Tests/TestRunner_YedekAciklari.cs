@@ -201,6 +201,7 @@ namespace BricKartOyunu.Tests
             M("YA126 2NT açan 4NT'ye kilit kartla cevap verir -> 5♣ (Pas değil)", TestHelpers.ElOlustur("AJ7", "KQJT95", "AK", "A7"), "5♣", "Pas", "Pas", "2NT", "Pas", "3♣", "Pas", "3♥", "Pas", "4NT", "Pas");
             M("YA127 soran 5♣ cevabıyla 6♥", TestHelpers.ElOlustur("84", "A643", "QT2", "KQ95"), "6♥", "Pas", "Pas", "2NT", "Pas", "3♣", "Pas", "3♥", "Pas", "4NT", "Pas", "5♣", "Pas");
             M("YA128 1♠-Pas-2♠-Kontr-3♥: 6-6 kupa/karo, maça şikan 17 HP -> 6♥ (Pas değil)", TestHelpers.ElOlustur("", "AKT983", "AKQJ43", "3"), "6♥", "1♠", "Pas", "2♠", "Dbl", "Pas", "3♥", "Pas");
+            M("YA129 1♣-2♣-2NT: 6'lı sinek, tekli yok, 14 HP -> 3NT (5♣ değil)", TestHelpers.ElOlustur("QJ", "A8", "QT7", "KQT985"), "3NT", "1♣", "Pas", "2♣", "Pas", "2NT", "Pas");
             {   // YA101-103: limit majör raise açıkken 1M-3M daveti (Bord 12)
                 var an101 = OrtaklikAnlasmasi.IkiBirTemel();
                 Func<string, List<Card>, string[], string, bool> dene = (ad, el, gec, bek) =>
