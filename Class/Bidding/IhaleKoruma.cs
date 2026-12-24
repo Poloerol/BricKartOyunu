@@ -555,6 +555,9 @@ namespace BricKartOyunu.Class.Bidding
                     ElDegerlendirici.RenkUzunlugu(d.AktifOyuncuEli, KozYardimcisi.TekliftenKozCikar(teklif)) >= 6) return true;
             }
 
+            // Rakipsiz zon daveti dizileri (TemelMantik.DavetKurali): HCP aralığı tahmini veto etmesin.
+            if (ad.StartsWith("Temel Mant") && new Conventions.TemelMantik().DavetKurali(d) == teklif) return true;
+
             // 1NT açıcısı olarak ortağın minör transferini tamamlama (2♠→3♣, 2NT→3♦): rakip kontrası dahil
             // her durumda yapılır; ortağın güç aralığı tahmini bu zorunlu cevabı veto etmesin.
             if (ad.StartsWith("Temel Mant") && (teklif == "3♣" || teklif == "3♦" || teklif == "3♥"))

@@ -202,6 +202,10 @@ namespace BricKartOyunu.Tests
             M("YA127 soran 5♣ cevabıyla 6♥", TestHelpers.ElOlustur("84", "A643", "QT2", "KQ95"), "6♥", "Pas", "Pas", "2NT", "Pas", "3♣", "Pas", "3♥", "Pas", "4NT", "Pas", "5♣", "Pas");
             M("YA128 1♠-Pas-2♠-Kontr-3♥: 6-6 kupa/karo, maça şikan 17 HP -> 6♥ (Pas değil)", TestHelpers.ElOlustur("", "AKT983", "AKQJ43", "3"), "6♥", "1♠", "Pas", "2♠", "Dbl", "Pas", "3♥", "Pas");
             M("YA129 1♣-2♣-2NT: 6'lı sinek, tekli yok, 14 HP -> 3NT (5♣ değil)", TestHelpers.ElOlustur("QJ", "A8", "QT7", "KQT985"), "3NT", "1♣", "Pas", "2♣", "Pas", "2NT", "Pas");
+            M("YA130 1♦-1♥-2♦: cevapçı 10 HP -> 2NT davet (Pas değil)", TestHelpers.ElOlustur("982", "KQJ63", "AT6", "63"), "2NT", "1♦", "Pas", "1♥", "Pas", "2♦", "Pas");
+            M("YA131 1♥-1♠: açıcı 6'lı kupa, 16 HP -> 3♥ (2♥ değil)", TestHelpers.ElOlustur("A", "QJ9854", "AJ", "AT54"), "3♥", "1♥", "Pas", "1♠", "Pas");
+            M("YA132 sıçramalı tekrara 7+ HP ve 2 destekle 4♥", TestHelpers.ElOlustur("KQ753", "87", "A52", "982"), "4♥", "1♥", "Pas", "1♠", "Pas", "3♥", "Pas");
+            M("YA133 davete (2NT) açıcı 14 HP ile kabul -> 3NT", TestHelpers.ElOlustur("Q2", "AT", "KT5", "AJ9874"), "3NT", "1♣", "Pas", "1♥", "Pas", "2♣", "Pas", "2NT", "Pas");
             {   // YA101-103: limit majör raise açıkken 1M-3M daveti (Bord 12)
                 var an101 = OrtaklikAnlasmasi.IkiBirTemel();
                 Func<string, List<Card>, string[], string, bool> dene = (ad, el, gec, bek) =>

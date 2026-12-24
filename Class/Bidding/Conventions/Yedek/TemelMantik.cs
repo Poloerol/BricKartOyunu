@@ -204,6 +204,62 @@ namespace BricKartOyunu.Class.Bidding.Conventions
         }
 
         /// <summary>
+        /// Rakipsiz zon daveti dizileri: açıcının sıçramalı majör tekrarı (3M), cevapçının 2 seviyesindeki tekrara daveti
+        /// ve karşı tarafın kabulü. Dönüş null: bu durum değil. IhaleKoruma da aynı kararı muaf tutar.
+        /// </summary>
+        public string DavetKurali(IhaleDurumu d)
+        {
+            var el = d.AktifOyuncuEli;
+            var g = d.Gecmis;
+            if (el == null || g == null || g.Any(h => !h.PasMi && (!h.GercekTeklifMi || d.Rakipler.Contains(h.Oyuncu)))) return null;
+            var t = g.Where(h => h.GercekTeklifMi).ToList();
+            if (t.Count < 2 || t.Count > 4 || t[0].Seviye != 1 || t[0].Koz == "NT") return null;
+            int hp = ElDegerlendirici.HCP(el);
+            string x = t[0].Koz;
+            Func<string, int> uz = r => ElDegerlendirici.RenkUzunlugu(el, r);
+            bool acan = t[0].Oyuncu == d.AktifOyuncu;
+
+            if (Major(x) && t[1].Seviye == 1 && t[1].Koz != x)
+            {
+                // açıcı: 6+ majör, 15-18 HP -> 3M
+                if (t.Count == 2 && acan && uz(x) >= 6 && hp >= 15 && hp <= 18 && (t[1].Koz == "NT" || uz(t[1].Koz) < 4))
+                    return Seviye(d, x, 3);
+                // cevapçı: sıçramalı tekrara karşılık
+                if (t.Count == 3 && !acan && t[2].Koz == x && t[2].Seviye == 3)
+                {
+                    if (hp < 7) return "Pas";
+                    return uz(x) >= 2 ? Seviye(d, x, 4) : "3NT";
+                }
+            }
+
+            if (t.Count < 3 || t[1].Seviye != 1 || t[2].Seviye != 2 || t[2].Koz != x) return null;
+            string y = t[1].Koz;
+            if (y == x) return null;
+
+            // cevapçı: 10-12 HP davet
+            if (t.Count == 3 && !acan)
+            {
+                if (hp < 10 || hp > 12) return null;
+                if (y != "NT" && Major(y) && uz(y) >= 6) return Seviye(d, y, 3);
+                if (Major(x) && uz(x) >= 2) return Seviye(d, x, 3);
+                if (uz(x) >= 3 && Renkler.Any(r => uz(r) <= 1)) return Seviye(d, x, 3);
+                return "2NT";
+            }
+
+            // açıcı: davete cevap
+            if (t.Count == 4 && acan)
+            {
+                var c = t[3];
+                bool kabul = hp >= 13 || (hp == 12 && uz(x) >= 7);
+                if (c.Teklif == "2NT") return !kabul ? "Pas" : Major(x) && uz(x) >= 6 ? Seviye(d, x, 4) : "3NT";
+                if (c.Seviye != 3 || c.Koz == "NT") return null;
+                if (c.Koz == x) return !kabul ? "Pas" : Major(x) ? Seviye(d, x, 4) : "3NT";
+                if (c.Koz == y && Major(y)) return kabul || (hp >= 13 && uz(y) >= 3) ? Seviye(d, y, 4) : "Pas";
+            }
+            return null;
+        }
+
+        /// <summary>
         /// 1x-1M-1NT sonrası: güçlü 6+ majör (ilk üç onörden ikisi), tekli/şikan, 8-10 HP: 3M davet; açıcı 2+ destek ve 13+ HP ile 4M.
         /// </summary>
         private string AltiliMajorDaveti(IhaleDurumu d, List<Card> el, int hp, List<IhaleHamlesi> gercek)
@@ -293,7 +349,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             string pgk = PasliElKupa(d, el, hp, g, gercek);
             if (pgk != null) return pgk;
 
-            string nt3 = NTMudahaleSonrasiUcMajor(d, el, g, gercek) ?? SaglamUzunMajor(d, el, hp, gercek) ?? UzunMajorTekrari(d, el, hp, g, gercek) ?? MudahaleYukseltmesiSonrasi(d, el, gercek) ?? IkiRenkliSicrama(d, el, hp, gercek) ?? IkiRenkliSicramayaCevap(d, el, hp, gercek) ?? UcluDestekDaveti(d, el, hp, g, gercek) ?? AciciDavetCevabi(d, el, hp, g, gercek) ?? KontraSonrasiTekliNT(d, el, hp, g, gercek) ?? AltiliMajorDaveti(d, el, hp, gercek) ?? KontraSonrasiIkiAltiliSlem(d, el, hp, g, gercek);
+            string nt3 = DavetKurali(d) ?? NTMudahaleSonrasiUcMajor(d, el, g, gercek) ?? SaglamUzunMajor(d, el, hp, gercek) ?? UzunMajorTekrari(d, el, hp, g, gercek) ?? MudahaleYukseltmesiSonrasi(d, el, gercek) ?? IkiRenkliSicrama(d, el, hp, gercek) ?? IkiRenkliSicramayaCevap(d, el, hp, gercek) ?? UcluDestekDaveti(d, el, hp, g, gercek) ?? AciciDavetCevabi(d, el, hp, g, gercek) ?? KontraSonrasiTekliNT(d, el, hp, g, gercek) ?? AltiliMajorDaveti(d, el, hp, gercek) ?? KontraSonrasiIkiAltiliSlem(d, el, hp, g, gercek);
             if (nt3 != null) return nt3;
 
             // 2a. Ortak 3 seviyesindeki rakip engel açılışına takeout kontra yaptı, sağdaki rakip pas: pas yok (ceza pası hariç)
