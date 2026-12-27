@@ -206,6 +206,14 @@ namespace BricKartOyunu.Tests
             M("YA131 1♥-1♠: açıcı 6'lı kupa, 16 HP -> 3♥ (2♥ değil)", TestHelpers.ElOlustur("A", "QJ9854", "AJ", "AT54"), "3♥", "1♥", "Pas", "1♠", "Pas");
             M("YA132 sıçramalı tekrara 7+ HP ve 2 destekle 4♥", TestHelpers.ElOlustur("KQ753", "87", "A52", "982"), "4♥", "1♥", "Pas", "1♠", "Pas", "3♥", "Pas");
             M("YA133 davete (2NT) açıcı 14 HP ile kabul -> 3NT", TestHelpers.ElOlustur("Q2", "AT", "KT5", "AJ9874"), "3NT", "1♣", "Pas", "1♥", "Pas", "2♣", "Pas", "2NT", "Pas");
+            M("YA134 1NT'ye 16 HP dengeli, Gerber açık -> 4♣ (3NT değil)", TestHelpers.ElOlustur("Q98", "853", "AKQT", "AJ3"), "4♣", "Pas", "1NT", "Pas");
+            M("YA135 1NT'ye 17 HP dengeli, 4'lü majör olsa da -> 6NT", TestHelpers.ElOlustur("AQ98", "K53", "AQJ", "J43"), "6NT", "Pas", "1NT", "Pas");
+            M("YA136 4NT davetine 17 HP'li açıcı -> 6NT", TestHelpers.ElOlustur("AK63", "AK2", "Q93", "J76"), "6NT", "1NT", "Pas", "4NT", "Pas");
+            M("YA137 4NT davetine asgari (15 HP) açıcı -> Pas", TestHelpers.ElOlustur("AK63", "KQ2", "J93", "Q64"), "Pas", "1NT", "Pas", "4NT", "Pas");
+            M("YA138 2NT'ye 11 HP dengeli -> 4NT daveti", TestHelpers.ElOlustur("Q85", "K6", "Q64", "KJT93"), "4NT", "Pas", "2NT", "Pas");
+            M("YA139 2/1: açıcı kupamı 3 ile destekledi, 14 HP -> 4NT (4♠ değil)", TestHelpers.ElOlustur("983", "AQJ93", "AK", "732"), "4NT", "1♠", "Pas", "2♥", "Pas", "3♥", "Pas");
+            M("YA140 4NT cevabı 5♥ -> 6♥", TestHelpers.ElOlustur("983", "AQJ93", "AK", "732"), "6♥", "1♠", "Pas", "2♥", "Pas", "3♥", "Pas", "4NT", "Pas", "5♥", "Pas");
+            M("YA141 2/1 hızlı 4♠ sonrası 19 HP açıcı -> 4NT (Pas değil)", TestHelpers.ElOlustur("KQJ75", "KT2", "J", "AKQT"), "4NT", "1♠", "Pas", "2♥", "Pas", "3♥", "Pas", "4♠", "Pas");
             {   // YA101-103: limit majör raise açıkken 1M-3M daveti (Bord 12)
                 var an101 = OrtaklikAnlasmasi.IkiBirTemel();
                 Func<string, List<Card>, string[], string, bool> dene = (ad, el, gec, bek) =>

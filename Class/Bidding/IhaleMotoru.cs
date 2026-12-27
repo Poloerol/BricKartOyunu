@@ -809,7 +809,7 @@ namespace BricKartOyunu.Class.Bidding
                 case "Artif. 2C/2D Resp. to 1M-X": return _anlasma.Artificial2C2D;
                 case "Wolff Signoff": return _anlasma.WolffSignoff;
 
-                case "Quantitative 4NT": return _anlasma.Quantitative4NT;
+                case "Quantitative 4NT": return true;   // NT üstüne 4NT doğal davettir, her profilde açık
                 case "Texas Transfers": return _anlasma.TexasTransfers;
                 case "Leaping Michaels": return _anlasma.LeapingMichaels;
                 case "Lightner Double": return _anlasma.LightnerDouble;

@@ -336,6 +336,20 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                 }
                 return YK.T(4, m);
             }
+            // Aşağıdaki iki kuralın 4NT sorusuna cevap geldi: iki kilit kart eksikse 5'te kal, aksi halde 6
+            if (!benAcici && z.Hepsi.Count == 5 && YK.Major(s) && z.Hepsi[2] == "O:" + YK.T(3, s) && z.Hepsi[3] == "B:4NT")
+                return KilitKartKarari(z, s, son);
+            if (benAcici && z.Hepsi.Count == 6 && z.Hepsi[4] == "B:4NT" && YK.Sev(YK.Cagri(z.Hepsi[3])) == 4 && YK.Major(YK.KozOf(YK.Cagri(z.Hepsi[3]))))
+                return KilitKartKarari(z, YK.KozOf(YK.Cagri(z.Hepsi[3])), son);
+
+            // Açıcı majörümü 3 seviyesinde destekledi (fazla değer): o renk kozdur (kendi majörünün 8'lisine dönülmez).
+            // Güçlü elle 4NT ile şlem aranır, aksi halde 4M.
+            if (!benAcici && z.Hepsi.Count == 3 && YK.Major(s) && son == YK.T(3, s))
+                return z.Hp >= 14 ? "4NT" : YK.T(4, s);
+            // Cevaplayan hızlı 4M dedi, açıcıda 19+ HP: pas yerine 4NT
+            if (benAcici && z.Hepsi.Count == 4 && YK.Sev(son) == 4 && YK.Major(YK.KozOf(son)) && z.Hp >= 19)
+                return "4NT";
+
             if (son == "3NT" || YK.Sev(son) >= 4)
             {
                 // Ortak oyun seviyesini söyledi. Slam değeri yoksa (20+ HP) ve başka bir 4+ seviye çağrı yapılmadıysa pas:
@@ -433,6 +447,27 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             if (!benAcici && z.Hepsi.Count == 3 && hp <= 14 && son != "2NT" && sonSev == 2)
                 return "2NT";
             return "3NT";
+        }
+
+        /// <summary>RKCB cevabı (5♣/5♦/5♥/5♠) sonrası soranın kararı. null: cevap tanınmadı.</summary>
+        private static string KilitKartKarari(Dz z, string koz, string cevap)
+        {
+            bool b1430 = z.D.Anlasma == null || z.D.Anlasma.RKCB1430;
+            int[] secenek;
+            switch (cevap)
+            {
+                case "5♣": secenek = b1430 ? new[] { 1, 4 } : new[] { 0, 3 }; break;
+                case "5♦": secenek = b1430 ? new[] { 0, 3 } : new[] { 1, 4 }; break;
+                case "5♥":
+                case "5♠": secenek = new[] { 2, 5 }; break;
+                default: return null;
+            }
+            int benim = ElDegerlendirici.KilitKartSayisi(z.El, koz);
+            int ortak = benim + secenek[1] <= 5 && benim + secenek[0] < 3 ? secenek[1] : secenek[0];
+            string bes = YK.T(5, koz);
+            if (benim + ortak >= 4) return YK.T(6, koz);
+            if (cevap == bes) return "Pas";
+            return YK2.Yuksek(bes, cevap) ? bes : YK.T(6, koz);
         }
 
         /// <summary>Ortağın çağrılarından her renkte gösterdiği asgari uzunluk.</summary>

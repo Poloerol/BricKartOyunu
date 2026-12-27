@@ -3,31 +3,54 @@
 namespace BricKartOyunu.Class.Bidding.Conventions
 {
     /// <summary>
-    /// Nicel (quantitative) 4NT: 1NT (15-17) sonrası 4NT = 6NT daveti, dengeli 16-17 HP; as sorusu DEĞİLDİR.
-    /// Açıcı 17 HP ile (ya da 16 HP + 5 kartlık renk ile) 6NT der, aksi halde pas geçer.
-    /// 2NT (20-21) sonrası 4NT = 11-12 HP dengeli; açıcı 21 HP ile 6NT der, 20 ile pas geçer.
-    /// Yalnızca ortağın NT açılışından hemen sonra (rakip susarken) geçerlidir.
+    /// Sayısal (quantitative) slam: ortağın NT açışına dengeli elle 6NT (toplam asgari 32) ya da 4NT daveti
+    /// (toplam azami 32); as sorusu DEĞİLDİR. Açıcı asgarisinin en az 1 üstündeyse (5+ renkle asgaride de) 6NT der, aksi halde pas.
+    /// Doğrudan (4'lü majörlü dengeli el de Stayman sormaz) ya da Stayman / Puppet'ta uyum bulunamadıktan sonra, rakip susarken geçerlidir.
+    /// Eşikler anlaşmadaki 1NT / 2NT aralığına göre hesaplanır.
     /// </summary>
     internal sealed class Quantitative4NT : YeniKonvTaban
     {
         public override string Ad { get { return "Quantitative 4NT"; } }
-        public override string Aciklama { get { return "1NT–4NT: 16-17 HP dengeli, 6NT daveti (as sorusu değil); 2NT–4NT: 11-12 HP"; } }
+        public override string Aciklama { get { return "NT açışına dengeli güçlü elle 4NT daveti / 6NT (as sorusu değil)"; } }
         protected override string Karar(Dz z)
         {
-            bool guclu = z.D.Anlasma == null || z.D.Anlasma.StrongNT;
-            bool dengeli = ElDegerlendirici.DengeliEl(z.El);
+            var h = z.Hepsi;
+            if (h.Count < 1) return null;
+            string acis = h[0].Substring(2);
+            if (acis != "1NT" && acis != "2NT") return null;
+            bool iki = acis == "2NT";
+            int lo = iki ? NTA.Lo2(z.D.Anlasma) : NTA.Lo1(z.D.Anlasma);
+            int hi = iki ? NTA.Hi2(z.D.Anlasma) : NTA.Hi1(z.D.Anlasma);
+            string sor = iki ? "3♣" : "2♣";
+
             // Cevapçı
-            if (z.Es("O:1NT")) return guclu && dengeli && (z.Hp == 16 || z.Hp == 17) ? "4NT" : null;
-            if (z.Es("O:2NT")) return dengeli && (z.Hp == 11 || z.Hp == 12) ? "4NT" : null;
-            // Açıcı
-            if (z.Es("B:1NT", "O:4NT"))
+            if (h[0].StartsWith("O:"))
             {
-                if (z.Hp >= 17) return "6NT";
-                int enUzun = Math.Max(Math.Max(z.Maca, z.Kupa), Math.Max(z.Karo, z.Sinek));
-                if (z.Hp == 16 && enUzun >= 5) return "6NT";
-                return "Pas";
+                if (!ElDegerlendirici.DengeliEl(z.El)) return null;
+                var an = z.D.Anlasma;
+                // anlaşmada açık olan Gerber / Minör Stayman önceliklidir
+                if (h.Count == 1 && an != null && ((an.Gerber && new Gerber().UygunMu(z.D)) || (an.MinorStayman && !an.MinorTransfer && !iki && z.Sinek >= 4 && z.Karo >= 4))) return null;
+                if (h.Count != 1)   // doğrudan, ya da Stayman / Puppet cevabından sonra
+                {
+                    if (h.Count != 3 || h[1] != "B:" + sor || !h[2].StartsWith("O:")) return null;
+                    string c = h[2].Substring(2);
+                    bool uyumYok = iki
+                        ? c == "3NT" || (c == "3♦" && z.Maca < 4 && z.Kupa < 4)
+                        : c == "2♦";   // 2M/3M sonrası 4NT koz sorusuyla karışır
+                    if (!uyumYok) return null;
+                }
+                if (z.Hp + lo >= 32) return "6NT";
+                if (z.Hp + hi >= 32) return "4NT";
+                return null;
             }
-            if (z.Es("B:2NT", "O:4NT")) return z.Hp >= 21 ? "6NT" : "Pas";
+
+            // Açıcı
+            if (h[0].StartsWith("B:") && h[h.Count - 1] == "O:4NT" && (h.Count == 2 || (h.Count == 4 && h[1] == "O:" + sor && (h[2] == "B:2♦" || h[2] == "B:3♦" || h[2] == "B:3NT"))))
+            {
+                int enUzun = Math.Max(Math.Max(z.Maca, z.Kupa), Math.Max(z.Karo, z.Sinek));
+                int esik = lo + 1 - (enUzun >= 5 ? 1 : 0);
+                return z.Hp >= esik ? "6NT" : "Pas";
+            }
             return null;
         }
     }
