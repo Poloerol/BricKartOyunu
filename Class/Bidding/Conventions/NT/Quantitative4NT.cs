@@ -7,6 +7,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
     /// (toplam azami 32); as sorusu DEĞİLDİR. Açıcı asgarisinin en az 1 üstündeyse (5+ renkle asgaride de) 6NT der, aksi halde pas.
     /// Doğrudan (4'lü majörlü dengeli el de Stayman sormaz) ya da Stayman / Puppet'ta uyum bulunamadıktan sonra, rakip susarken geçerlidir.
     /// Eşikler anlaşmadaki 1NT / 2NT aralığına göre hesaplanır.
+    /// 2♣–2♦ sonrası: açıcının 2NT / 3NT tekrarına dengeli elle 6NT, sıçramalı 3M tekrarına As ve 9+ HP ile 6.
     /// </summary>
     internal sealed class Quantitative4NT : YeniKonvTaban
     {
@@ -16,6 +17,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
         {
             var h = z.Hepsi;
             if (h.Count < 1) return null;
+            if (h.Count == 3 && h[0] == "O:2♣" && h[1] == "B:2♦") return IkiSinekSonrasi(z, h[2]);
             string acis = h[0].Substring(2);
             if (acis != "1NT" && acis != "2NT") return null;
             bool iki = acis == "2NT";
@@ -52,6 +54,22 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                 return z.Hp >= esik ? "6NT" : "Pas";
             }
             return null;
+        }
+
+        // 2♣–2♦ sonrası cevapçı: açıcının gösterdiği güce göre slam
+        private static string IkiSinekSonrasi(Dz z, string c)
+        {
+            if (c == "O:2NT" || c == "O:3NT")
+            {
+                if (!ElDegerlendirici.DengeliEl(z.El)) return null;
+                int asgari = c == "O:3NT" ? 25 : NTA.Hi2(z.D.Anlasma) + 1;
+                return z.Hp + asgari >= 32 ? "6NT" : null;
+            }
+            if (c != "O:3♥" && c != "O:3♠") return null;
+            string koz = c == "O:3♥" ? "Kupa" : "Maça";
+            if (z.Hp < 9 || !z.El.Exists(x => x.Value == 14)) return null;
+            if (z.Uz(koz) >= 2) return c == "O:3♥" ? "6♥" : "6♠";
+            return ElDegerlendirici.DengeliEl(z.El) ? "6NT" : null;
         }
     }
 }
