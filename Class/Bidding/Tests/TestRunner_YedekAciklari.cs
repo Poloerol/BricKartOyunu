@@ -217,6 +217,30 @@ namespace BricKartOyunu.Tests
             M("YA142 2♣-2♦-3♥: 9+ HP, As ve 2 destekle 6♥ (3NT değil)", TestHelpers.ElOlustur("J987", "83", "KJ942", "A9"), "6♥", "2♣", "Pas", "2♦", "Pas", "3♥", "Pas");
             M("YA143 2♣-2♦-3NT: dengeli 8 HP -> 6NT (25+8 = 33)", TestHelpers.ElOlustur("K643", "Q32", "Q854", "J2"), "6NT", "2♣", "Pas", "2♦", "Pas", "3NT", "Pas");
             M("YA144 2♣-2♦-3NT: dengeli 3 HP -> Pas", TestHelpers.ElOlustur("8643", "Q32", "8542", "J2"), "Pas", "2♣", "Pas", "2♦", "Pas", "3NT", "Pas");
+            M("YA154 1♦-1♠-1NT: cevapçı 11 HP -> 2NT (Pas değil)", TestHelpers.ElOlustur("Q732", "KQ", "A83", "T764"), "2NT", "1♦", "Pas", "1♠", "Pas", "1NT", "Pas");
+            M("YA155 1♦-1♥-1♠-2NT: açıcı 14 HP -> 3NT", TestHelpers.ElOlustur("AJ75", "QJ4", "KJ64", "Q9"), "3NT", "1♦", "Pas", "1♥", "Pas", "1♠", "Pas", "2NT", "Pas");
+            M("YA156 1♠-1NT-2♦: cevapçı 11 HP, 3 maça -> 3♠", TestHelpers.ElOlustur("Q85", "K98", "983", "AQJ4"), "3♠", "1♠", "Pas", "1NT", "Pas", "2♦", "Pas");
+            M("YA157 1♦-1♠-2NT: cevapçı dengeli 13 HP -> 6NT", TestHelpers.ElOlustur("AQ32", "K32", "Q32", "K32"), "6NT", "1♦", "Pas", "1♠", "Pas", "2NT", "Pas");
+            {   // YA145-153: Puppet'ın sonraki turları (Puppet açık profil)
+                var anP = OrtaklikAnlasmasi.Varsayilan(); anP.PuppetStayman = true;
+                Action<string, List<Card>, string, string> pu = (ad, el, bek, gec) =>
+                {
+                    var p = (gec.Replace(" ", " Pas ") + " Pas").Split(' ');
+                    var d = TestHelpers.DurumOlustur(el, Player.Guney, p); d.Anlasma = anP;
+                    string s = new IhaleMotoru(anP).TeklifVer(d);
+                    bool ok = s == bek; if (ok) _gecen++; else _kalan++;
+                    _yaz((ok ? "✅ " : "❌ ") + ad + " → " + s + (ok ? "" : "   [beklenen: " + bek + "]"));
+                };
+                pu("YA145 4♦'ya (4-4, slamsız) açıcı 4'lü ♥'ini seçer", TestHelpers.ElOlustur("AQ3", "KQJ4", "AK5", "K32"), "4♥", "2NT 3♣ 3♦ 4♦");
+                pu("YA146 4♦'ya açıcı 4'lü ♠'ini seçer", TestHelpers.ElOlustur("KQJ4", "AQ3", "AK5", "K32"), "4♠", "2NT 3♣ 3♦ 4♦");
+                pu("YA147 cevapçı kontrol teklifine açıcı 4NT sorar (Pas değil)", TestHelpers.ElOlustur("KQJ4", "AQ3", "AK5", "K32"), "4NT", "2NT 3♣ 3♦ 3♥ 3♠ 4♣");
+                pu("YA148 3♠ sorusu -> 4♥, 12+ HP -> 4NT", TestHelpers.ElOlustur("32", "AJ32", "KQ32", "Q32"), "4NT", "2NT 3♣ 3♦ 3♠ 4♥");
+                pu("YA149 3♠ sorusu -> 4♥, zayıf el pas", TestHelpers.ElOlustur("32", "J932", "KQ32", "432"), "Pas", "2NT 3♣ 3♦ 3♠ 4♥");
+                pu("YA150 majör sorusu -> 3NT, 12 HP -> 6NT", TestHelpers.ElOlustur("KJ32", "32", "AQ32", "Q32"), "6NT", "2NT 3♣ 3♦ 3♥ 3NT");
+                pu("YA151 4♣ cevabı 4♠ (3 kk) + bende 2 kk -> 6♥", TestHelpers.ElOlustur("AJ32", "KQ32", "KQ2", "32"), "6♥", "2NT 3♣ 3♦ 4♣ 4♠");
+                pu("YA152 6♥: açıcıda 4'lü ♥ yok -> 6♠", TestHelpers.ElOlustur("KQJ4", "AQ3", "AK5", "K32"), "6♠", "2NT 3♣ 3♦ 4♣ 4♠ 6♥");
+                pu("YA153 sonuç teklifine açıcı pas", TestHelpers.ElOlustur("KQJ4", "AQ3", "AK5", "K32"), "Pas", "2NT 3♣ 3♦ 3♥ 3♠ 4♠");
+            }
             {   // YA101-103: limit majör raise açıkken 1M-3M daveti (Bord 12)
                 var an101 = OrtaklikAnlasmasi.IkiBirTemel();
                 Func<string, List<Card>, string[], string, bool> dene = (ad, el, gec, bek) =>

@@ -444,7 +444,7 @@ namespace BricKartOyunu.Class.Bidding
                 // NT açıcısı olarak yapay sorulara cevap; soran tarafta kilit kart cevabı sonrası karar da muaf
                 case "Puppet Stayman":
                     string psKoz;
-                    if (Conventions.PuppetStayman.KilitKartCevabiGeldi(d, out psKoz)) return true;
+                    if (Conventions.PuppetStayman.KilitKartCevabiGeldi(d, out psKoz) || Conventions.PuppetStayman.DevamKarari(d) != null) return true;
                     return benAcilis && ortakSonra;
                 case "Stayman":
                 case "Jacoby Transfer":
@@ -557,6 +557,9 @@ namespace BricKartOyunu.Class.Bidding
 
             // Rakipsiz zon daveti dizileri (TemelMantik.DavetKurali): HCP aralığı tahmini veto etmesin.
             if (ad.StartsWith("Temel Mant") && new Conventions.TemelMantik().DavetKurali(d) == teklif) return true;
+
+            // Puppet Stayman sonraki turları: HCP aralığı tahmini veto etmesin.
+            if (ad == "Puppet Stayman" && Conventions.PuppetStayman.DevamKarari(d) == teklif) return true;
 
             // 1NT açıcısı olarak ortağın minör transferini tamamlama (2♠→3♣, 2NT→3♦): rakip kontrası dahil
             // her durumda yapılır; ortağın güç aralığı tahmini bu zorunlu cevabı veto etmesin.

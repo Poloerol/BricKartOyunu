@@ -28,6 +28,7 @@
             string mAd = RenkAdi(m), xAd = RenkAdi(x);
             if (mAd == null || xAd == null || x == m) return null;
             if (m == "♥" && x == "♠") return null;   // 2♠'dan sonra 2♥ yasal değil (3♥ gerekir): genel mantığa bırak
+            if (z.Hp >= 10 && (z.Uz(mAd) >= 3 || z.Uz(xAd) < 3)) return null;   // davet gücü: zon daveti kuralı (3M / 2NT)
 
             if (z.Uz(xAd) >= 3) return "Pas";          // ortağın ikinci rengi uyumlu
             if (z.Uz(mAd) >= 2) return "2" + m;        // ilk renge tercih

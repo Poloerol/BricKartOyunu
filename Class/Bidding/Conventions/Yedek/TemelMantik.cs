@@ -232,6 +232,28 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                 }
             }
 
+            // 1x-1y-1NT: cevapçı 11-12 HP ile 2NT davet; 1x-1y-1z-2NT davetini de açıcı 14+ ile kabul eder
+            if (t.Count == 3 && !acan && t[1].Seviye == 1 && t[1].Koz != x && t[1].Koz != "NT" && t[2].Teklif == "1NT")
+            {
+                return hp >= 11 && hp <= 12 && !Renkler.Any(r => uz(r) >= 6) ? "2NT" : null;
+            }
+            if (t.Count == 4 && acan && t[1].Seviye == 1 && t[1].Koz != "NT" && t[2].Seviye == 1 && t[3].Teklif == "2NT")
+                return hp >= 14 ? "3NT" : "Pas";
+
+            // 1M-1NT-2y (yeni renk): cevapçı 10-12 HP ile 3 destekle 3M, değilse 2NT; açıcı 13+ ile kabul eder
+            if (t.Count >= 3 && Major(x) && t[1].Teklif == "1NT" && t[2].Seviye == 2 && t[2].Koz != x && t[2].Koz != "NT")
+            {
+                if (t.Count == 3 && !acan)
+                    return hp >= 10 && hp <= 12 ? (uz(x) >= 3 ? Seviye(d, x, 3) : "2NT") : null;
+                if (t.Count == 4 && acan)
+                {
+                    bool kabul2 = hp >= 13;
+                    if (t[3].Teklif == "2NT") return !kabul2 ? "Pas" : uz(x) >= 6 ? Seviye(d, x, 4) : "3NT";
+                    if (t[3].Seviye == 3 && t[3].Koz == x) return kabul2 ? Seviye(d, x, 4) : "Pas";
+                }
+                return null;
+            }
+
             if (t.Count < 3 || t[1].Seviye != 1 || t[2].Seviye != 2 || t[2].Koz != x) return null;
             string y = t[1].Koz;
             if (y == x) return null;

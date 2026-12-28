@@ -42,6 +42,8 @@ namespace BricKartOyunu.Class.Bidding.Conventions
 
             var el = durum.AktifOyuncuEli;
 
+            if (DevamKarari(durum) != null) return true;
+
             // ─────────────────────────────────────────────────────
             // DURUM 1: Partner 2NT açtı, ben 3♣ soracağım
             // ─────────────────────────────────────────────────────
@@ -138,7 +140,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             // ─────────────────────────────────────────────────────
             if (durum.SonGercekTeklifSahibi == durum.Partner &&
                 durum.KendiTeklifleri.Contains("3♣") &&
-                durum.KendiTeklifleri.Contains("3♥"))  // veya 3♠
+                (durum.KendiTeklifleri.Contains("3♥") || durum.KendiTeklifleri.Contains("3♠")))
             {
                 // Partner 3♠ (benim 3♥'ye cevap) veya 4♥ (benim 3♠'ye cevap) dedi mi?
                 if ((durum.KendiTeklifleri.Contains("3♥") && durum.SonGercekTeklif == "3♠") ||
@@ -164,10 +166,16 @@ namespace BricKartOyunu.Class.Bidding.Conventions
         public string TeklifVer(IhaleDurumu durum)
         {
             var el = durum.AktifOyuncuEli;
+
             int maca = ElDegerlendirici.RenkUzunlugu(el, "Maça");
             int kupa = ElDegerlendirici.RenkUzunlugu(el, "Kupa");
 
             string slemKoz;
+            if (!KilitKartSorusuGeldi(durum, out slemKoz) && !KilitKartCevabiGeldi(durum, out slemKoz))
+            {
+                string devam = DevamKarari(durum);
+                if (devam != null) return devam;
+            }
             if (KilitKartSorusuGeldi(durum, out slemKoz)) return KilitKartCevabi(durum, el, slemKoz);
             if (KilitKartCevabiGeldi(durum, out slemKoz)) return SlemKarari(durum, el, slemKoz);
 
@@ -383,29 +391,88 @@ namespace BricKartOyunu.Class.Bidding.Conventions
 
             return "Pas";
         }
-        /// <summary>Ben 2NT açtım, 3♣'e 3♥/3♠ dedim, ortak 4NT sordu mu?</summary>
+        /// <summary>
+        /// Puppet'ın sonraki turları (ilk dizilerde eksik kalan basamaklar); bu durumlardan biri değilse null.
+        /// Açıcı: 4♦'ya 4'lü majörünü seçer; cevapçının kontrol teklifine 4NT sorar, cevaba göre 5M / 6M;
+        /// 4♣ kilit kart cevabından sonra ♥ teklifini düzeltir ya da pas geçer; sonuç tekliflerini pas geçer.
+        /// Cevapçı: 3NT (fit yok) sonrası nicel 6NT / 4NT; 3♠ sorusuna 4♥ cevabında 12+ ile 4NT;
+        /// 4♣ cevabından sonra iki kilit kart eksikse 4♥ / 5♥, değilse 6♥ (açıcı gerekirse maçaya çevirir).
+        /// </summary>
+        public static string DevamKarari(IhaleDurumu d)
+        {
+            if (d == null || d.AktifOyuncuEli == null || d.SonGercekTeklifSahibi != d.Partner) return null;
+            var ben = d.KendiTeklifleri.Where(t => t != "Pas").ToList();
+            var ortak = d.PartnerTeklifleri.Where(t => t != "Pas").ToList();
+            var el = d.AktifOyuncuEli;
+            string son = d.SonGercekTeklif;
+
+            // açıcı
+            if (ben.Count >= 2 && ben[0] == "2NT" && ortak.Count >= 2 && ortak[0] == "3♣")
+            {
+                bool dortluKupa = ElDegerlendirici.RenkUzunlugu(el, "Kupa") == 4;
+                if (ben.Count == 2 && ben[1] == "3♦" && ortak.Count == 2 && son == "4♦") return dortluKupa ? "4♥" : "4♠";
+                if (ben.Count == 3 && ben[1] == "3♦" && ortak[1] == "4♣")
+                    return son == "4♥" || son == "5♥" || son == "6♥" ? (dortluKupa ? "Pas" : son[0] + "♠") : null;
+                if (ben.Count == 3 && ben[1] == "3♦" && ben[2] == "3♠" && ortak.Count == 3 && (son == "4♣" || son == "4♦" || son == "4♥"))
+                    return "4NT";
+                if (ben.Count == 4 && ben[3] == "4NT" && son[0] == '5') return SlemKarari(d, el, "Maça");
+                return son == "3NT" || son == "4♥" || son == "4♠" || son == "5♥" || son == "5♠"
+                    || son == "6♥" || son == "6♠" || son == "6NT" ? "Pas" : null;
+            }
+
+            // cevapçı
+            if (ben.Count < 2 || ben[0] != "3♣" || ortak.Count < 3 || ortak[0] != "2NT" || ortak[1] != "3♦") return null;
+            if (ben.Count == 4) return son == "5♠" || son == "6♠" ? "Pas" : null;
+            if (ben.Count != 2 || ortak.Count != 3) return null;
+            int hp = NTA.HcpStd(d, el);
+            if ((ben[1] == "3♥" || ben[1] == "3♠") && son == "3NT")
+                return hp + NTA.Lo2(d.Anlasma) >= 32 ? "6NT" : hp + NTA.Hi2(d.Anlasma) >= 32 ? "4NT" : "Pas";
+            if (ben[1] == "3♠" && son == "4♥") return hp >= 12 ? "4NT" : "Pas";
+            if (ben[1] == "4♦" && (son == "4♥" || son == "4♠")) return "Pas";
+            if (ben[1] == "4♣")
+            {
+                int ortakKk = son == "4♦" ? 2 : son == "4♠" ? 3 : son == "4NT" || son == "5♣" || son == "5♦" ? 4 : -1;
+                if (ortakKk < 0) return null;
+                int benimKk = ElDegerlendirici.AsSayisi(el) + (ElDegerlendirici.PapazVar(el, "Maça") ? 1 : 0) + (ElDegerlendirici.PapazVar(el, "Kupa") ? 1 : 0);
+                if (6 - ortakKk - benimKk >= 2) return son == "4♦" ? "4♥" : "5♥";
+                return "6♥";
+            }
+            return null;
+        }
+
+        /// <summary>Ben 2NT açtım, 3♣ sonrası majörde anlaşıldı, ortak 4NT sordu mu? (ya da açıcı kontrol teklifime 4NT dedi)</summary>
         private static bool KilitKartSorusuGeldi(IhaleDurumu d, out string koz)
         {
             koz = null;
             if (d.SonGercekTeklif != "4NT" || d.SonGercekTeklifSahibi != d.Partner) return false;
             var ben = d.KendiTeklifleri.Where(t => t != "Pas").ToList();
-            if (ben.Count != 2 || ben[0] != "2NT" || !d.PartnerTeklifleri.Contains("3♣")) return false;
-            koz = ben[1] == "3♥" ? "Kupa" : ben[1] == "3♠" ? "Maça" : null;
+            var ortak = d.PartnerTeklifleri.Where(t => t != "Pas").ToList();
+            if (ben.Count == 3 && ben[0] == "3♣" && ben[1] == "3♥" && ortak.Count == 4 && ortak[2] == "3♠") { koz = "Maça"; return true; }
+            if (ben.Count < 2 || ben.Count > 3 || ben[0] != "2NT" || !ortak.Contains("3♣")) return false;
+            if (ben.Count == 3 && (ben[1] != "3♦" || ortak.Contains("4♣"))) return false;
+            koz = KozAdi(ben[ben.Count - 1]);
             return koz != null;
         }
 
-        /// <summary>Ortak 2NT açıp 3♣'üme 3♥/3♠ dedi, ben 4NT sordum, cevap geldi mi?</summary>
+        /// <summary>Ortak 2NT açtı, majörde anlaşıp ben 4NT sordum, cevap geldi mi?</summary>
         public static bool KilitKartCevabiGeldi(IhaleDurumu d, out string koz)
         {
             koz = null;
             if (d.SonGercekTeklifSahibi != d.Partner) return false;
             var ben = d.KendiTeklifleri.Where(t => t != "Pas").ToList();
             var ortak = d.PartnerTeklifleri.Where(t => t != "Pas").ToList();
-            if (ben.Count != 2 || ben[0] != "3♣" || ben[1] != "4NT") return false;
-            if (ortak.Count != 3 || ortak[0] != "2NT") return false;
-            if (ortak[2] != "5♣" && ortak[2] != "5♦" && ortak[2] != "5♥" && ortak[2] != "5♠") return false;
-            koz = ortak[1] == "3♥" ? "Kupa" : ortak[1] == "3♠" ? "Maça" : null;
+            if (ben.Count < 2 || ben.Count > 3 || ben[0] != "3♣" || ben[ben.Count - 1] != "4NT") return false;
+            if (ortak.Count != ben.Count + 1 || ortak[0] != "2NT") return false;
+            string c = ortak[ortak.Count - 1];
+            if (c != "5♣" && c != "5♦" && c != "5♥" && c != "5♠") return false;
+            if (ben.Count == 3 && ortak[1] != "3♦") return false;
+            koz = KozAdi(ortak[ortak.Count - 2]);
             return koz != null;
+        }
+
+        private static string KozAdi(string teklif)
+        {
+            return teklif == "3♥" || teklif == "4♥" ? "Kupa" : teklif == "3♠" || teklif == "4♠" ? "Maça" : null;
         }
 
         private static string KilitKartCevabi(IhaleDurumu d, List<Card> el, string koz)

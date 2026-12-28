@@ -18,6 +18,9 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             var h = z.Hepsi;
             if (h.Count < 1) return null;
             if (h.Count == 3 && h[0] == "O:2♣" && h[1] == "B:2♦") return IkiSinekSonrasi(z, h[2]);
+            // 1m-1M-2NT (18-19): dengeli 13+ HP ile 6NT
+            if (h.Count == 3 && (h[0] == "O:1♣" || h[0] == "O:1♦") && (h[1] == "B:1♥" || h[1] == "B:1♠") && h[2] == "O:2NT")
+                return ElDegerlendirici.DengeliEl(z.El) && z.Hp >= 13 ? "6NT" : null;
             string acis = h[0].Substring(2);
             if (acis != "1NT" && acis != "2NT") return null;
             bool iki = acis == "2NT";
