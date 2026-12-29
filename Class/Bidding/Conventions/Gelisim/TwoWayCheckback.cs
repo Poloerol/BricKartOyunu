@@ -48,6 +48,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                 .ToList();
 
             if (gercekTeklifler.Count < 3) return false;
+            if (durum.Rakipler.Contains(gercekTeklifler[0].Oyuncu)) return false;   // checkback yalnız bizim açtığımız dizide
 
             // Cevapçı, kendi 2♦ (oyun zorlayıcı) checkback'ine açıcının cevabı gelince oyuna kadar devam eder.
             if (CevapciDevamMi(durum, gercekTeklifler)) return true;

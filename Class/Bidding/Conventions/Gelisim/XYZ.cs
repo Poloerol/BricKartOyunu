@@ -49,6 +49,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                 .ToList();
 
             if (gercekTeklifler.Count < 3) return false;
+            if (durum.Rakipler.Contains(gercekTeklifler[0].Oyuncu)) return false;   // XYZ yalnız bizim açtığımız dizide
 
             int n = gercekTeklifler.Count;
 
