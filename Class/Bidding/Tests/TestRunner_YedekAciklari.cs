@@ -225,6 +225,21 @@ namespace BricKartOyunu.Tests
             M("YA159 1♦-1♥-2♦-2NT: tekli, 7'li karo -> 3♦ (3NT değil)", TestHelpers.ElOlustur("AK3", "A4", "J1098542", "T"), "3♦", "1♦", "Pas", "1♥", "Pas", "2♦", "Pas", "2NT", "Pas");
             M("YA160 balans 1♦, cevapçı 2♦'ya döndü: zayıf tercih -> Pas", TestHelpers.ElOlustur("A3", "KQ82", "T5432", "A2"), "Pas", "1♣", "Pas", "Pas", "1♦", "Pas", "1♠", "Pas", "1NT", "Pas", "2♦", "Pas");
             M("YA161 1NT-2♦-Dbl-2♠: maçada AK96, 8 HP -> ceza kontrası", TestHelpers.ElOlustur("AK96", "T6", "J642", "932"), "Dbl", "Pas", "Pas", "1NT", "2♦", "Dbl", "2♠", "Pas", "Pas");
+            {   // YA163: kontra / teklif yasallığı (araya pas girse de kontra geçerli)
+                Func<string, Player, string, bool> yasal = (gec, p, t) =>
+                {
+                    var sira = new[] { Player.Kuzey, Player.Dogu, Player.Guney, Player.Bati };
+                    var st = new BiddingState(); st.Reset(Player.Dogu); int i = 1;
+                    foreach (var x in gec.Split(' ')) st.ApplyBid(sira[i++ % 4], Bid.Parse(x));
+                    return BidValidator.IsLegal(st, p, Bid.Parse(t));
+                };
+                Action<string, bool> y = (ad, ok) => { if (ok) _gecen++; else _kalan++; _yaz((ok ? "✅ " : "❌ ") + ad); };
+                y("YA163a 1♥-1♠-Pas-Pas: açıcı (D) kontra verebilir", yasal("1♥ 1♠ Pas Pas", Player.Dogu, "Dbl"));
+                y("YA163b ortağın teklifine kontra verilemez", !yasal("1♥ Pas", Player.Bati, "Dbl"));
+                y("YA163c Dbl-Pas-Pas: sürkontr geçerli", yasal("1♥ Dbl Pas Pas", Player.Dogu, "RDbl"));
+                y("YA163d yeni kontrattan sonra ikinci kontra geçerli", yasal("1♥ Dbl 1♠ Pas Pas", Player.Guney, "Dbl"));
+                y("YA163e 1♠ üstüne 1♥ geçersiz", !yasal("1♠", Player.Guney, "1♥"));
+            }
             {   // YA162: Cappelletti 2♦ (iki majör) üstüne doğrudan kontra
                 var anC = OrtaklikAnlasmasi.Varsayilan(); anC.Cappelletti = true;
                 var d = TestHelpers.DurumOlustur(TestHelpers.ElOlustur("AK96", "T6", "J642", "932"), Player.Guney, "Pas", "Pas", "1NT", "2♦"); d.Anlasma = anC;

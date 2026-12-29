@@ -304,7 +304,7 @@ namespace BricKartOyunu.Class.Bidding
                 return true;
 
             if (bid.IsDouble || bid.IsRedouble)
-                return IsDoubleRedoubleLegal(state, bid);
+                return IsDoubleRedoubleLegal(state, player, bid);
 
             return IsContractLegal(state, bid);
         }
@@ -321,33 +321,22 @@ namespace BricKartOyunu.Class.Bidding
             if (bid.Level < lastContract.Level)
                 return false;
 
-            if (bid.Level == lastContract.Level && bid.Suit == lastContract.Suit)
+            // Aynı seviyede yalnız daha yüksek renk (♣ < ♦ < ♥ < ♠ < NT) geçerlidir
+            if (bid.Level == lastContract.Level && bid.Suit <= lastContract.Suit)
                 return false;
 
             return true;
         }
 
-        private static bool IsDoubleRedoubleLegal(BiddingState state, Bid bid)
+        // Kontr / sürkontr, aradaki pas'lara bakılmaksızın son pas olmayan teklife verilir:
+        // kontr rakibin kontrat teklifine, sürkontr rakibin kontrasına.
+        private static bool IsDoubleRedoubleLegal(BiddingState state, Player player, Bid bid)
         {
-            if (state.History.Count == 0)
+            var son = state.History.LastOrDefault(x => !x.Bid.IsPass);
+            if (son == null || !IhaleDurumu.RakipleriBul(player).Contains(son.Player))
                 return false;
 
-            var lastBid = state.History.Last().Bid;
-            if (!lastBid.IsContract)
-                return false;
-
-            if (bid.IsDouble)
-            {
-                return !state.History.Any(x => x.Bid.IsDouble || x.Bid.IsRedouble);
-            }
-
-            if (bid.IsRedouble)
-            {
-                var prevEntry = state.History.Take(state.History.Count - 1).LastOrDefault();
-                return prevEntry != null && prevEntry.Bid.IsDouble;
-            }
-
-            return false;
+            return bid.IsDouble ? son.Bid.IsContract : son.Bid.IsDouble;
         }
     }
 
