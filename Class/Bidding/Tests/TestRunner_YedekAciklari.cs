@@ -224,6 +224,14 @@ namespace BricKartOyunu.Tests
             M("YA158 1♦-1♥-2♦: ♦ teklisiyle davet yok -> Pas", TestHelpers.ElOlustur("Q4", "9872", "K", "AJ9532"), "Pas", "1♦", "Pas", "1♥", "Pas", "2♦", "Pas");
             M("YA159 1♦-1♥-2♦-2NT: tekli, 7'li karo -> 3♦ (3NT değil)", TestHelpers.ElOlustur("AK3", "A4", "J1098542", "T"), "3♦", "1♦", "Pas", "1♥", "Pas", "2♦", "Pas", "2NT", "Pas");
             M("YA160 balans 1♦, cevapçı 2♦'ya döndü: zayıf tercih -> Pas", TestHelpers.ElOlustur("A3", "KQ82", "T5432", "A2"), "Pas", "1♣", "Pas", "Pas", "1♦", "Pas", "1♠", "Pas", "1NT", "Pas", "2♦", "Pas");
+            M("YA161 1NT-2♦-Dbl-2♠: maçada AK96, 8 HP -> ceza kontrası", TestHelpers.ElOlustur("AK96", "T6", "J642", "932"), "Dbl", "Pas", "Pas", "1NT", "2♦", "Dbl", "2♠", "Pas", "Pas");
+            {   // YA162: Cappelletti 2♦ (iki majör) üstüne doğrudan kontra
+                var anC = OrtaklikAnlasmasi.Varsayilan(); anC.Cappelletti = true;
+                var d = TestHelpers.DurumOlustur(TestHelpers.ElOlustur("AK96", "T6", "J642", "932"), Player.Guney, "Pas", "Pas", "1NT", "2♦"); d.Anlasma = anC;
+                string s = new IhaleMotoru(anC).TeklifVer(d);
+                bool ok = s == "Dbl"; if (ok) _gecen++; else _kalan++;
+                _yaz((ok ? "✅ " : "❌ ") + "YA162 1NT-(2♦ iki majör): maçada AK96, 8 HP -> Dbl → " + s);
+            }
             {   // YA145-153: Puppet'ın sonraki turları (Puppet açık profil)
                 var anP = OrtaklikAnlasmasi.Varsayilan(); anP.PuppetStayman = true;
                 Action<string, List<Card>, string, string> pu = (ad, el, bek, gec) =>
