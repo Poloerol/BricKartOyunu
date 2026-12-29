@@ -225,6 +225,10 @@ namespace BricKartOyunu.Tests
             M("YA159 1♦-1♥-2♦-2NT: tekli, 7'li karo -> 3♦ (3NT değil)", TestHelpers.ElOlustur("AK3", "A4", "J1098542", "T"), "3♦", "1♦", "Pas", "1♥", "Pas", "2♦", "Pas", "2NT", "Pas");
             M("YA160 balans 1♦, cevapçı 2♦'ya döndü: zayıf tercih -> Pas", TestHelpers.ElOlustur("A3", "KQ82", "T5432", "A2"), "Pas", "1♣", "Pas", "Pas", "1♦", "Pas", "1♠", "Pas", "1NT", "Pas", "2♦", "Pas");
             M("YA161 1NT-2♦-Dbl-2♠: maçada AK96, 8 HP -> ceza kontrası", TestHelpers.ElOlustur("AK96", "T6", "J642", "932"), "Dbl", "Pas", "Pas", "1NT", "2♦", "Dbl", "2♠", "Pas", "Pas");
+            M("YA164 1♦-1♥: 12 HP 6-5 -> 2♣ (oyun zorlayan sıçrama yok)", TestHelpers.ElOlustur("K", "6", "AJT942", "A8432"), "2♣", "1♦", "Pas", "1♥", "Pas");
+            M("YA165 1♦-1♥-3♣: 13 HP 6'lı ♥ -> 3♥ (4♥ ile kapatmaz)", TestHelpers.ElOlustur("T42", "KQJ975", "Q5", "KQ"), "3♥", "1♦", "Pas", "1♥", "Pas", "3♣", "Pas");
+            M("YA166 1♦-1♥-3♣-3♥: açıcı tekliyle 4♥", TestHelpers.ElOlustur("A", "6", "AKJT94", "AQ432"), "4♥", "1♦", "Pas", "1♥", "Pas", "3♣", "Pas", "3♥", "Pas");
+            M("YA167 1♦-1♥-2♣-2♠-3♦-3♥: dördüncü renk sonrası açıcı 4♥ (pas değil)", TestHelpers.ElOlustur("K", "6", "AJT942", "A8432"), "4♥", "1♦", "Pas", "1♥", "Pas", "2♣", "Pas", "2♠", "Pas", "3♦", "Pas", "3♥", "Pas");
             {   // YA163: kontra / teklif yasallığı (araya pas girse de kontra geçerli)
                 Func<string, Player, string, bool> yasal = (gec, p, t) =>
                 {

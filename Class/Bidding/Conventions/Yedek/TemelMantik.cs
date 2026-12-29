@@ -112,10 +112,32 @@ namespace BricKartOyunu.Class.Bidding.Conventions
         }
 
         /// <summary>
-        /// Açıcıyım, ortak 1 seviyesinde yeni renk söyledi: açtığım renk ve üçüncü bir renk uzun (6-5 / 6-6, 12+ HP; 5-5 sıçramaz), ortağa uyum yok -> ikinci rengi sıçrayarak göster (oyun zorlayıcı).
+        /// 1x-1M-2y / ortak dördüncü rengi söyledi (oyun zorlayıcı), sonra majörünü 3 seviyesinde tekrarladı:
+        /// açıcı pas geçmez, 4M (şikanda 3NT). Dönüş null: bu durum değil.
+        /// </summary>
+        private static string DorduncuRenkSonrasiOyun(IhaleDurumu d, List<Card> el)
+        {
+            var t = d.Gecmis.Where(h => h.GercekTeklifMi).ToList();
+            if (t.Count != 6 || d.Gecmis.Any(h => !h.PasMi && (!h.GercekTeklifMi || d.Rakipler.Contains(h.Oyuncu)))) return null;
+            if (t[0].Oyuncu != d.AktifOyuncu || t[1].Seviye != 1 || !Major(t[1].Koz) || t[5].Seviye != 3 || t[5].Koz != t[1].Koz) return null;
+            var renk = new[] { t[0].Koz, t[1].Koz, t[2].Koz, t[3].Koz };
+            if (renk.Contains("NT") || renk.Distinct().Count() != 4) return null;
+            return ElDegerlendirici.RenkUzunlugu(el, t[5].Koz) >= 1 ? "4" + t[5].Teklif.Substring(1) : "3NT";
+        }
+
+        private static int RenkSirasi(string r) => r == "Sinek" ? 0 : r == "Karo" ? 1 : r == "Kupa" ? 2 : 3;
+
+        /// <summary>
+        /// Açıcıyım, ortak 1 seviyesinde yeni renk söyledi: açtığım renk ve üçüncü bir renk uzun (6-5: 16+ HP, 6-6: 12+ HP; 5-5 sıçramaz), ortağa uyum yok -> ikinci rengi sıçrayarak göster (oyun zorlayıcı).
         /// </summary>
         private string IkiRenkliSicrama(IhaleDurumu d, List<Card> el, int hp, List<IhaleHamlesi> gercek)
         {
+            // Sıçramam sonrası ortak majörünü 3 seviyesinde tekrarladı (zorlayıcı): uyumla 4M, şikanda 3NT
+            if (gercek.Count == 4 && gercek[0].Oyuncu == d.AktifOyuncu && gercek[2].Oyuncu == d.AktifOyuncu && gercek[2].Seviye == 3 &&
+                gercek[2].Koz != gercek[0].Koz && gercek[3].Oyuncu == d.Partner && gercek[3].Seviye == 3 && Major(gercek[3].Koz) &&
+                gercek[3].Koz == gercek[1].Koz && gercek[1].Seviye == 1)
+                return ElDegerlendirici.RenkUzunlugu(el, gercek[3].Koz) >= 1 || Cheapest(d, "NT") > 3 ? Seviye(d, gercek[3].Koz, 4) : Seviye(d, "NT", 3);
+            const int esik = 16;   // 6-5 sıçrama eşiği (6-6 için 12 yeter)
             if (gercek.Count != 2 || hp < 12) return null;
             var acis = gercek[0]; var cevap = gercek[1];
             if (acis.Oyuncu != d.AktifOyuncu || acis.Seviye != 1 || acis.Koz == "NT" || acis.Koz == "Sinek") return null;
@@ -126,7 +148,12 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             {
                 if (r == acis.Koz || r == cevap.Koz) continue;
                 int u2 = ElDegerlendirici.RenkUzunlugu(el, r);
-                if (u1 >= 5 && u2 >= 5 && u1 + u2 >= 11 && Cheapest(d, r) == 2) return Seviye(d, r, 3);
+                if (u1 >= 5 && u2 >= 5 && u1 + u2 >= 11 && Cheapest(d, r) == 2)
+                {
+                    if (u1 + u2 >= 12 || hp >= esik) return Seviye(d, r, 3);
+                    // 16 altı 6-5: sıçramadan ikinci renk (reverse olacaksa bu kural karışmaz)
+                    return Array.IndexOf(Renkler, r) >= 0 && RenkSirasi(r) < RenkSirasi(acis.Koz) ? Seviye(d, r, 2) : null;
+                }
             }
             return null;
         }
@@ -143,7 +170,9 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             if (sicrama.Oyuncu != d.Partner || sicrama.Seviye != 3 || sicrama.Koz == "NT" || sicrama.Koz == acis.Koz || sicrama.Koz == benim.Koz) return null;
             int uy = ElDegerlendirici.RenkUzunlugu(el, sicrama.Koz), ux = ElDegerlendirici.RenkUzunlugu(el, acis.Koz);
             string uyum = uy >= 3 && uy > ux ? sicrama.Koz : ux >= 3 ? acis.Koz : null;   // eşitlikte açılan renk (ikincisinden kısa olmaz)
-            if (Major(benim.Koz) && ElDegerlendirici.RenkUzunlugu(el, benim.Koz) >= 6 && Cheapest(d, benim.Koz) <= 4) return Seviye(d, benim.Koz, 4);
+            if (Major(benim.Koz) && ElDegerlendirici.RenkUzunlugu(el, benim.Koz) >= 6 && Cheapest(d, benim.Koz) <= 4)
+                // 13+ HP: 3M zorlayıcı (slam araştırması açık kalır), daha zayıfsa 4M ile kapat
+                return Seviye(d, benim.Koz, hp >= 13 && Cheapest(d, benim.Koz) <= 3 ? 3 : 4);
             if (hp < 6) return uyum != null && Cheapest(d, uyum) <= 4 ? EnUcuz(d, uyum) : null;
             if (uyum == null) return Cheapest(d, "NT") <= 3 ? Seviye(d, "NT", 3) : null;
             int oyun = Major(uyum) ? 4 : 5;
@@ -407,7 +436,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             string pgk = PasliElKupa(d, el, hp, g, gercek);
             if (pgk != null) return pgk;
 
-            string nt3 = MudahaleTercihineSaygi(d, hp) ?? NTMudahalesineCezaKontrasi(d, el, hp) ?? DavetKurali(d) ??NTMudahaleSonrasiUcMajor(d, el, g, gercek) ?? SaglamUzunMajor(d, el, hp, gercek) ?? UzunMajorTekrari(d, el, hp, g, gercek) ?? MudahaleYukseltmesiSonrasi(d, el, gercek) ?? IkiRenkliSicrama(d, el, hp, gercek) ?? IkiRenkliSicramayaCevap(d, el, hp, gercek) ?? UcluDestekDaveti(d, el, hp, g, gercek) ?? AciciDavetCevabi(d, el, hp, g, gercek) ?? KontraSonrasiTekliNT(d, el, hp, g, gercek) ?? AltiliMajorDaveti(d, el, hp, gercek) ?? KontraSonrasiIkiAltiliSlem(d, el, hp, g, gercek);
+            string nt3 = MudahaleTercihineSaygi(d, hp) ?? DorduncuRenkSonrasiOyun(d, el) ?? NTMudahalesineCezaKontrasi(d, el, hp) ?? DavetKurali(d) ??NTMudahaleSonrasiUcMajor(d, el, g, gercek) ?? SaglamUzunMajor(d, el, hp, gercek) ?? UzunMajorTekrari(d, el, hp, g, gercek) ?? MudahaleYukseltmesiSonrasi(d, el, gercek) ?? IkiRenkliSicrama(d, el, hp, gercek) ?? IkiRenkliSicramayaCevap(d, el, hp, gercek) ?? UcluDestekDaveti(d, el, hp, g, gercek) ?? AciciDavetCevabi(d, el, hp, g, gercek) ?? KontraSonrasiTekliNT(d, el, hp, g, gercek) ?? AltiliMajorDaveti(d, el, hp, gercek) ?? KontraSonrasiIkiAltiliSlem(d, el, hp, g, gercek);
             if (nt3 != null) return nt3;
 
             // 2a. Ortak 3 seviyesindeki rakip engel açılışına takeout kontra yaptı, sağdaki rakip pas: pas yok (ceza pası hariç)
