@@ -264,6 +264,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                 if (hp < 10 || hp > 12) return null;
                 if (y != "NT" && Major(y) && uz(y) >= 6) return Seviye(d, y, 3);
                 if (Major(x) && uz(x) >= 2) return Seviye(d, x, 3);
+                if (!Major(x) && uz(x) <= 1) return "Pas";   // uyumsuz el: ortağın minörüne tekli/şikanla davet yok
                 if (uz(x) >= 3 && Renkler.Any(r => uz(r) <= 1)) return Seviye(d, x, 3);
                 return "2NT";
             }
@@ -273,6 +274,8 @@ namespace BricKartOyunu.Class.Bidding.Conventions
             {
                 var c = t[3];
                 bool kabul = hp >= 13 || (hp == 12 && uz(x) >= 7);
+                // Tekli/şikanlı açıcı minörden 3NT'ye kabul etmez: uzun rengiyle 3 seviyede kalır
+                if (c.Teklif == "2NT" && !Major(x) && Renkler.Any(r => uz(r) <= 1)) return uz(x) >= 6 ? Seviye(d, x, 3) : "Pas";
                 if (c.Teklif == "2NT") return !kabul ? "Pas" : Major(x) && uz(x) >= 6 ? Seviye(d, x, 4) : "3NT";
                 if (c.Seviye != 3 || c.Koz == "NT") return null;
                 if (c.Koz == x) return !kabul ? "Pas" : Major(x) ? Seviye(d, x, 4) : "3NT";

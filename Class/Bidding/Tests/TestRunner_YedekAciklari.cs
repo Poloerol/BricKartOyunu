@@ -221,6 +221,8 @@ namespace BricKartOyunu.Tests
             M("YA155 1♦-1♥-1♠-2NT: açıcı 14 HP -> 3NT", TestHelpers.ElOlustur("AJ75", "QJ4", "KJ64", "Q9"), "3NT", "1♦", "Pas", "1♥", "Pas", "1♠", "Pas", "2NT", "Pas");
             M("YA156 1♠-1NT-2♦: cevapçı 11 HP, 3 maça -> 3♠", TestHelpers.ElOlustur("Q85", "K98", "983", "AQJ4"), "3♠", "1♠", "Pas", "1NT", "Pas", "2♦", "Pas");
             M("YA157 1♦-1♠-2NT: cevapçı dengeli 13 HP -> 6NT", TestHelpers.ElOlustur("AQ32", "K32", "Q32", "K32"), "6NT", "1♦", "Pas", "1♠", "Pas", "2NT", "Pas");
+            M("YA158 1♦-1♥-2♦: ♦ teklisiyle davet yok -> Pas", TestHelpers.ElOlustur("Q4", "9872", "K", "AJ9532"), "Pas", "1♦", "Pas", "1♥", "Pas", "2♦", "Pas");
+            M("YA159 1♦-1♥-2♦-2NT: tekli, 7'li karo -> 3♦ (3NT değil)", TestHelpers.ElOlustur("AK3", "A4", "J1098542", "T"), "3♦", "1♦", "Pas", "1♥", "Pas", "2♦", "Pas", "2NT", "Pas");
             {   // YA145-153: Puppet'ın sonraki turları (Puppet açık profil)
                 var anP = OrtaklikAnlasmasi.Varsayilan(); anP.PuppetStayman = true;
                 Action<string, List<Card>, string, string> pu = (ad, el, bek, gec) =>
