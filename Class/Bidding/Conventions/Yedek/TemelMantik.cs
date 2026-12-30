@@ -505,7 +505,13 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                     if (mj == np.Last().Koz) continue;
                     if (ElDegerlendirici.RenkUzunlugu(el, mj) >= 7 && el.Count(c => c.Suit == mj && c.Value >= 10) >= 4 &&
                         np.Any(h => h.Oyuncu == d.AktifOyuncu && h.GercekTeklifMi && h.Koz == mj) && Cheapest(d, mj) <= 4)
+                    {
+                        // Rakip yalnız 3 seviyesinde ve ortağım hiç konuşmadı: tek başıma oyuna çıkmam, 3 seviyesinde rekabet ederim (16+ HP hariç)
+                        bool yalnizim = !np.Any(h => h.Oyuncu == d.Partner && !h.PasMi);
+                        if (np.Last().Seviye == 3 && yalnizim && hp < 16 && Cheapest(d, mj) == 3)
+                            return Seviye(d, mj, 3);
                         return Seviye(d, mj, 4);
+                    }
                 }
             }
 

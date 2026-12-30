@@ -230,6 +230,7 @@ namespace BricKartOyunu.Tests
             M("YA166 1♦-1♥-3♣-3♥: açıcı tekliyle 4♥", TestHelpers.ElOlustur("A", "6", "AKJT94", "AQ432"), "4♥", "1♦", "Pas", "1♥", "Pas", "3♣", "Pas", "3♥", "Pas");
             M("YA167 1♦-1♥-2♣-2♠-3♦-3♥: dördüncü renk sonrası açıcı 4♥ (pas değil)", TestHelpers.ElOlustur("K", "6", "AJT942", "A8432"), "4♥", "1♦", "Pas", "1♥", "Pas", "2♣", "Pas", "2♠", "Pas", "3♦", "Pas", "3♥", "Pas");
             M("YA168 1♠ açışı: 12 HP, 5'li ♥, maça teklisi -> 2♥ (1NT değil)", TestHelpers.ElOlustur("3", "AKT74", "KQ9", "T942"), "2♥", "Pas", "1♠", "Pas");
+            M("YA169 7'li ♥, ortak iki kez pas, rakip 3♣: tek başına 4♥ değil 3♥", TestHelpers.ElOlustur("Q", "AQJT843", "AJ3", "54"), "3♥", "1♥", "2♣", "Pas", "Pas", "2♥", "Pas", "Pas", "3♣");
             {   // YA163: kontra / teklif yasallığı (araya pas girse de kontra geçerli)
                 Func<string, Player, string, bool> yasal = (gec, p, t) =>
                 {
