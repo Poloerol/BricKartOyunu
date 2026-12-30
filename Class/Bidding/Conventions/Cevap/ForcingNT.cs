@@ -100,6 +100,14 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                     return false;
                 }
 
+                // ★ KRİTİK 5: 12 HP ve açış renginden düşük 5+ kartlık renk -> 2 seviyesinde yeni renk (2/1), 1NT değil
+                if (hp >= 12)
+                {
+                    var altlar = sonTeklif.Koz == "Maça" ? new[] { "Kupa", "Karo", "Sinek" } : new[] { "Karo", "Sinek" };
+                    if (altlar.Any(r => ElDegerlendirici.RenkUzunlugu(durum.AktifOyuncuEli, r) >= 5))
+                        return false;
+                }
+
                 return true;
             }
 

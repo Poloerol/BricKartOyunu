@@ -137,7 +137,7 @@ namespace BricKartOyunu.Class.Bidding.Conventions
                 // İki majör de 4+ ise: 4-4 önce ucuz (♥), 5-5 önce pahalı (♠), aksi halde uzun olan
                 {
                     int spM = ElDegerlendirici.RenkUzunlugu(el, "Maça"), heM = ElDegerlendirici.RenkUzunlugu(el, "Kupa");
-                    bool spOk = partnerKozu != "Maça" && spM >= 4, heOk = partnerKozu != "Kupa" && heM >= 4;
+                    bool spOk = partnerKozu != "Maça" && spM >= 4, heOk = partnerKozu != "Kupa" && !(partnerKozu == "Maça" && heM >= 5 && hp >= 12) && heM >= 4;   // 1♠ üstüne 12+ HP ve 5'li ♥: geçersiz 1♥ değil, 2♥ (aşağıda)
                     if (spOk && heOk) return (spM > heM || (spM == heM && spM >= 5)) ? "1♠" : "1♥";
                     if (spOk) return "1♠";
                     if (heOk) return "1♥";
